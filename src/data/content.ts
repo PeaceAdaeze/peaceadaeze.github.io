@@ -337,13 +337,20 @@ Whether you’re a farmer, processor, agri-marketer, agripreneur, agribusiness o
   }
 ];
 
-export const KALONE_PRODUCTS = [
+export const KALONE_PRODUCTS: {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  image: string;
+  imageFit?: 'cover' | 'contain';
+}[] = [
   {
-    id: 'kalone-premium-garri',
-    name: 'Kaloné Premium Vitamin-A Garri',
+    id: 'kalone-pap-powder',
+    name: 'Kaloné Foods Pap Powder',
     category: 'Value-Added Grains',
-    description: 'Crisp, hygienically processed, vitamin-enriched yellow garri packaged in moisture-proof, export-ready packs.',
-    image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=800'
+    description: '100% natural, preservative-free pap powder crafted from carefully selected maize—rich in energy, easy to prepare, and packaged for up to 3 months shelf life across 100g, 200g, 500g, and 1kg pouches.',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_hud3qyhud3qyhud3__1__46e7653d.jpeg`
   },
   {
     id: 'kalone-organic-vegetables',

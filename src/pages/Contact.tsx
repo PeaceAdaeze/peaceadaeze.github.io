@@ -54,7 +54,9 @@ export default function Contact() {
                   <Mail className="w-5 h-5 text-[#D4AF37] shrink-0 mt-1" />
                   <div>
                     <strong className="block text-xs uppercase tracking-wider text-[#D4AF37]">Email Enquiries</strong>
-                    <span className="text-xs text-white">contact@peaceadaeze.com</span>
+                    <a href="mailto:anyaeriubapeace@gmail.com" className="text-xs text-white hover:text-[#D4AF37] transition-colors">
+                      anyaeriubapeace@gmail.com
+                    </a>
                   </div>
                 </div>
 

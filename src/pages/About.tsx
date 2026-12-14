@@ -110,7 +110,7 @@ export default function About() {
                 <h3 className="font-serif text-xl font-bold text-white">Chief Executive Officer — Kaloné Food</h3>
                 <p className="text-xs text-[#D4AF37] font-semibold">Lagos, Nigeria</p>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                  Leading the vision, product development, processing operations, and distribution channels for Kaloné Food. Spearheading value-addition initiatives for vitamin-enriched garri, organic vegetables, and packaged agro-spices.
+                  Leading the vision, product development, processing operations, and distribution channels for Kaloné Food. Spearheading value-addition initiatives for maize pap powder, organic vegetables, and packaged agro-spices.
                 </p>
               </div>
             </div>

@@ -78,16 +78,16 @@ export default function Footer() {
               "Growing more than crops. Building people, businesses & possibilities." Senior Agronomist, Agribusiness Strategist, and Founder.
             </p>
             <div className="flex items-center gap-3 pt-2">
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/peace-anyaeriuba" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="LinkedIn">
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="Instagram">
+              <a href="https://www.instagram.com/peace_theagribuzinfluencer?jplx=MTBycTJhdmczcmRqYw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="Instagram">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="Facebook">
+              <a href="https://www.facebook.com/share/1CnRAsrqAf/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="Facebook">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="mailto:contact@peaceadaeze.com" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="Email">
+              <a href="mailto:anyaeriubapeace@gmail.com" className="w-8 h-8 rounded-full bg-[#2A2E2A] flex items-center justify-center text-zinc-300 hover:bg-[#B69A5A] hover:text-[#1E201E] transition-colors" aria-label="Email">
                 <Mail className="w-4 h-4" />
               </a>
             </div>

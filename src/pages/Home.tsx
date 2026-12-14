@@ -205,7 +205,7 @@ export default function Home() {
               <div className="p-6 space-y-4">
                 <h3 className="font-serif text-xl font-bold text-[#1E201E]">Kaloné Food</h3>
                 <p className="text-xs text-zinc-600">
-                  Premium agricultural value addition and food processing brand delivering export-grade vitamin-enriched garri, organic vegetables, and wholesome agro-spices.
+                  Premium agricultural value addition and food processing brand delivering export-grade maize pap powder, organic vegetables, and wholesome agro-spices.
                 </p>
                 <Link to="/kalone-food" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E201E] hover:text-[#B69A5A] transition-colors pt-2">
                   Visit Kaloné Food Division <ArrowRight className="w-4 h-4" />

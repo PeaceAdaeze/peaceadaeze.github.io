@@ -92,11 +92,12 @@ export default function KaloneFood() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {KALONE_PRODUCTS.map((prod) => (
               <div key={prod.id} className="bg-[#121212] rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col group">
-                <div className="relative h-60 overflow-hidden">
+                <div className={`relative h-60 overflow-hidden ${prod.imageFit === 'contain' ? 'bg-[#fdf3d7] flex items-center justify-center' : ''}`}>
                   <img 
                     src={prod.image} 
                     alt={prod.name} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full ${prod.imageFit === 'contain' ? 'object-contain object-center' : 'object-cover opacity-90'} group-hover:scale-105 transition-transform duration-500`}
                   />
                   <div className="absolute top-4 left-4">
                     <span className="bg-[#18181B] text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-full border border-[#D4AF37]/30">
