@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { Article, Book } from '../data/content';
-import { OWNER_EMAIL } from '../lib/firebase';
+import { OWNER_EMAILS } from '../lib/firebase';
 import { compressImageToDataUrl } from '../utils/imageCompression';
 
 const DEFAULT_ARTICLE_IMAGE =
@@ -504,7 +504,7 @@ export default function Admin() {
             <h1 className="font-serif text-2xl font-bold text-white">Owner Access Required</h1>
             <p className="text-sm text-zinc-300 leading-relaxed">
               You are currently signed in as <span className="font-semibold text-white">{user.email}</span>.
-              Only the authorized website owner account (<span className="text-[#D4AF37]">{OWNER_EMAIL}</span>) can manage books, articles, and comments.
+              Only authorized website owner accounts (<span className="text-[#D4AF37]">{OWNER_EMAILS.join(', ')}</span>) can manage books, articles, and comments.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">

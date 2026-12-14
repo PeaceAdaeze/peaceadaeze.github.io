@@ -15,7 +15,10 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const OWNER_EMAIL = 'ubamadupossible@gmail.com';
+export const OWNER_EMAILS = [
+  'ubamadupossible@gmail.com',
+  'anyaeriubapeace@gmail.com',
+];
 
 export enum OperationType {
   CREATE = 'create',
@@ -83,7 +86,7 @@ void testConnection();
 
 export async function checkIsAdminUser(user: User | null): Promise<boolean> {
   if (!user || !user.emailVerified) return false;
-  if (user.email?.toLowerCase() === OWNER_EMAIL) {
+  if (user.email && OWNER_EMAILS.includes(user.email.toLowerCase())) {
     return true;
   }
   const adminPath = `admins/${user.uid}`;
