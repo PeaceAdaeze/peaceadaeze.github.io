@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { BookOpen, Search, ArrowRight, X, Calendar, Clock, User, ShieldCheck, CheckCircle2, ExternalLink } from 'lucide-react';
-import { ARTICLES, BOOKS, Article, Book } from '../data/content';
+import { Search, ArrowRight, X, Calendar, Clock, CheckCircle2, ExternalLink, MessageSquare, Pencil } from 'lucide-react';
+import { Article, Book } from '../data/content';
+import { useContent } from '../context/ContentContext';
+import CommentsSection from '../components/CommentsSection';
 
 export default function Insights() {
+  const { books, articles, comments, isAdmin } = useContent();
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState('');
@@ -12,18 +15,27 @@ export default function Insights() {
   const [activeBook, setActiveBook] = useState<Book | null>(null);
 
   const selectedBookId = searchParams.get('book');
+  const selectedArticleId = searchParams.get('article');
 
   useEffect(() => {
     if (selectedBookId) {
-      const matchedBook = BOOKS.find((b) => b.id === selectedBookId);
+      const matchedBook = books.find((b) => b.id === selectedBookId);
       if (matchedBook) {
         setActiveBook(matchedBook);
       }
     }
+    if (selectedArticleId) {
+      const matchedArticle = articles.find((a) => a.id === selectedArticleId);
+      if (matchedArticle) {
+        setActiveArticle(matchedArticle);
+      }
+    }
     if (location.hash === '#books' || selectedBookId) {
       document.getElementById('books')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (location.hash === '#articles' || selectedArticleId) {
+      document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [location.hash, selectedBookId]);
+  }, [location.hash, selectedBookId, selectedArticleId, books, articles]);
 
   const handleCloseBookModal = () => {
     setActiveBook(null);
@@ -34,13 +46,25 @@ export default function Insights() {
     }
   };
 
-  const categories = ['All', 'Agronomy', 'Agribusiness', 'Purpose & Leadership'];
+  const handleCloseArticleModal = () => {
+    setActiveArticle(null);
+    if (searchParams.has('article')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('article');
+      setSearchParams(next, { replace: true });
+    }
+  };
 
-  const filteredArticles = ARTICLES.filter(art => {
+  const categories = ['All', 'Agronomy', 'Agribusiness', 'Purpose & Leadership', 'Women Empowerment'];
+
+  const filteredArticles = articles.filter(art => {
     const matchesSearch = art.title.toLowerCase().includes(searchTerm.toLowerCase()) || art.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCat = selectedCategory === 'All' || art.category === selectedCategory;
     return matchesSearch && matchesCat;
   });
+
+  const getCommentCount = (targetType: 'article' | 'book', targetId: string) =>
+    comments.filter((c) => c.targetType === targetType && c.targetId === targetId).length;
 
   return (
     <div className="space-y-24 pb-20 bg-[#121212] text-zinc-100">
@@ -56,7 +80,7 @@ export default function Insights() {
               Insights, Articles & Published Books
             </h1>
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-              Explore authoritative articles on greenhouse technology, agricultural monetization, purpose, and my four published books.
+              Explore authoritative articles on greenhouse technology, agricultural monetization, purpose, and {books.length} published {books.length === 1 ? 'book' : 'books'}.
             </p>
           </div>
         </div>
@@ -102,7 +126,9 @@ export default function Insights() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {filteredArticles.map((article) => (
+            {filteredArticles.map((article) => {
+              const articleCommentCount = getCommentCount('article', article.id);
+              return (
               <div 
                 key={article.id} 
                 onClick={() => setActiveArticle(article)}
@@ -112,6 +138,7 @@ export default function Insights() {
                   <img 
                     src={article.image} 
                     alt={article.title} 
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                   />
                   <div className="absolute top-4 left-4">
@@ -123,10 +150,12 @@ export default function Insights() {
 
                 <div className="p-6 space-y-4 flex-grow flex flex-col justify-between">
                   <div className="space-y-2">
-                    <div className="flex items-center gap-3 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400">
                       <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {article.date}</span>
                       <span>•</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {article.readTime}</span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1 text-[#D4AF37]/90"><MessageSquare className="w-3.5 h-3.5" /> {articleCommentCount}</span>
                     </div>
                     <h3 className="font-serif text-xl font-bold text-white group-hover:text-[#D4AF37] transition-colors">
                       {article.title}
@@ -142,7 +171,8 @@ export default function Insights() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -151,11 +181,11 @@ export default function Insights() {
       <section id="books" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <div className="space-y-8">
           <div className="border-b border-white/10 pb-4">
-            <h2 className="font-serif text-2xl font-bold text-white">Published Books & Publications (4)</h2>
+            <h2 className="font-serif text-2xl font-bold text-white">Published Books & Publications ({books.length})</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {BOOKS.map((book) => (
+            {books.map((book) => (
               <div key={book.id} className="bg-[#18181B] rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col justify-between group hover:border-[#D4AF37]/40 transition-all">
                 <div 
                   onClick={() => setActiveBook(book)}
@@ -200,9 +230,12 @@ export default function Insights() {
                     <button
                       type="button"
                       onClick={() => setActiveBook(book)}
-                      className="text-xs font-medium text-zinc-300 hover:text-white transition-colors"
+                      className="text-xs font-medium text-zinc-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
                     >
-                      Details
+                      <span>Details</span>
+                      <span className="text-[#D4AF37]/90 inline-flex items-center gap-0.5 text-[11px]">
+                        <MessageSquare className="w-3 h-3" /> {getCommentCount('book', book.id)}
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -218,7 +251,7 @@ export default function Insights() {
           <div className="bg-[#18181B] text-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-white/25 relative">
             
             <button 
-              onClick={() => setActiveArticle(null)}
+              onClick={handleCloseArticleModal}
               className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
               aria-label="Close article"
             >
@@ -229,6 +262,7 @@ export default function Insights() {
               <img 
                 src={activeArticle.image} 
                 alt={activeArticle.title} 
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover opacity-90"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-transparent to-transparent flex items-end p-6">
@@ -249,9 +283,22 @@ export default function Insights() {
                 {activeArticle.content}
               </div>
 
-              <div className="pt-6 border-t border-white/10 flex justify-end">
+              <CommentsSection targetType="article" targetId={activeArticle.id} />
+
+              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  {isAdmin && (
+                    <Link
+                      to={`/admin?editArticle=${activeArticle.id}`}
+                      onClick={handleCloseArticleModal}
+                      className="bg-white/10 hover:bg-white/20 text-[#D4AF37] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <Pencil className="w-4 h-4" /> Edit Article
+                    </Link>
+                  )}
+                </div>
                 <button 
-                  onClick={() => setActiveArticle(null)}
+                  onClick={handleCloseArticleModal}
                   className="bg-[#D4AF37] text-[#121212] px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-[#C5A059] transition-colors"
                 >
                   Close Article
@@ -328,39 +375,52 @@ export default function Insights() {
                 {activeBook.fullCopy || activeBook.description}
               </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-white/10">
-                <h4 className="font-serif text-sm font-bold text-[#D4AF37] uppercase tracking-wider">
-                  Inside, You Will Learn How To
-                </h4>
-                <ul className="space-y-2">
-                  {activeBook.highlights.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {activeBook.highlights.length > 0 && (
+                <div className="space-y-2.5 pt-2 border-t border-white/10">
+                  <h4 className="font-serif text-sm font-bold text-[#D4AF37] uppercase tracking-wider">
+                    Inside, You Will Learn How To
+                  </h4>
+                  <ul className="space-y-2">
+                    {activeBook.highlights.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
+                        <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
-                {activeBook.orderUrl ? (
-                  <a 
-                    href={activeBook.orderUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xl transition-colors"
-                  >
-                    Order Book Copy <ExternalLink className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <Link 
-                    to="/work-with-peace"
-                    onClick={handleCloseBookModal}
-                    className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xl transition-colors"
-                  >
-                    Order Book Copy <ArrowRight className="w-4 h-4" />
-                  </Link>
-                )}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {activeBook.orderUrl ? (
+                    <a 
+                      href={activeBook.orderUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xl transition-colors"
+                    >
+                      Order Book Copy <ExternalLink className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <Link 
+                      to="/work-with-peace"
+                      onClick={handleCloseBookModal}
+                      className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xl transition-colors"
+                    >
+                      Order Book Copy <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  )}
+                  {isAdmin && (
+                    <Link
+                      to={`/admin?editBook=${activeBook.id}`}
+                      onClick={handleCloseBookModal}
+                      className="bg-white/10 hover:bg-white/20 text-[#D4AF37] px-4 py-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <Pencil className="w-3.5 h-3.5" /> Edit Book
+                    </Link>
+                  )}
+                </div>
                 <button 
                   onClick={handleCloseBookModal}
                   className="bg-white/10 hover:bg-white/20 text-white px-5 py-3 rounded-xl text-xs font-semibold transition-colors"
@@ -368,6 +428,8 @@ export default function Insights() {
                   Close
                 </button>
               </div>
+
+              <CommentsSection targetType="book" targetId={activeBook.id} />
             </div>
           </div>
         </div>

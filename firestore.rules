@@ -1,0 +1,191 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isVerifiedAuth() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function hasAdminAccess() {
+      return ('email' in request.auth.token
+          && request.auth.token.email is string
+          && request.auth.token.email.lower() == 'ubamadupossible@gmail.com')
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidBook(data) {
+      return data.keys().hasAll([
+          'title', 'subtitle', 'year', 'description',
+          'coverImage', 'highlights', 'sortOrder', 'ownerId', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'subtitle', 'year', 'description', 'fullCopy',
+          'coverImage', 'modalCoverKey', 'coverFit', 'orderUrl',
+          'highlights', 'sortOrder', 'ownerId', 'createdAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.subtitle is string && data.subtitle.size() >= 1 && data.subtitle.size() <= 300
+        && data.year is string && data.year.size() >= 2 && data.year.size() <= 20
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 1000
+        && (!('fullCopy' in data) || (data.fullCopy is string && data.fullCopy.size() <= 12000))
+        && data.coverImage is string && data.coverImage.size() >= 1 && data.coverImage.size() <= 250000
+        && (!('modalCoverKey' in data) || (data.modalCoverKey is string && data.modalCoverKey.size() <= 128))
+        && (!('coverFit' in data) || data.coverFit in ['cover', 'contain'])
+        && (!('orderUrl' in data) || (data.orderUrl is string && data.orderUrl.size() <= 500))
+        && data.highlights is list
+        && data.highlights.size() <= 20
+        && (data.highlights.size() == 0 || (data.highlights[0] is string && data.highlights[0].size() <= 500))
+        && data.sortOrder is number
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'date', 'readTime', 'excerpt',
+          'content', 'author', 'image', 'sortOrder', 'ownerId', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'date', 'readTime', 'excerpt',
+          'content', 'author', 'image', 'sortOrder', 'ownerId', 'createdAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 250
+        && data.category in ['Agribusiness', 'Agronomy', 'Purpose & Leadership', 'Women Empowerment']
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 60
+        && data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 40
+        && data.excerpt is string && data.excerpt.size() >= 1 && data.excerpt.size() <= 1000
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 30000
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 120
+        && data.image is string && data.image.size() >= 1 && data.image.size() <= 250000
+        && data.sortOrder is number
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCatalogMeta(data) {
+      return data.keys().hasAll(['seeded', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['seeded', 'updatedBy', 'updatedAt'])
+        && data.seeded is bool
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasAll(['targetType', 'targetId', 'authorName', 'text', 'createdAt'])
+        && data.keys().hasOnly(['targetType', 'targetId', 'authorName', 'text', 'createdAt'])
+        && data.targetType in ['article', 'book']
+        && isValidId(data.targetId)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 1500
+        && data.createdAt is timestamp;
+    }
+
+    // Books Collection (Publicly readable portfolio catalog; Admin-only writes)
+    match /books/{bookId} {
+      allow get: if isValidId(bookId);
+      allow list: if true;
+      allow create: if isVerifiedAuth()
+        && isValidId(bookId)
+        && isValidBook(incoming())
+        && incoming().createdAt == request.time
+        && hasAdminAccess();
+      allow update: if isVerifiedAuth()
+        && isValidId(bookId)
+        && isValidBook(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'subtitle', 'year', 'description', 'fullCopy',
+          'coverImage', 'modalCoverKey', 'coverFit', 'orderUrl',
+          'highlights', 'sortOrder'
+        ])
+        && hasAdminAccess();
+      allow delete: if isVerifiedAuth()
+        && isValidId(bookId)
+        && hasAdminAccess();
+    }
+
+    // Articles Collection (Publicly readable editorial catalog; Admin-only writes)
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId);
+      allow list: if true;
+      allow create: if isVerifiedAuth()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().createdAt == request.time
+        && hasAdminAccess();
+      allow update: if isVerifiedAuth()
+        && isValidId(articleId)
+        && isValidArticle(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'date', 'readTime', 'excerpt',
+          'content', 'author', 'image', 'sortOrder'
+        ])
+        && hasAdminAccess();
+      allow delete: if isVerifiedAuth()
+        && isValidId(articleId)
+        && hasAdminAccess();
+    }
+
+    // Public Comments Collection (Readable by all; validated create; Owner-only delete)
+    match /comments/{commentId} {
+      allow get: if isValidId(commentId);
+      allow list: if true;
+      allow create: if isValidId(commentId)
+        && isValidComment(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedAuth()
+        && isValidId(commentId)
+        && hasAdminAccess();
+    }
+
+    // Catalog Initialization Marker
+    match /site_meta/{metaId} {
+      allow get: if isValidId(metaId);
+      allow list: if false;
+      allow create: if isVerifiedAuth()
+        && metaId == 'catalog'
+        && isValidCatalogMeta(incoming())
+        && incoming().updatedAt == request.time
+        && hasAdminAccess();
+      allow update: if isVerifiedAuth()
+        && metaId == 'catalog'
+        && isValidCatalogMeta(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['seeded', 'updatedBy', 'updatedAt'])
+        && hasAdminAccess();
+      allow delete: if false;
+    }
+
+    // Admin Allowlist (Read-only for self-verification; never client-writable)
+    match /admins/{adminId} {
+      allow get: if isVerifiedAuth() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

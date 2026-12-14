@@ -4,6 +4,7 @@ import commercialAgribusinessImg from '../assets/images/commercial_agribusiness_
 import monetizationBlueprintVerticalImg from '../assets/images/monetization_blueprint_vertical_1797021793034.jpg';
 import wealthPathwaysVerticalImg from '../assets/images/wealth_pathways_vertical_1797021794929.jpg';
 import atmModelVerticalImg from '../assets/images/atm_model_vertical_1797023957914.jpg';
+import profitAcceleratorVerticalImg from '../assets/images/profit_accelerator_vertical_1797195159603.jpg';
 
 export interface Project {
   id: string;
@@ -298,13 +299,41 @@ Get ready to see agriculture not as a single lane, but as an entire ecosystem of
     ]
   },
   {
-    id: 'women-who-cultivate',
-    title: 'Women Who Cultivate',
-    subtitle: 'Financial Independence & Leadership for Female Agripreneurs',
+    id: 'profit-accelerator-kit',
+    title: 'Profit Accelerator Kit',
+    subtitle: 'The Ultimate Multi-Book Bundle for Agribusiness Profitability, Pricing, Distribution & Financial Literacy',
     year: '2025',
-    description: 'Celebrating and empowering women in agriculture with practical frameworks for financial literacy, cooperative farming, and enterprise scaling.',
-    coverImage: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&q=80&w=800',
-    highlights: ['Cooperative management', 'Access to agricultural grants', 'Work-life integration', 'Scaling micro-farms']
+    description: 'Building a profitable agribusiness requires more than passion and common sense—it demands knowledge, systems, and strategy. Get 4 major resources covering profit, pricing, 20 distribution channels, and financial literacy.',
+    fullCopy: `Building a profitable agribusiness requires more than passion and common sense. It demands knowledge, systems, and strategy.
+
+The Agripreneur Profit Accelerator Kit is a multi-book bundle designed to help every agripreneur move from survival to profitability through financial clarity, pricing intelligence, and strategic distribution.
+
+It includes these 4 major resources and many more:
+
+1. Profit: The True Harvest of Agribusiness
+Every seed you plant should yield more than crops—it should yield profit. This book reveals what true profit means in agribusiness and uncovers the hidden costs that silently eat away your earnings. Learn to manage expenses, track real growth, and structure your business for sustainable returns.
+
+2. Pricing Model: A Practical Guide to Mastering Pricing Strategy, Psychology, and Positioning
+Pricing is not a random act; it’s a science and an art. This guide walks you through tested pricing frameworks, market positioning principles, and consumer psychology that ensure your prices attract buyers and protect your margins. A must-read for every agripreneur tired of selling at a loss.
+
+3. 20 Distribution Channels for Agripreneurs
+Your product’s success depends not only on what you produce, but on where and how you sell it. This book exposes twenty innovative and accessible distribution channels every agripreneur can use to increase sales, reach new customers, and boost brand visibility, both online and offline.
+
+4. Financial Literacy Workbook for Agripreneurs
+This is not just a book, it’s your personal financial growth companion. With practical exercises, templates, and money-mapping tools, you’ll learn how to budget, record, and interpret your business finances. It simplifies bookkeeping, cost analysis, and financial decision-making for daily use.
+
+Every Agripreneur Needs This Kit… Because profit doesn’t happen by chance, it happens by understanding numbers, applying strategy, and mastering sales channels.
+
+Whether you’re a farmer, processor, agri-marketer, agripreneur, agribusiness owner, or agri-influencer, these books equip you with everything you need to price right, protect profit, expand sales reach, and manage money intelligently.`,
+    coverImage: `${import.meta.env.BASE_URL}assets/aistudio/1797194897473_e7089980.jpg`,
+    modalCoverImage: profitAcceleratorVerticalImg,
+    orderUrl: 'https://selar.com/74167756f7',
+    highlights: [
+      'Profit: The True Harvest of Agribusiness — uncover hidden costs and structure for sustainable returns',
+      'Pricing Model: Mastering pricing strategy, psychology, and market positioning',
+      '20 Distribution Channels for Agripreneurs — boost consumer access and increase sales online & offline',
+      'Financial Literacy Workbook — practical exercises, templates, and money-mapping tools'
+    ]
   }
 ];
 

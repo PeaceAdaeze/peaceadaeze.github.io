@@ -3,10 +3,12 @@ import {
   Sprout, ArrowRight, TrendingUp, Award, Building2, Heart, 
   Users, BookOpen, CheckCircle2, Star, ChevronRight, Play, ShieldCheck 
 } from 'lucide-react';
-import { STATS, PROJECTS, ARTICLES, BOOKS, KALONE_PRODUCTS, BANK_PROGRAMMES } from '../data/content';
+import { STATS, PROJECTS } from '../data/content';
+import { useContent } from '../context/ContentContext';
 import AnimatedCounter from '../components/AnimatedCounter';
 
 export default function Home() {
+  const { books, articles } = useContent();
   return (
     <div className="space-y-24 pb-20 overflow-hidden bg-[#F8F7F0] text-[#252A25]">
       
@@ -345,7 +347,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {BOOKS.map((book) => (
+            {books.map((book) => (
               <div key={book.id} className="bg-[#2A2E2A] rounded-2xl overflow-hidden shadow-2xl border border-[#B69A5A]/30 flex flex-col justify-between group">
                 <div className={`relative h-60 overflow-hidden ${book.coverFit === 'contain' ? 'bg-white p-3 flex items-center justify-center' : ''}`}>
                   <img 
@@ -398,12 +400,13 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {ARTICLES.map((article) => (
+          {articles.map((article) => (
             <div key={article.id} className="bg-white rounded-2xl overflow-hidden shadow-xl border border-[#1E201E]/10 flex flex-col group">
               <div className="relative h-48 overflow-hidden">
                 <img 
                   src={article.image} 
                   alt={article.title} 
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4">
@@ -424,7 +427,7 @@ export default function Home() {
                   </h3>
                   <p className="text-xs text-zinc-600 line-clamp-2">{article.excerpt}</p>
                 </div>
-                <Link to="/insights" className="text-xs font-semibold text-[#1E201E] hover:text-[#B69A5A] flex items-center gap-1 pt-2">
+                <Link to={`/insights?article=${article.id}#articles`} className="text-xs font-semibold text-[#1E201E] hover:text-[#B69A5A] flex items-center gap-1 pt-2">
                   Read Full Article <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

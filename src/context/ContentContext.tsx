@@ -1,0 +1,712 @@
+import { createContext, useCallback, useContext, useEffect, useState, ReactNode } from 'react';
+import {
+  User,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+} from 'firebase/auth';
+import {
+  Timestamp,
+  collection,
+  deleteDoc,
+  deleteField,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  writeBatch,
+} from 'firebase/firestore';
+import {
+  ARTICLES as DEFAULT_ARTICLES,
+  BOOKS as DEFAULT_BOOKS,
+  Article,
+  Book,
+} from '../data/content';
+import {
+  OperationType,
+  auth,
+  checkIsAdminUser,
+  db,
+  googleProvider,
+  handleFirestoreError,
+} from '../lib/firebase';
+import monetizationBlueprintVerticalImg from '../assets/images/monetization_blueprint_vertical_1797021793034.jpg';
+import wealthPathwaysVerticalImg from '../assets/images/wealth_pathways_vertical_1797021794929.jpg';
+import atmModelVerticalImg from '../assets/images/atm_model_vertical_1797023957914.jpg';
+import profitAcceleratorVerticalImg from '../assets/images/profit_accelerator_vertical_1797195159603.jpg';
+
+const MODAL_COVERS_BY_KEY: Record<string, string> = {
+  'applying-the-atm-model-to-agriculture': atmModelVerticalImg,
+  'agricultural-content-monetization-blueprint': monetizationBlueprintVerticalImg,
+  'wealth-pathways-in-agriculture': wealthPathwaysVerticalImg,
+  'profit-accelerator-kit': profitAcceleratorVerticalImg,
+};
+
+const DEFAULT_BOOK_STORAGE_COVER: Record<string, string> = {
+  'applying-the-atm-model-to-agriculture': 'assets/aistudio/Gemini_Generated_Image_nhwb8unhwb8unhwb__1__f670a572.jpeg',
+  'agricultural-content-monetization-blueprint': 'assets/aistudio/Gemini_Generated_Image_wwv1nawwv1nawwv1__1__1a7ce176.jpeg',
+  'wealth-pathways-in-agriculture': 'assets/aistudio/Gemini_Generated_Image_dozf0tdozf0tdozf__1__738c7a91.jpeg',
+  'profit-accelerator-kit': 'assets/aistudio/1797194897473_e7089980.jpg',
+};
+
+export type NewBookInput = {
+  title: string;
+  subtitle: string;
+  year: string;
+  description: string;
+  fullCopy?: string;
+  coverImage: string;
+  coverFit?: 'cover' | 'contain';
+  orderUrl?: string;
+  highlights: string[];
+};
+
+export type NewArticleInput = {
+  title: string;
+  category: Article['category'];
+  date: string;
+  readTime: string;
+  excerpt: string;
+  content: string;
+  author: string;
+  image: string;
+};
+
+export type CommentTargetType = 'article' | 'book';
+
+export interface CommentItem {
+  id: string;
+  targetType: CommentTargetType;
+  targetId: string;
+  authorName: string;
+  text: string;
+  createdAtMs: number;
+}
+
+export type NewCommentInput = {
+  targetType: CommentTargetType;
+  targetId: string;
+  authorName: string;
+  text: string;
+};
+
+interface ContentContextValue {
+  books: Book[];
+  articles: Article[];
+  comments: CommentItem[];
+  loading: boolean;
+  isSeeded: boolean;
+  user: User | null;
+  authReady: boolean;
+  isAdmin: boolean;
+  adminChecked: boolean;
+  signInWithGoogle: () => Promise<void>;
+  signOutOwner: () => Promise<void>;
+  refreshContent: () => Promise<void>;
+  addBook: (input: NewBookInput) => Promise<void>;
+  updateBook: (bookId: string, input: NewBookInput) => Promise<void>;
+  deleteBook: (bookId: string) => Promise<void>;
+  addArticle: (input: NewArticleInput) => Promise<void>;
+  updateArticle: (articleId: string, input: NewArticleInput) => Promise<void>;
+  deleteArticle: (articleId: string) => Promise<void>;
+  addComment: (input: NewCommentInput) => Promise<void>;
+  deleteComment: (commentId: string) => Promise<void>;
+}
+
+const ContentContext = createContext<ContentContextValue | null>(null);
+
+function resolveAssetUrl(pathOrUrl: string): string {
+  if (
+    !pathOrUrl ||
+    pathOrUrl.startsWith('http://') ||
+    pathOrUrl.startsWith('https://') ||
+    pathOrUrl.startsWith('data:') ||
+    pathOrUrl.startsWith('/')
+  ) {
+    return pathOrUrl;
+  }
+  return `${import.meta.env.BASE_URL}${pathOrUrl}`;
+}
+
+function normalizeStoredAssetUrl(url: string): string {
+  const trimmed = url.trim();
+  const basePrefix = `${import.meta.env.BASE_URL}assets/`;
+  if (trimmed.startsWith(basePrefix)) {
+    return `assets/${trimmed.slice(basePrefix.length)}`;
+  }
+  return trimmed;
+}
+
+function isOfflineOrUnavailableError(err: unknown): boolean {
+  if (!(err instanceof Error)) return false;
+  const msg = err.message.toLowerCase();
+  const code = (err as { code?: string }).code?.toLowerCase() || '';
+  return (
+    code === 'unavailable' ||
+    msg.includes('client is offline') ||
+    msg.includes('backend didn\'t respond') ||
+    msg.includes('network')
+  );
+}
+
+function makeSlugId(title: string, prefix: string): string {
+  const base = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 72);
+  const suffix = Math.random().toString(36).slice(2, 8);
+  const raw = `${base || prefix}-${suffix}`;
+  return raw.slice(0, 120);
+}
+
+function clampString(value: string, maxLen: number): string {
+  return value.trim().slice(0, maxLen);
+}
+
+function serializeDefaultBook(book: Book, index: number, ownerId: string) {
+  const coverImage = DEFAULT_BOOK_STORAGE_COVER[book.id] || clampString(book.coverImage, 250000);
+  const payload: Record<string, unknown> = {
+    title: clampString(book.title, 200),
+    subtitle: clampString(book.subtitle, 300),
+    year: clampString(book.year, 20),
+    description: clampString(book.description, 1000),
+    coverImage,
+    modalCoverKey: book.id,
+    highlights: book.highlights.map((h) => clampString(h, 500)).filter(Boolean).slice(0, 20),
+    sortOrder: index + 1,
+    ownerId,
+    createdAt: serverTimestamp(),
+  };
+  if (book.fullCopy?.trim()) {
+    payload.fullCopy = clampString(book.fullCopy, 12000);
+  }
+  if (book.coverFit) {
+    payload.coverFit = book.coverFit;
+  }
+  if (book.orderUrl?.trim()) {
+    payload.orderUrl = clampString(book.orderUrl, 500);
+  }
+  return payload;
+}
+
+function serializeDefaultArticle(article: Article, index: number, ownerId: string) {
+  return {
+    title: clampString(article.title, 250),
+    category: article.category,
+    date: clampString(article.date, 60),
+    readTime: clampString(article.readTime, 40),
+    excerpt: clampString(article.excerpt, 1000),
+    content: clampString(article.content, 30000),
+    author: clampString(article.author, 120),
+    image: clampString(article.image, 250000),
+    sortOrder: index + 1,
+    ownerId,
+    createdAt: serverTimestamp(),
+  };
+}
+
+export function ContentProvider({ children }: { children: ReactNode }) {
+  const [books, setBooks] = useState<Book[]>(DEFAULT_BOOKS);
+  const [articles, setArticles] = useState<Article[]>(DEFAULT_ARTICLES);
+  const [comments, setComments] = useState<CommentItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [isSeeded, setIsSeeded] = useState(false);
+
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminChecked, setAdminChecked] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
+      setUser(nextUser);
+      setAuthReady(true);
+      setAdminChecked(false);
+      if (nextUser) {
+        const adminStatus = await checkIsAdminUser(nextUser);
+        setIsAdmin(adminStatus);
+      } else {
+        setIsAdmin(false);
+      }
+      setAdminChecked(true);
+    });
+    return unsubscribe;
+  }, []);
+
+  const refreshContent = useCallback(async () => {
+    setLoading(true);
+    try {
+      let commentsSnap;
+      try {
+        commentsSnap = await getDocs(
+          query(collection(db, 'comments'), orderBy('createdAt', 'desc'), limit(200)),
+        );
+      } catch (err) {
+        if (isOfflineOrUnavailableError(err)) {
+          console.warn('Firestore is currently unreachable; using cached content.');
+          setLoading(false);
+          return;
+        }
+        handleFirestoreError(err, OperationType.LIST, 'comments');
+      }
+
+      const loadedComments: CommentItem[] = commentsSnap.docs.map((docSnap) => {
+        const data = docSnap.data();
+        const createdAtVal = data.createdAt;
+        const createdAtMs =
+          createdAtVal instanceof Timestamp
+            ? createdAtVal.toMillis()
+            : typeof createdAtVal?.toMillis === 'function'
+              ? createdAtVal.toMillis()
+              : Date.now();
+        return {
+          id: docSnap.id,
+          targetType: data.targetType === 'book' ? 'book' : 'article',
+          targetId: String(data.targetId || ''),
+          authorName: String(data.authorName || 'Reader'),
+          text: String(data.text || ''),
+          createdAtMs,
+        };
+      });
+      setComments(loadedComments);
+
+      const metaRef = doc(db, 'site_meta', 'catalog');
+      let metaSnap;
+      try {
+        metaSnap = await getDoc(metaRef);
+      } catch (err) {
+        if (isOfflineOrUnavailableError(err)) {
+          console.warn('Firestore is currently unreachable; using default catalog.');
+          setLoading(false);
+          return;
+        }
+        handleFirestoreError(err, OperationType.GET, 'site_meta/catalog');
+      }
+
+      const seededFlag = Boolean(metaSnap?.exists() && metaSnap.data()?.seeded === true);
+      setIsSeeded(seededFlag);
+
+      if (!seededFlag) {
+        setBooks(DEFAULT_BOOKS);
+        setArticles(DEFAULT_ARTICLES);
+        setLoading(false);
+        return;
+      }
+
+      let booksSnap;
+      try {
+        booksSnap = await getDocs(
+          query(collection(db, 'books'), orderBy('sortOrder', 'asc'), limit(100)),
+        );
+      } catch (err) {
+        if (isOfflineOrUnavailableError(err)) {
+          setLoading(false);
+          return;
+        }
+        handleFirestoreError(err, OperationType.LIST, 'books');
+      }
+
+      let articlesSnap;
+      try {
+        articlesSnap = await getDocs(
+          query(collection(db, 'articles'), orderBy('sortOrder', 'asc'), limit(100)),
+        );
+      } catch (err) {
+        if (isOfflineOrUnavailableError(err)) {
+          setLoading(false);
+          return;
+        }
+        handleFirestoreError(err, OperationType.LIST, 'articles');
+      }
+
+      const loadedBooks: Book[] = booksSnap.docs.map((docSnap) => {
+        const data = docSnap.data();
+        const modalKey = typeof data.modalCoverKey === 'string' ? data.modalCoverKey : '';
+        return {
+          id: docSnap.id,
+          title: String(data.title || ''),
+          subtitle: String(data.subtitle || ''),
+          year: String(data.year || ''),
+          description: String(data.description || ''),
+          fullCopy: typeof data.fullCopy === 'string' ? data.fullCopy : undefined,
+          coverImage: resolveAssetUrl(String(data.coverImage || '')),
+          modalCoverImage: MODAL_COVERS_BY_KEY[modalKey],
+          coverFit: data.coverFit === 'contain' || data.coverFit === 'cover' ? data.coverFit : undefined,
+          orderUrl: typeof data.orderUrl === 'string' && data.orderUrl ? data.orderUrl : undefined,
+          highlights: Array.isArray(data.highlights)
+            ? data.highlights.filter((item): item is string => typeof item === 'string')
+            : [],
+        };
+      });
+
+      const loadedArticles: Article[] = articlesSnap.docs.map((docSnap) => {
+        const data = docSnap.data();
+        return {
+          id: docSnap.id,
+          title: String(data.title || ''),
+          category: (data.category as Article['category']) || 'Agribusiness',
+          date: String(data.date || ''),
+          readTime: String(data.readTime || ''),
+          excerpt: String(data.excerpt || ''),
+          content: String(data.content || ''),
+          author: String(data.author || 'Peace Adaeze'),
+          image: resolveAssetUrl(String(data.image || '')),
+        };
+      });
+
+      setBooks(loadedBooks);
+      setArticles(loadedArticles);
+    } catch (err) {
+      console.warn('Unable to sync Firestore content, keeping cached content:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshContent();
+  }, [refreshContent]);
+
+  const signInWithGoogle = useCallback(async () => {
+    await signInWithPopup(auth, googleProvider);
+  }, []);
+
+  const signOutOwner = useCallback(async () => {
+    await signOut(auth);
+  }, []);
+
+  const seedDefaultsIfNeeded = useCallback(
+    async (
+      uid: string,
+      options?: { excludeBookId?: string; excludeArticleId?: string },
+    ): Promise<boolean> => {
+      const metaRef = doc(db, 'site_meta', 'catalog');
+      let metaSnap;
+      try {
+        metaSnap = await getDoc(metaRef);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.GET, 'site_meta/catalog');
+      }
+
+      if (metaSnap.exists() && metaSnap.data()?.seeded === true) {
+        return false;
+      }
+
+      const batch = writeBatch(db);
+      DEFAULT_BOOKS.forEach((book, idx) => {
+        if (options?.excludeBookId && book.id === options.excludeBookId) return;
+        batch.set(doc(db, 'books', book.id), serializeDefaultBook(book, idx, uid));
+      });
+      DEFAULT_ARTICLES.forEach((article, idx) => {
+        if (options?.excludeArticleId && article.id === options.excludeArticleId) return;
+        batch.set(doc(db, 'articles', article.id), serializeDefaultArticle(article, idx, uid));
+      });
+      batch.set(metaRef, {
+        seeded: true,
+        updatedBy: uid,
+        updatedAt: serverTimestamp(),
+      });
+
+      try {
+        await batch.commit();
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, 'site_meta/catalog');
+      }
+      setIsSeeded(true);
+      return true;
+    },
+    [],
+  );
+
+  const addBook = useCallback(
+    async (input: NewBookInput) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      await seedDefaultsIfNeeded(uid);
+
+      const id = makeSlugId(input.title, 'book');
+      const highlights = input.highlights
+        .map((h) => clampString(h, 500))
+        .filter(Boolean)
+        .slice(0, 20);
+
+      const payload: Record<string, unknown> = {
+        title: clampString(input.title, 200),
+        subtitle: clampString(input.subtitle, 300),
+        year: clampString(input.year, 20),
+        description: clampString(input.description, 1000),
+        coverImage: clampString(input.coverImage, 250000),
+        highlights,
+        sortOrder: -Date.now(),
+        ownerId: uid,
+        createdAt: serverTimestamp(),
+      };
+      if (input.fullCopy?.trim()) {
+        payload.fullCopy = clampString(input.fullCopy, 12000);
+      }
+      if (input.coverFit) {
+        payload.coverFit = input.coverFit;
+      }
+      if (input.orderUrl?.trim()) {
+        payload.orderUrl = clampString(input.orderUrl, 500);
+      }
+
+      const path = `books/${id}`;
+      try {
+        await setDoc(doc(db, 'books', id), payload);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.CREATE, path);
+      }
+
+      await refreshContent();
+    },
+    [refreshContent, seedDefaultsIfNeeded],
+  );
+
+  const updateBook = useCallback(
+    async (bookId: string, input: NewBookInput) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      await seedDefaultsIfNeeded(uid);
+
+      const existingBook = books.find((b) => b.id === bookId);
+      const normalizedCover = clampString(normalizeStoredAssetUrl(input.coverImage), 250000);
+      const existingNormalizedCover = existingBook
+        ? normalizeStoredAssetUrl(existingBook.coverImage)
+        : '';
+      const coverChanged = Boolean(existingNormalizedCover && normalizedCover !== existingNormalizedCover);
+
+      const highlights = input.highlights
+        .map((h) => clampString(h, 500))
+        .filter(Boolean)
+        .slice(0, 20);
+
+      const updates: Record<string, unknown> = {
+        title: clampString(input.title, 200),
+        subtitle: clampString(input.subtitle, 300),
+        year: clampString(input.year, 20),
+        description: clampString(input.description, 1000),
+        coverImage: normalizedCover,
+        highlights,
+        fullCopy: input.fullCopy?.trim() ? clampString(input.fullCopy, 12000) : deleteField(),
+        orderUrl: input.orderUrl?.trim() ? clampString(input.orderUrl, 500) : deleteField(),
+      };
+
+      if (input.coverFit) {
+        updates.coverFit = input.coverFit;
+      } else {
+        updates.coverFit = deleteField();
+      }
+
+      if (coverChanged) {
+        updates.modalCoverKey = deleteField();
+      }
+
+      const path = `books/${bookId}`;
+      try {
+        await updateDoc(doc(db, 'books', bookId), updates);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.UPDATE, path);
+      }
+
+      await refreshContent();
+    },
+    [books, refreshContent, seedDefaultsIfNeeded],
+  );
+
+  const deleteBook = useCallback(
+    async (bookId: string) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      const seededJustNow = await seedDefaultsIfNeeded(uid, { excludeBookId: bookId });
+      if (!seededJustNow) {
+        const path = `books/${bookId}`;
+        try {
+          await deleteDoc(doc(db, 'books', bookId));
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, path);
+        }
+      }
+
+      await refreshContent();
+    },
+    [refreshContent, seedDefaultsIfNeeded],
+  );
+
+  const addArticle = useCallback(
+    async (input: NewArticleInput) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      await seedDefaultsIfNeeded(uid);
+
+      const id = makeSlugId(input.title, 'article');
+      const payload = {
+        title: clampString(input.title, 250),
+        category: input.category,
+        date: clampString(input.date, 60),
+        readTime: clampString(input.readTime, 40),
+        excerpt: clampString(input.excerpt, 1000),
+        content: clampString(input.content, 30000),
+        author: clampString(input.author, 120),
+        image: clampString(normalizeStoredAssetUrl(input.image), 250000),
+        sortOrder: -Date.now(),
+        ownerId: uid,
+        createdAt: serverTimestamp(),
+      };
+
+      const path = `articles/${id}`;
+      try {
+        await setDoc(doc(db, 'articles', id), payload);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.CREATE, path);
+      }
+
+      await refreshContent();
+    },
+    [refreshContent, seedDefaultsIfNeeded],
+  );
+
+  const updateArticle = useCallback(
+    async (articleId: string, input: NewArticleInput) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      await seedDefaultsIfNeeded(uid);
+
+      const updates = {
+        title: clampString(input.title, 250),
+        category: input.category,
+        date: clampString(input.date, 60),
+        readTime: clampString(input.readTime, 40),
+        excerpt: clampString(input.excerpt, 1000),
+        content: clampString(input.content, 30000),
+        author: clampString(input.author, 120),
+        image: clampString(normalizeStoredAssetUrl(input.image), 250000),
+      };
+
+      const path = `articles/${articleId}`;
+      try {
+        await updateDoc(doc(db, 'articles', articleId), updates);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.UPDATE, path);
+      }
+
+      await refreshContent();
+    },
+    [refreshContent, seedDefaultsIfNeeded],
+  );
+
+  const deleteArticle = useCallback(
+    async (articleId: string) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      const seededJustNow = await seedDefaultsIfNeeded(uid, { excludeArticleId: articleId });
+      if (!seededJustNow) {
+        const path = `articles/${articleId}`;
+        try {
+          await deleteDoc(doc(db, 'articles', articleId));
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, path);
+        }
+      }
+
+      await refreshContent();
+    },
+    [refreshContent, seedDefaultsIfNeeded],
+  );
+
+  const addComment = useCallback(
+    async (input: NewCommentInput) => {
+      const cleanAuthor = clampString(input.authorName, 80);
+      const cleanText = clampString(input.text, 1500);
+      const cleanTargetId = clampString(input.targetId, 128);
+      if (!cleanAuthor || !cleanText || !cleanTargetId) {
+        throw new Error('Please enter your name and comment.');
+      }
+
+      const id = makeSlugId('comment', 'c');
+      const payload = {
+        targetType: input.targetType,
+        targetId: cleanTargetId,
+        authorName: cleanAuthor,
+        text: cleanText,
+        createdAt: serverTimestamp(),
+      };
+
+      const path = `comments/${id}`;
+      try {
+        await setDoc(doc(db, 'comments', id), payload);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.CREATE, path);
+      }
+
+      await refreshContent();
+    },
+    [refreshContent],
+  );
+
+  const deleteComment = useCallback(
+    async (commentId: string) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      const path = `comments/${commentId}`;
+      try {
+        await deleteDoc(doc(db, 'comments', commentId));
+      } catch (err) {
+        handleFirestoreError(err, OperationType.DELETE, path);
+      }
+
+      await refreshContent();
+    },
+    [refreshContent],
+  );
+
+  return (
+    <ContentContext.Provider
+      value={{
+        books,
+        articles,
+        comments,
+        loading,
+        isSeeded,
+        user,
+        authReady,
+        isAdmin,
+        adminChecked,
+        signInWithGoogle,
+        signOutOwner,
+        refreshContent,
+        addBook,
+        updateBook,
+        deleteBook,
+        addArticle,
+        updateArticle,
+        deleteArticle,
+        addComment,
+        deleteComment,
+      }}
+    >
+      {children}
+    </ContentContext.Provider>
+  );
+}
+
+export function useContent(): ContentContextValue {
+  const ctx = useContext(ContentContext);
+  if (!ctx) {
+    throw new Error('useContent must be used inside ContentProvider');
+  }
+  return ctx;
+}

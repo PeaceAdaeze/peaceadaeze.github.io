@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sprout, ArrowRight, Linkedin, Instagram, Facebook, Mail, CheckCircle2 } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 
 export default function Footer() {
+  const { books } = useContent();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -126,7 +128,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li><Link to="/insights#articles" className="hover:text-white transition-colors">Articles & Blog</Link></li>
-              <li><Link to="/insights#books" className="hover:text-white transition-colors">Published Books (4)</Link></li>
+              <li><Link to="/insights#books" className="hover:text-white transition-colors">Published Books ({books.length})</Link></li>
               <li><Link to="/insights#media" className="hover:text-white transition-colors">Media Features</Link></li>
               <li><Link to="/portfolio" className="hover:text-white transition-colors">Project Gallery</Link></li>
               <li><Link to="/about#cv" className="hover:text-white transition-colors">Download Executive CV</Link></li>
@@ -152,10 +154,11 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
           <p>© {new Date().getFullYear()} Peace Adaeze Anyaeriuba. All rights reserved.</p>
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link to="/privacy" className="hover:text-zinc-300 transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-zinc-300 transition-colors">Terms of Use</Link>
             <Link to="/contact" className="hover:text-zinc-300 transition-colors">Contact Support</Link>
+            <Link to="/admin" className="text-[#B69A5A]/80 hover:text-[#B69A5A] transition-colors">Owner Portal</Link>
           </div>
         </div>
 

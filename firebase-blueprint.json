@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "Book": {
+      "title": "Book",
+      "description": "A published agribusiness or personal growth book displayed in the portfolio and Insights catalog.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The title of the book."
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "A concise subtitle describing the book focus."
+        },
+        "year": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "description": "Publication year or edition label."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Short summary shown on book cards."
+        },
+        "fullCopy": {
+          "type": "string",
+          "maxLength": 12000,
+          "description": "Extended book overview shown inside the Learn More modal."
+        },
+        "coverImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000,
+          "description": "Public URL, relative asset path, or compact compressed data URL for the book cover."
+        },
+        "modalCoverKey": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional identifier for bundled vertical modal artwork."
+        },
+        "coverFit": {
+          "type": "string",
+          "enum": ["cover", "contain"],
+          "description": "Image fit preference on card thumbnails."
+        },
+        "orderUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional external purchase or Selar URL."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 20 key takeaways listed inside the book details modal."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric sort position for ordering books."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the site owner who created the book entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the book was created."
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "year",
+        "description",
+        "coverImage",
+        "highlights",
+        "sortOrder",
+        "ownerId",
+        "createdAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "A published article or thought-leadership essay displayed in Insights and on the Homepage.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "description": "The title of the article."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Agribusiness", "Agronomy", "Purpose & Leadership", "Women Empowerment"],
+          "description": "Topic category for filtering."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Human-readable publication date string."
+        },
+        "readTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Estimated reading time label."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Short teaser shown on article cards."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30000,
+          "description": "Full body content of the article."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Author display name."
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000,
+          "description": "Header cover image URL, relative path, or compact compressed data URL."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric sort position for ordering articles."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the site owner who created the article."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the article was created."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "date",
+        "readTime",
+        "excerpt",
+        "content",
+        "author",
+        "image",
+        "sortOrder",
+        "ownerId",
+        "createdAt"
+      ]
+    },
+    "CatalogMeta": {
+      "title": "CatalogMeta",
+      "description": "Tracks whether the default books and articles have been initialized into Firestore.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "True once initial default books and articles have been synced to Firestore."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who updated the catalog state."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last catalog state update."
+        }
+      },
+      "required": ["seeded", "updatedBy", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized website administrator record managed outside client write paths.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "description": "Administrator email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Assigned role."
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A public reader comment on a published article or book.",
+      "type": "object",
+      "properties": {
+        "targetType": {
+          "type": "string",
+          "enum": ["article", "book"],
+          "description": "Whether the comment is on an article or a book."
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID of the target article or book."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the commenter."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "description": "Comment body text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the comment was submitted."
+        }
+      },
+      "required": ["targetType", "targetId", "authorName", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/books/{bookId}": {
+      "schema": { "$ref": "#/entities/Book" },
+      "description": "Published books catalog managed by the website owner and readable by all visitors."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Published articles catalog managed by the website owner and readable by all visitors."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Public comments on articles and books; readable by all, writable with validation, deletable by owner."
+    },
+    "/site_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/CatalogMeta" },
+      "description": "Catalog initialization marker document (catalog)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Optional explicit admin allowlist keyed by Firebase Auth UID."
+    }
+  }
+}

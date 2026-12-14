@@ -36,6 +36,14 @@ export default function Expertise() {
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
               Agronomy & Agricultural Consulting
             </h2>
+            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
+              <img 
+                src={peaceGreenhouseImg} 
+                alt="Peace Adaeze inspecting pepper crops inside commercial greenhouse" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center opacity-95"
+              />
+            </div>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
               Modern agriculture requires precision, scientific rigor, and advanced climate-smart engineering. I specialize in designing and managing multi-span greenhouse complexes and automated drip fertigation systems.
             </p>
@@ -68,70 +76,56 @@ export default function Expertise() {
               </Link>
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
-              <img 
-                src={peaceGreenhouseImg} 
-                alt="Peace Adaeze inspecting pepper crops inside commercial greenhouse" 
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center opacity-95"
-              />
-            </div>
-          </div>
         </div>
       </section>
 
       {/* 2. Agribusiness & Monetization */}
       <section id="agribusiness" className="bg-[#18181B] py-20 border-y border-white/10 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#121212]">
-                <img 
-                  src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=1000" 
-                  alt="Agribusiness Strategy" 
-                  className="w-full h-full object-cover opacity-90"
-                />
+          <div className="max-w-3xl mx-auto space-y-6">
+            <div className="inline-flex items-center gap-2 bg-[#121212] text-[#D4AF37] px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/30">
+              <TrendingUp className="w-4 h-4" /> Pillar Two
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+              Agribusiness & Monetization Strategy
+            </h2>
+            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#121212]">
+              <img 
+                src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=1000" 
+                alt="Agribusiness Strategy" 
+                className="w-full h-full object-cover opacity-90"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Producing crops is only half the battle. True agricultural success requires robust financial literacy, unit economic modeling, and strategic value addition to eliminate post-harvest losses and secure high-margin markets.
+            </p>
+            <div className="space-y-3 pt-2">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="font-semibold text-sm text-white">Agricultural Monetization & Value Chains</h4>
+                  <p className="text-xs text-zinc-400">Transitioning from raw farmgate sales to profitable packaged agro-processing.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="font-semibold text-sm text-white">Farm Unit Economics & Financial Literacy</h4>
+                  <p className="text-xs text-zinc-400">Cost-benefit analysis, inventory tracking, and capital allocation frameworks.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="font-semibold text-sm text-white">Commercial Off-Take Partnerships</h4>
+                  <p className="text-xs text-zinc-400">Securing institutional buyers, supermarket supply chains, and export channels.</p>
+                </div>
               </div>
             </div>
-            <div className="lg:col-span-6 space-y-6 order-1 lg:order-2">
-              <div className="inline-flex items-center gap-2 bg-[#121212] text-[#D4AF37] px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/30">
-                <TrendingUp className="w-4 h-4" /> Pillar Two
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-                Agribusiness & Monetization Strategy
-              </h2>
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                Producing crops is only half the battle. True agricultural success requires robust financial literacy, unit economic modeling, and strategic value addition to eliminate post-harvest losses and secure high-margin markets.
-              </p>
-              <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm text-white">Agricultural Monetization & Value Chains</h4>
-                    <p className="text-xs text-zinc-400">Transitioning from raw farmgate sales to profitable packaged agro-processing.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm text-white">Farm Unit Economics & Financial Literacy</h4>
-                    <p className="text-xs text-zinc-400">Cost-benefit analysis, inventory tracking, and capital allocation frameworks.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm text-white">Commercial Off-Take Partnerships</h4>
-                    <p className="text-xs text-zinc-400">Securing institutional buyers, supermarket supply chains, and export channels.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-4">
-                <Link to="/work-with-peace" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
-                  Book Business Advisory <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+            <div className="pt-4">
+              <Link to="/work-with-peace" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
+                Book Business Advisory <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
@@ -139,55 +133,51 @@ export default function Expertise() {
 
       {/* 3. Agribusiness Influence & Education */}
       <section id="influence" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 bg-[#18181B] text-[#D4AF37] px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/30">
-              <Award className="w-4 h-4" /> Pillar Three
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              Agribusiness Influence & Thought Leadership
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Empowering the next generation of agronomists and entrepreneurs through digital thought leadership, published books, masterclasses, and keynote speaking engagements.
-            </p>
-            <div className="space-y-3 pt-2">
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-sm text-white">Keynote Speaking & Masterclasses</h4>
-                  <p className="text-xs text-zinc-400">Delivering high-impact sessions on agricultural innovation, youth empowerment, and purposeful leadership.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-sm text-white">Authorial Publications (8 Books)</h4>
-                  <p className="text-xs text-zinc-400">Authoritative guides on greenhouse mastery, agripreneurship, and personal purpose.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-sm text-white">Digital Community (18K+ Followers)</h4>
-                  <p className="text-xs text-zinc-400">Cultivating an engaged professional community across LinkedIn and digital platforms.</p>
-                </div>
+        <div className="max-w-3xl mx-auto space-y-6">
+          <div className="inline-flex items-center gap-2 bg-[#18181B] text-[#D4AF37] px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/30">
+            <Award className="w-4 h-4" /> Pillar Three
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            Agribusiness Influence & Thought Leadership
+          </h2>
+          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
+            <img 
+              src={peaceInfluenceImg} 
+              alt="Peace Adaeze leading a practical nursery training session in the greenhouse" 
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center opacity-95"
+            />
+          </div>
+          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+            Empowering the next generation of agronomists and entrepreneurs through digital thought leadership, published books, masterclasses, and keynote speaking engagements.
+          </p>
+          <div className="space-y-3 pt-2">
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-sm text-white">Keynote Speaking & Masterclasses</h4>
+                <p className="text-xs text-zinc-400">Delivering high-impact sessions on agricultural innovation, youth empowerment, and purposeful leadership.</p>
               </div>
             </div>
-            <div className="pt-4">
-              <Link to="/work-with-peace" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
-                Invite Peace to Speak <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-sm text-white">Authorial Publications (8 Books)</h4>
+                <p className="text-xs text-zinc-400">Authoritative guides on greenhouse mastery, agripreneurship, and personal purpose.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-sm text-white">Digital Community (18K+ Followers)</h4>
+                <p className="text-xs text-zinc-400">Cultivating an engaged professional community across LinkedIn and digital platforms.</p>
+              </div>
             </div>
           </div>
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
-              <img 
-                src={peaceInfluenceImg} 
-                alt="Peace Adaeze leading a practical nursery training session in the greenhouse" 
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center opacity-95"
-              />
-            </div>
+          <div className="pt-4">
+            <Link to="/work-with-peace" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
+              Invite Peace to Speak <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
