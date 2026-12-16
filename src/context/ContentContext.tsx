@@ -20,7 +20,7 @@ import {
   setDoc,
   updateDoc,
   writeBatch,
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import {
   ARTICLES as DEFAULT_ARTICLES,
   BOOKS as DEFAULT_BOOKS,
@@ -149,7 +149,10 @@ function isOfflineOrUnavailableError(err: unknown): boolean {
   return (
     code === 'unavailable' ||
     msg.includes('client is offline') ||
+    msg.includes('offline') ||
     msg.includes('backend didn\'t respond') ||
+    msg.includes('failed to fetch') ||
+    msg.includes('load failed') ||
     msg.includes('network')
   );
 }

@@ -1,16 +1,10 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, User } from 'firebase/auth';
-import { getDoc, getDocFromServer, initializeFirestore, doc } from 'firebase/firestore';
+import { doc, getDoc, getFirestore } from 'firebase/firestore/lite';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
-export const db = initializeFirestore(
-  app,
-  {
-    experimentalForceLongPolling: true,
-  },
-  firebaseConfig.firestoreDatabaseId,
-);
+export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -74,10 +68,13 @@ export function handleFirestoreError(
 
 export async function testConnection(): Promise<void> {
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
+    await getDoc(doc(db, 'site_meta', 'catalog'));
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
+    const message = error instanceof Error ? error.message.toLowerCase() : '';
+    if (message.includes('does not exist') || message.includes('api key')) {
       console.error('Please check your Firebase configuration.');
+    } else {
+      console.warn('Firestore connection check deferred:', error);
     }
   }
 }
