@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ContentProvider } from './context/ContentContext';
 import Layout from './components/Layout';
@@ -26,6 +26,7 @@ export default function App() {
         <HashRouter>
           <Layout>
             <Routes>
+              <Route index element={<Home />} />
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/expertise" element={<Expertise />} />
@@ -38,7 +39,7 @@ export default function App() {
               <Route path="/work-with-peace" element={<WorkWithPeace />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="*" element={<Home />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Layout>
         </HashRouter>

@@ -351,20 +351,6 @@ export const KALONE_PRODUCTS: {
     category: 'Value-Added Grains',
     description: '100% natural, preservative-free pap powder crafted from carefully selected maize—rich in energy, easy to prepare, and packaged for up to 3 months shelf life across 100g, 200g, 500g, and 1kg pouches.',
     image: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_hud3qyhud3qyhud3__1__46e7653d.jpeg`
-  },
-  {
-    id: 'kalone-organic-vegetables',
-    name: 'Kaloné Greenhouse Fresh Produce',
-    category: 'Fresh Vegetables',
-    description: 'Pesticide-free bell peppers, vine tomatoes, and cucumbers harvested at peak ripeness from our managed greenhouses.',
-    image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&q=80&w=800'
-  },
-  {
-    id: 'kalone-agro-spices',
-    name: 'Kaloné Natural Agro-Spices & Flour',
-    category: 'Processed Foods',
-    description: 'Pure, stone-milled plantain and cassava flour processed under strict ISO-grade hygiene standards.',
-    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=800'
   }
 ];
 

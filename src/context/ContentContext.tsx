@@ -34,6 +34,7 @@ import {
   db,
   googleProvider,
   handleFirestoreError,
+  isFirestoreReachable,
 } from '../lib/firebase';
 import monetizationBlueprintVerticalImg from '../assets/images/monetization_blueprint_vertical_1797021793034.jpg';
 import wealthPathwaysVerticalImg from '../assets/images/wealth_pathways_vertical_1797021794929.jpg';
@@ -153,6 +154,8 @@ function isOfflineOrUnavailableError(err: unknown): boolean {
     msg.includes('backend didn\'t respond') ||
     msg.includes('failed to fetch') ||
     msg.includes('load failed') ||
+    msg.includes('http error has no status') ||
+    msg.includes('rpc_error') ||
     msg.includes('network')
   );
 }
@@ -245,6 +248,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const refreshContent = useCallback(async () => {
     setLoading(true);
     try {
+      const reachable = await isFirestoreReachable();
+      if (!reachable) {
+        setLoading(false);
+        return;
+      }
+
       let commentsSnap;
       try {
         commentsSnap = await getDocs(
@@ -374,6 +383,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void refreshContent();
+    const handleOnline = () => {
+      void refreshContent();
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
   }, [refreshContent]);
 
   const signInWithGoogle = useCallback(async () => {

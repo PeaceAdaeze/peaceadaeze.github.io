@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Building2, Sprout, CheckCircle2, ArrowRight, ShieldCheck, Mail } from 'lucide-react';
+import { Building2, ArrowRight } from 'lucide-react';
 import { KALONE_PRODUCTS } from '../data/content';
 
 export default function KaloneFood() {
@@ -21,12 +21,13 @@ export default function KaloneFood() {
               Founded and led by Peace Adaeze Anyaeriuba, Kaloné Food is an independent agricultural value-addition and food processing brand transforming raw harvests into hygienic, export-grade consumer foods.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a 
-                href="#products" 
-                className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all"
+              <button
+                type="button"
+                onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all cursor-pointer"
               >
                 Explore Products
-              </a>
+              </button>
               <Link 
                 to="/work-with-peace" 
                 className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
@@ -38,39 +39,37 @@ export default function KaloneFood() {
         </div>
       </section>
 
-      {/* Brand Story & Mission */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Value Addition Excellence</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              From Farm Gate to Consumer Table
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              At Kaloné Food, we believe that agriculture does not end at harvesting. By establishing rigorous processing standards, state-of-the-art packaging, and transparent supply chains, we ensure that every household receives wholesome, nutritious, and safe food products.
-            </p>
-            <div className="space-y-3">
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                <span className="text-xs sm:text-sm text-zinc-300">ISO-grade hygiene standards in processing and stone-milling.</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                <span className="text-xs sm:text-sm text-zinc-300">Moisture-proof, export-ready vacuum packaging.</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
-                <span className="text-xs sm:text-sm text-zinc-300">Direct outgrower partnerships supporting local farming clusters.</span>
-              </div>
-            </div>
+      {/* About Kaloné Foods */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-10">
+          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[3/2] bg-[#18181B]">
+            <img 
+              src={`${import.meta.env.BASE_URL}assets/aistudio/IMG-20260909-WA0019_deaae601.jpg`} 
+              alt="Kaloné Foods" 
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center"
+            />
           </div>
-          <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
-              <img 
-                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000" 
-                alt="Food Processing" 
-                className="w-full h-full object-cover opacity-90"
-              />
+          <div className="space-y-5">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+              About Kaloné Foods
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed text-justify">
+              <p>
+                Kaloné Foods is an African food-processing and value-addition company focused on transforming agricultural produce into convenient, market-ready food products that connect traditional food culture with modern consumer needs.
+              </p>
+              <p>
+                Built on the belief that Africa’s agricultural wealth holds enormous potential beyond the production of raw commodities, Kaloné Foods seeks to bridge the gap between agricultural production and consumer markets through food processing, product development, packaging and value addition.
+              </p>
+              <p>
+                Our focus is on taking familiar agricultural food products, preserving their traditional appeal while improving their convenience, presentation, accessibility and market potential.
+              </p>
+              <p>
+                We recognise that the future of agriculture is not limited to growing food. It also lies in what happens after harvest: how agricultural produce is processed, preserved, packaged, distributed, marketed and transformed into products that meet the changing needs of consumers.
+              </p>
+              <p>
+                At Kaloné Foods, we are building around this opportunity.
+              </p>
             </div>
           </div>
         </div>
@@ -89,7 +88,7 @@ export default function KaloneFood() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className={`grid gap-8 ${KALONE_PRODUCTS.length === 1 ? 'grid-cols-1 max-w-lg mx-auto' : 'grid-cols-1 md:grid-cols-3'}`}>
             {KALONE_PRODUCTS.map((prod) => (
               <div key={prod.id} className="bg-[#121212] rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col group">
                 <div className={`relative h-60 overflow-hidden ${prod.imageFit === 'contain' ? 'bg-[#fdf3d7] flex items-center justify-center' : ''}`}>

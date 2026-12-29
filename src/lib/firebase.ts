@@ -66,20 +66,50 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-export async function testConnection(): Promise<void> {
+const RUN_QUERY_URL = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents:runQuery?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+
+export async function isFirestoreReachable(timeoutMs = 5000): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return false;
+  }
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const response = await fetch(RUN_QUERY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'comments' }],
+          limit: 1,
+        },
+      }),
+      signal: controller?.signal,
+    });
+    return response.status > 0;
+  } catch {
+    return false;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+export async function testConnection(): Promise<boolean> {
+  const reachable = await isFirestoreReachable();
+  if (!reachable) {
+    return false;
+  }
   try {
     await getDoc(doc(db, 'site_meta', 'catalog'));
+    return true;
   } catch (error) {
     const message = error instanceof Error ? error.message.toLowerCase() : '';
     if (message.includes('does not exist') || message.includes('api key')) {
       console.error('Please check your Firebase configuration.');
-    } else {
-      console.warn('Firestore connection check deferred:', error);
     }
+    return false;
   }
 }
-
-void testConnection();
 
 export async function checkIsAdminUser(user: User | null): Promise<boolean> {
   if (!user || !user.emailVerified) return false;
