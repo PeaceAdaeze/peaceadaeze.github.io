@@ -306,7 +306,7 @@ export default function Purpose() {
                       {/* Actions */}
                       <div className="pt-2 flex flex-wrap items-center gap-3">
                         <Link
-                          to="/work-with-peace"
+                          to={`/work-with-peace?pathway=Training+%26+Masterclasses&programme=${encodeURIComponent(programme.title)}#enquiry-form`}
                           className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-sm font-bold transition-colors inline-flex items-center gap-2"
                         >
                           Inquire About Future Editions <ArrowRight className="w-4 h-4" />
@@ -351,7 +351,7 @@ export default function Purpose() {
           </div>
           <div className="pt-2">
             <Link 
-              to="/work-with-peace" 
+              to="/work-with-peace?pathway=Mentorship#enquiry-form" 
               className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-4 rounded-xl text-sm font-bold shadow-xl transition-all inline-flex items-center gap-2"
             >
               Book Coaching Session <ArrowRight className="w-4 h-4" />

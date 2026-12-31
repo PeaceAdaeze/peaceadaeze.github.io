@@ -29,7 +29,7 @@ export default function KaloneFood() {
                 Explore Products
               </button>
               <Link 
-                to="/work-with-peace" 
+                to="/work-with-peace?pathway=Kalon%C3%A9+Food+Partnerships#enquiry-form" 
                 className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
               >
                 Business Partnerships
@@ -111,7 +111,7 @@ export default function KaloneFood() {
                   </div>
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#D4AF37]">Export & Retail Ready</span>
-                    <Link to="/work-with-peace" className="text-xs font-semibold text-white hover:text-[#D4AF37] flex items-center gap-1">
+                    <Link to="/work-with-peace?pathway=Kalon%C3%A9+Food+Partnerships#enquiry-form" className="text-xs font-semibold text-white hover:text-[#D4AF37] flex items-center gap-1">
                       Order / Stock Inquiry <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37]" />
                     </Link>
                   </div>
@@ -134,7 +134,7 @@ export default function KaloneFood() {
           </p>
           <div className="pt-2">
             <Link 
-              to="/work-with-peace" 
+              to="/work-with-peace?pathway=Kalon%C3%A9+Food+Partnerships#enquiry-form" 
               className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all inline-flex items-center gap-2"
             >
               Contact Kaloné Food Team <ArrowRight className="w-4 h-4" />

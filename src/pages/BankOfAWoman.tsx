@@ -168,7 +168,7 @@ export default function BankOfAWoman() {
                   Our Programmes
                 </button>
                 <Link 
-                  to="/work-with-peace" 
+                  to="/work-with-peace?pathway=B.A.N.K.+of+A+Woman+Partnerships#enquiry-form" 
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
                 >
                   Partner & Sponsor
@@ -473,7 +473,7 @@ export default function BankOfAWoman() {
                     {/* Actions */}
                     <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Link
-                        to="/work-with-peace"
+                        to={`/work-with-peace?pathway=B.A.N.K.+of+A+Woman+Partnerships&programme=${encodeURIComponent(conf.title)}#enquiry-form`}
                         className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-sm font-bold transition-colors inline-flex items-center gap-2"
                       >
                         Partner for Future Editions <ArrowRight className="w-4 h-4" />

@@ -110,7 +110,7 @@ export default function About() {
 
           <div className="flex flex-wrap items-center justify-center gap-6 pt-4">
             <Link 
-              to="/work-with-peace" 
+              to="/work-with-peace?pathway=Speaking+Engagements#enquiry-form" 
               className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all"
             >
               Book Peace for Speaking

@@ -249,6 +249,32 @@
         }
       },
       "required": ["targetType", "targetId", "authorName", "text", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "A visitor email address subscribed to Peace's weekly newsletter. Strictly readable only by verified website owners.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Normalized lowercase subscriber email address."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["footer"],
+          "description": "Where on the site the subscription was submitted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the visitor subscribed."
+        }
+      },
+      "required": ["email", "source", "createdAt"]
     }
   },
   "firestore": {
@@ -263,6 +289,10 @@
     "/comments/{commentId}": {
       "schema": { "$ref": "#/entities/Comment" },
       "description": "Public comments on articles and books; readable by all, writable with validation, deletable by owner."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscriber email list; publicly submittable with validation, readable/exportable and deletable only by verified owners."
     },
     "/site_meta/{metaId}": {
       "schema": { "$ref": "#/entities/CatalogMeta" },

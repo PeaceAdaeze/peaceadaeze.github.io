@@ -82,7 +82,7 @@ export default function Expertise() {
               </div>
             </div>
             <div className="pt-4">
-              <Link to="/work-with-peace" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
+              <Link to="/work-with-peace?pathway=Agronomic+Consulting#enquiry-form" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
                 Request Agronomic Consulting <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -134,7 +134,7 @@ export default function Expertise() {
               </div>
             </div>
             <div className="pt-4">
-              <Link to="/work-with-peace" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
+              <Link to="/work-with-peace?pathway=Agribusiness+Consulting#enquiry-form" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
                 Book Business Advisory <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -186,7 +186,7 @@ export default function Expertise() {
             </div>
           </div>
           <div className="pt-4">
-            <Link to="/work-with-peace" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
+            <Link to="/work-with-peace?pathway=Speaking+Engagements#enquiry-form" className="bg-[#D4AF37] text-[#121212] px-6 py-3 rounded-xl text-xs font-bold shadow-xl inline-flex items-center gap-2 hover:bg-[#C5A059] transition-all">
               Invite Peace to Speak <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

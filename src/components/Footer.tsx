@@ -1,18 +1,40 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Linkedin, Instagram, Facebook, Mail, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Linkedin, Instagram, Facebook, Mail, CheckCircle2, Loader2 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 
 export default function Footer() {
-  const { books } = useContent();
+  const { books, subscribeNewsletter } = useContent();
   const [email, setEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState('');
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    const trimmed = email.trim();
+    if (!trimmed || submitting) return;
+
+    setSubmitting(true);
+    setSubscribeError('');
+    try {
+      await subscribeNewsletter(trimmed);
       setSubscribed(true);
       setEmail('');
+      fetch('/api/newsletter-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmed.toLowerCase() }),
+      }).catch(() => {});
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.startsWith('{')) {
+        setSubscribeError('Unable to save your subscription right now. Please try again shortly.');
+      } else {
+        setSubscribeError(msg || 'Please enter a valid email address and try again.');
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -37,26 +59,47 @@ export default function Footer() {
           <div className="w-full lg:w-auto">
             {subscribed ? (
               <div className="bg-[#1E201E] text-zinc-200 px-6 py-3.5 rounded-xl flex items-center gap-3 text-sm font-medium border border-[#B69A5A]">
-                <CheckCircle2 className="w-5 h-5 text-[#B69A5A]" />
+                <CheckCircle2 className="w-5 h-5 text-[#B69A5A] shrink-0" />
                 <span>Thank you for subscribing! Check your email soon.</span>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-                <input 
-                  type="email" 
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address" 
-                  required
-                  className="bg-[#1E201E] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-zinc-700 focus:outline-none focus:border-[#B69A5A] min-w-[280px]"
-                />
-                <button 
-                  type="submit"
-                  className="bg-[#B69A5A] hover:bg-[#B69A5A]/90 text-[#1E201E] font-bold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md"
-                >
-                  Subscribe <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
+              <div className="space-y-2">
+                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                  <input 
+                    type="email" 
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (subscribeError) setSubscribeError('');
+                    }}
+                    placeholder="Enter your email address" 
+                    required
+                    maxLength={254}
+                    disabled={submitting}
+                    className="bg-[#1E201E] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-zinc-700 focus:outline-none focus:border-[#B69A5A] min-w-[280px] disabled:opacity-60"
+                  />
+                  <button 
+                    type="submit"
+                    disabled={submitting}
+                    className="bg-[#B69A5A] hover:bg-[#B69A5A]/90 disabled:opacity-60 text-[#1E201E] font-bold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" /> Saving...
+                      </>
+                    ) : (
+                      <>
+                        Subscribe <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </form>
+                {subscribeError && (
+                  <p className="text-xs text-red-300 text-center sm:text-left" role="alert">
+                    {subscribeError}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </div>
@@ -137,7 +180,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li><Link to="/work-with-peace" className="hover:text-white transition-colors font-semibold text-[#B69A5A]">Work With Peace</Link></li>
-              <li><Link to="/contact" className="hover:text-white transition-colors">General Enquiries</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
               <li className="pt-2 text-[11px] text-zinc-500">
                 Nigeria & Global Availability (Virtual & In-Person)
               </li>

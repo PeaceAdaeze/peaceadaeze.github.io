@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
-  Menu, X, Download, Mail, ArrowRight
+  Menu, X, Download, ArrowRight
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -148,11 +148,23 @@ export default function Navbar() {
               Insights
             </Link>
 
+            {/* Contact */}
+            <Link 
+              to="/contact" 
+              className={`px-2 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                isActive('/contact') 
+                  ? 'text-[#1E201E] bg-[#B69A5A]/15 font-semibold' 
+                  : 'text-[#252A25] hover:text-[#1E201E] hover:bg-[#B69A5A]/10'
+              }`}
+            >
+              Contact
+            </Link>
+
             {/* Standalone Download CV */}
             <a
               href={cvUrl}
               download="Peace_Adaeze_Anyaeriuba_Executive_CV.pdf"
-              className="px-2.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-[#B69A5A] hover:text-[#1E201E] hover:bg-[#B69A5A]/10 transition-colors inline-flex items-center gap-1"
+              className="px-2 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-[#B69A5A] hover:text-[#1E201E] hover:bg-[#B69A5A]/10 transition-colors inline-flex items-center gap-1"
             >
               <Download className="w-3.5 h-3.5 shrink-0" /> Download CV
             </a>
@@ -161,13 +173,6 @@ export default function Navbar() {
 
           {/* Right CTA */}
           <div className="hidden xl:flex items-center gap-3">
-            <Link 
-              to="/contact" 
-              className="p-2 text-[#1E201E] hover:bg-[#B69A5A]/10 rounded-full transition-colors"
-              title="Contact Peace"
-            >
-              <Mail className="w-5 h-5" />
-            </Link>
             <Link 
               to="/work-with-peace" 
               className="bg-[#1E201E] text-[#F8F7F0] px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap shadow-lg hover:bg-[#1E201E]/90 transition-all transform hover:-translate-y-0.5 flex items-center gap-2 border border-[#B69A5A]/50"
@@ -255,6 +260,13 @@ export default function Navbar() {
               className="block font-serif text-lg font-bold text-[#1E201E] py-2 border-b border-[#1E201E]/10"
             >
               Insights & Articles
+            </Link>
+
+            <Link 
+              to="/contact" 
+              className="block font-serif text-lg font-bold text-[#1E201E] py-2 border-b border-[#1E201E]/10"
+            >
+              Contact
             </Link>
 
             <a

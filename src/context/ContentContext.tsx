@@ -6,10 +6,15 @@ import {
   signOut,
 } from 'firebase/auth';
 import {
+  collection,
   deleteDoc,
   deleteField,
   doc,
   getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -91,10 +96,21 @@ export type NewCommentInput = {
   text: string;
 };
 
+export const NEWSLETTER_EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+export interface NewsletterSubscriberItem {
+  id: string;
+  email: string;
+  source: 'footer';
+  createdAtMs: number;
+}
+
 interface ContentContextValue {
   books: Book[];
   articles: Article[];
   comments: CommentItem[];
+  subscribers: NewsletterSubscriberItem[];
+  subscribersLoading: boolean;
   loading: boolean;
   isSeeded: boolean;
   user: User | null;
@@ -112,6 +128,9 @@ interface ContentContextValue {
   deleteArticle: (articleId: string) => Promise<void>;
   addComment: (input: NewCommentInput) => Promise<void>;
   deleteComment: (commentId: string) => Promise<void>;
+  subscribeNewsletter: (email: string) => Promise<void>;
+  fetchSubscribers: () => Promise<NewsletterSubscriberItem[]>;
+  deleteSubscriber: (subscriberId: string) => Promise<void>;
 }
 
 const ContentContext = createContext<ContentContextValue | null>(null);
@@ -200,6 +219,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [books, setBooks] = useState<Book[]>(DEFAULT_BOOKS);
   const [articles, setArticles] = useState<Article[]>(DEFAULT_ARTICLES);
   const [comments, setComments] = useState<CommentItem[]>([]);
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriberItem[]>([]);
+  const [subscribersLoading, setSubscribersLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isSeeded, setIsSeeded] = useState(false);
 
@@ -216,8 +237,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       if (nextUser) {
         const adminStatus = await checkIsAdminUser(nextUser);
         setIsAdmin(adminStatus);
+        if (!adminStatus) {
+          setSubscribers([]);
+        }
       } else {
         setIsAdmin(false);
+        setSubscribers([]);
       }
       setAdminChecked(true);
     });
@@ -637,12 +662,88 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     [refreshContent],
   );
 
+  const subscribeNewsletter = useCallback(async (rawEmail: string) => {
+    const cleanEmail = rawEmail.trim().toLowerCase().slice(0, 254);
+    if (cleanEmail.length < 5 || cleanEmail.length > 254 || !NEWSLETTER_EMAIL_REGEX.test(cleanEmail)) {
+      throw new Error('Please enter a valid email address.');
+    }
+
+    const id = makeSlugId('sub', 's');
+    const path = `newsletter_subscribers/${id}`;
+    try {
+      await setDoc(doc(db, 'newsletter_subscribers', id), {
+        email: cleanEmail,
+        source: 'footer',
+        createdAt: serverTimestamp(),
+      });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, path);
+    }
+  }, []);
+
+  const fetchSubscribers = useCallback(async (): Promise<NewsletterSubscriberItem[]> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser || !currentUser.emailVerified) {
+      setSubscribers([]);
+      return [];
+    }
+
+    setSubscribersLoading(true);
+    try {
+      const q = query(
+        collection(db, 'newsletter_subscribers'),
+        orderBy('createdAt', 'desc'),
+        limit(1000),
+      );
+      const snapshot = await getDocs(q);
+      const loaded: NewsletterSubscriberItem[] = snapshot.docs.map((docSnap) => {
+        const data = docSnap.data();
+        const createdAtRaw = data.createdAt as { toMillis?: () => number } | number | string | undefined;
+        let createdAtMs = Date.now();
+        if (createdAtRaw && typeof createdAtRaw === 'object' && typeof createdAtRaw.toMillis === 'function') {
+          createdAtMs = createdAtRaw.toMillis();
+        } else if (typeof createdAtRaw === 'number' && Number.isFinite(createdAtRaw)) {
+          createdAtMs = createdAtRaw;
+        } else if (typeof createdAtRaw === 'string' && !Number.isNaN(Date.parse(createdAtRaw))) {
+          createdAtMs = Date.parse(createdAtRaw);
+        }
+        return {
+          id: docSnap.id,
+          email: String(data.email || '').trim().toLowerCase(),
+          source: 'footer',
+          createdAtMs,
+        };
+      });
+      setSubscribers(loaded);
+      return loaded;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'newsletter_subscribers');
+    } finally {
+      setSubscribersLoading(false);
+    }
+  }, []);
+
+  const deleteSubscriber = useCallback(async (subscriberId: string) => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) throw new Error('Please sign in as the website owner first.');
+
+    const path = `newsletter_subscribers/${subscriberId}`;
+    try {
+      await deleteDoc(doc(db, 'newsletter_subscribers', subscriberId));
+      setSubscribers((prev) => prev.filter((item) => item.id !== subscriberId));
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, path);
+    }
+  }, []);
+
   return (
     <ContentContext.Provider
       value={{
         books,
         articles,
         comments,
+        subscribers,
+        subscribersLoading,
         loading,
         isSeeded,
         user,
@@ -660,6 +761,9 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         deleteArticle,
         addComment,
         deleteComment,
+        subscribeNewsletter,
+        fetchSubscribers,
+        deleteSubscriber,
       }}
     >
       {children}

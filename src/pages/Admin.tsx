@@ -18,8 +18,11 @@ import {
   Lock,
   Save,
   X,
+  Mail,
+  Download,
+  RefreshCw,
 } from 'lucide-react';
-import { useContent } from '../context/ContentContext';
+import { useContent, NewsletterSubscriberItem } from '../context/ContentContext';
 import { Article, Book } from '../data/content';
 import { OWNER_EMAILS } from '../lib/firebase';
 import { compressImageToDataUrl } from '../utils/imageCompression';
@@ -52,11 +55,18 @@ function formatCommentDate(ms: number): string {
   });
 }
 
+function escapeCsvCell(value: string): string {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 export default function Admin() {
   const {
     books,
     articles,
     comments,
+    subscribers,
+    subscribersLoading,
     loading,
     user,
     authReady,
@@ -71,13 +81,15 @@ export default function Admin() {
     updateArticle,
     deleteArticle,
     deleteComment,
+    fetchSubscribers,
+    deleteSubscriber,
   } = useContent();
 
   const [searchParams, setSearchParams] = useSearchParams();
   const bookFormRef = useRef<HTMLFormElement | null>(null);
   const articleFormRef = useRef<HTMLFormElement | null>(null);
 
-  const [activeTab, setActiveTab] = useState<'books' | 'articles' | 'comments'>('books');
+  const [activeTab, setActiveTab] = useState<'books' | 'articles' | 'comments' | 'subscribers'>('books');
   const [authError, setAuthError] = useState('');
   const [signingIn, setSigningIn] = useState(false);
 
@@ -112,6 +124,7 @@ export default function Admin() {
   const [confirmDeleteBookId, setConfirmDeleteBookId] = useState<string | null>(null);
   const [confirmDeleteArticleId, setConfirmDeleteArticleId] = useState<string | null>(null);
   const [confirmDeleteCommentId, setConfirmDeleteCommentId] = useState<string | null>(null);
+  const [confirmDeleteSubscriberId, setConfirmDeleteSubscriberId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
@@ -198,6 +211,13 @@ export default function Admin() {
       setSearchParams(next, { replace: true });
     }
   }, [searchParams, setSearchParams, books, articles]);
+
+  useEffect(() => {
+    if (!authReady || !isAdmin || !adminChecked) return;
+    fetchSubscribers().catch((err) => {
+      console.warn('Unable to load subscribers:', err);
+    });
+  }, [authReady, isAdmin, adminChecked, fetchSubscribers]);
 
   const handleSignIn = async () => {
     setAuthError('');
@@ -421,6 +441,81 @@ export default function Admin() {
     }
   };
 
+  const handleRefreshSubscribers = async () => {
+    setStatusMessage(null);
+    try {
+      await fetchSubscribers();
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to refresh subscriber list.',
+      });
+    }
+  };
+
+  const handleDeleteSubscriber = async (subscriberId: string) => {
+    setStatusMessage(null);
+    setDeletingId(subscriberId);
+    try {
+      await deleteSubscriber(subscriberId);
+      setConfirmDeleteSubscriberId(null);
+      setStatusMessage({
+        type: 'success',
+        text: 'Subscriber removed from the list.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to remove subscriber.',
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const uniqueSubscribers: NewsletterSubscriberItem[] = (() => {
+    const seen = new Set<string>();
+    const list: NewsletterSubscriberItem[] = [];
+    for (const item of subscribers) {
+      const normalized = item.email.trim().toLowerCase();
+      if (!normalized || seen.has(normalized)) continue;
+      seen.add(normalized);
+      list.push({ ...item, email: normalized });
+    }
+    return list;
+  })();
+
+  const handleDownloadSubscribersCsv = () => {
+    if (uniqueSubscribers.length === 0) {
+      setStatusMessage({
+        type: 'error',
+        text: 'There are no newsletter subscribers to export yet.',
+      });
+      return;
+    }
+
+    const header = ['Email', 'Subscribed Date (UTC)', 'Source'].map(escapeCsvCell).join(',');
+    const rows = uniqueSubscribers.map((sub) => {
+      const isoDate = new Date(sub.createdAtMs).toISOString().replace('T', ' ').slice(0, 19);
+      return [sub.email, isoDate, sub.source].map(escapeCsvCell).join(',');
+    });
+    const csvContent = [header, ...rows].join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const today = new Date().toISOString().slice(0, 10);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `peace-adaeze-newsletter-subscribers-${today}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setStatusMessage({
+      type: 'success',
+      text: `Downloaded ${uniqueSubscribers.length} unique subscriber ${uniqueSubscribers.length === 1 ? 'email' : 'emails'} as CSV.`,
+    });
+  };
+
   const getCommentTargetTitle = (targetType: 'article' | 'book', targetId: string): string => {
     if (targetType === 'book') {
       return books.find((b) => b.id === targetId)?.title || targetId;
@@ -452,7 +547,7 @@ export default function Admin() {
             </span>
             <h1 className="font-serif text-3xl font-bold text-white">Owner Sign In</h1>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Sign in with the website owner Google account to add, edit, or delete books, articles, and comments.
+              Sign in with the website owner Google account to manage books, articles, comments, and newsletter subscribers.
             </p>
           </div>
 
@@ -538,7 +633,7 @@ export default function Admin() {
               <ShieldCheck className="w-3.5 h-3.5" /> Owner Content Manager
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              Manage Books, Articles & Comments
+              Manage Books, Articles, Comments &amp; Subscribers
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400">
               Signed in as <span className="text-white font-medium">{user.email}</span>. Changes appear live across your website immediately.
@@ -628,6 +723,21 @@ export default function Admin() {
           >
             <MessageSquare className="w-4 h-4" />
             Comments ({comments.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('subscribers');
+              setStatusMessage(null);
+            }}
+            className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'subscribers'
+                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
+                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+            }`}
+          >
+            <Mail className="w-4 h-4" />
+            Subscribers ({uniqueSubscribers.length})
           </button>
         </div>
 
@@ -1261,6 +1371,112 @@ export default function Admin() {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* NEWSLETTER SUBSCRIBERS */}
+        {activeTab === 'subscribers' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h2 className="font-serif text-xl font-bold text-white">
+                  Newsletter Subscribers ({uniqueSubscribers.length})
+                </h2>
+                <p className="text-xs text-zinc-400">
+                  Emails saved from the footer newsletter signup form. Duplicate emails are automatically merged when viewing and exporting.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleRefreshSubscribers}
+                  disabled={subscribersLoading}
+                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${subscribersLoading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadSubscribersCsv}
+                  disabled={uniqueSubscribers.length === 0 || subscribersLoading}
+                  className="bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-50 text-[#121212] px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors shadow-lg cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  Download CSV
+                </button>
+              </div>
+            </div>
+
+            {subscribersLoading && uniqueSubscribers.length === 0 ? (
+              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                <span>Loading newsletter subscribers...</span>
+              </div>
+            ) : uniqueSubscribers.length === 0 ? (
+              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+                No newsletter subscribers yet. New signups from the footer form will appear here automatically.
+              </div>
+            ) : (
+              <div className="bg-[#18181B] border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-[#141417] border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400">
+                      <tr>
+                        <th className="px-6 py-4 font-semibold">Email Address</th>
+                        <th className="px-6 py-4 font-semibold">Subscribed</th>
+                        <th className="px-6 py-4 font-semibold">Source</th>
+                        <th className="px-6 py-4 font-semibold text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/10">
+                      {uniqueSubscribers.map((sub) => (
+                        <tr key={sub.id} className="hover:bg-white/[0.02] transition-colors">
+                          <td className="px-6 py-4 font-medium text-white break-all">{sub.email}</td>
+                          <td className="px-6 py-4 text-xs text-zinc-300 whitespace-nowrap">
+                            {formatCommentDate(sub.createdAtMs)}
+                          </td>
+                          <td className="px-6 py-4">
+                            <span className="bg-[#121212] text-[#D4AF37] text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-[#D4AF37]/30 uppercase">
+                              {sub.source}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4 text-right whitespace-nowrap">
+                            {confirmDeleteSubscriberId === sub.id ? (
+                              <div className="inline-flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  disabled={deletingId === sub.id}
+                                  onClick={() => handleDeleteSubscriber(sub.id)}
+                                  className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+                                >
+                                  {deletingId === sub.id ? 'Removing...' : 'Confirm'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteSubscriberId(null)}
+                                  className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteSubscriberId(sub.id)}
+                                className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" /> Remove
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>

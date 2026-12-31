@@ -34,6 +34,8 @@ export default function Insights() {
       document.getElementById('books')?.scrollIntoView({ behavior: 'smooth' });
     } else if (location.hash === '#articles' || selectedArticleId) {
       document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (location.hash === '#media') {
+      document.getElementById('media')?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [location.hash, selectedBookId, selectedArticleId, books, articles]);
 
@@ -241,6 +243,29 @@ export default function Insights() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Media & Brand Collaborations CTA */}
+      <section id="media" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
+        <div className="bg-[#18181B] text-white rounded-3xl p-10 sm:p-12 text-center space-y-6 shadow-2xl border border-[#D4AF37]/30">
+          <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">
+            Press, Podcasts &amp; Campaigns
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            Media &amp; Brand Collaborations
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto leading-relaxed">
+            Looking to feature Peace in an interview, podcast, or editorial piece, or partner on a mission-aligned campaign? Share your idea to explore press features, thought leadership, and brand collaborations.
+          </p>
+          <div className="pt-2">
+            <Link
+              to="/work-with-peace?pathway=Media+%26+Brand+Collaborations#enquiry-form"
+              className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all inline-flex items-center gap-2"
+            >
+              Media &amp; Brand Collaboration <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>

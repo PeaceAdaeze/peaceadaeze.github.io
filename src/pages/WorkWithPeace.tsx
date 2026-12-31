@@ -1,10 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { 
   Sprout, TrendingUp, Award, BookOpen, Users, Building2, 
   Heart, Sparkles, Mail, CheckCircle2, ArrowRight 
 } from 'lucide-react';
 
+const PATHWAYS = [
+  { title: 'Agronomic Consulting', icon: Sprout, desc: 'Practical guidance on greenhouse setup, hydroponics, crop nutrition, fertigation, and yield optimization.' },
+  { title: 'Agribusiness Consulting', icon: TrendingUp, desc: 'Strategic support for farm profitability, unit economics, value addition, and market access.' },
+  { title: 'Speaking Engagements', icon: Award, desc: 'Keynotes, panels, and sessions for conferences, summits, campuses, and leadership gatherings.' },
+  { title: 'Training & Masterclasses', icon: BookOpen, desc: 'Structured cohorts, workshops, and masterclasses across agriculture, agribusiness, and purpose discovery.' },
+  { title: 'Mentorship', icon: Sparkles, desc: '1-on-1 coaching and guidance on purpose clarity, career direction, personal growth, and agronomy.' },
+  { title: 'Kaloné Food Partnerships', icon: Building2, desc: 'Retail stocking, wholesale distribution, bulk supply, and food value-addition collaborations.' },
+  { title: 'B.A.N.K. of A Woman Partnerships', icon: Users, desc: 'Sponsorships and collaborations for conferences, school outreaches, leadership, and youth & women empowerment.' },
+  { title: 'Media & Brand Collaborations', icon: Heart, desc: 'Interviews, podcasts, press features, campaigns, and mission-aligned brand partnerships.' },
+  { title: 'General Enquiries', icon: Mail, desc: 'Questions, referrals, and any other professional collaborations or requests.' },
+];
+
 export default function WorkWithPeace() {
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+
+  const requestedPathway = searchParams.get('pathway');
+  const requestedProgramme = searchParams.get('programme') || '';
+  const initialPathway =
+    requestedPathway && PATHWAYS.some((p) => p.title === requestedPathway)
+      ? requestedPathway
+      : 'Agronomic Consulting';
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -12,10 +35,89 @@ export default function WorkWithPeace() {
     city: '',
     country: '',
     organization: '',
-    engagementType: 'Agronomic Consulting',
+    engagementType: initialPathway,
     message: '',
+    eventName: '',
+    eventDate: '',
+    eventFormat: 'In-Person',
+    speakingRole: 'Keynote Speaker',
+    eventVenue: '',
+    audienceProfile: '',
+    sessionTopic: '',
+    speakingGoals: '',
+    farmStage: 'Planning / New Setup',
+    productionSystem: 'Greenhouse (Protected Agriculture)',
+    primaryCrops: '',
+    farmSize: '',
+    agronomicNeeds: '',
+    businessStage: 'Early-Stage (0–2 Years)',
+    advisoryFocus: 'Farm Monetization & Strategy',
+    coreProducts: '',
+    advisoryTimeline: '',
+    businessObjectives: '',
+    kalonePartnershipType: 'Distribution / Wholesale',
+    kaloneProducts: '',
+    kaloneVolume: '',
+    kaloneMarket: '',
+    kaloneProposal: '',
+    mentorshipFocus: 'Purpose Discovery & Clarity',
+    mentorshipFormat: '1-on-1 Virtual Session',
+    mentorshipSchedule: '',
+    mentorshipGoals: '',
+    trainingProgramme:
+      initialPathway === 'Training & Masterclasses' ? requestedProgramme : '',
+    trainingParticipation: 'Individual Attendee / Future Cohort Waitlist',
+    trainingFormat: 'Virtual',
+    trainingTimeline: '',
+    trainingDetails: '',
+    bankPartnershipType: 'Event / Edition Sponsorship',
+    bankProgramme:
+      initialPathway === 'B.A.N.K. of A Woman Partnerships' ? requestedProgramme : '',
+    bankSupportType: 'Financial Sponsorship',
+    bankTimeline: '',
+    bankProposal: '',
+    mediaCollabType: 'Media Interview / Broadcast Feature',
+    mediaOutlet: '',
+    mediaChannels: '',
+    mediaTimeline: '',
+    mediaDetails: '',
   });
   const [submitted, setSubmitted] = useState(false);
+
+  const isSpeaking = formData.engagementType === 'Speaking Engagements';
+  const isAgronomic = formData.engagementType === 'Agronomic Consulting';
+  const isAgribusiness = formData.engagementType === 'Agribusiness Consulting';
+  const isKalonePartnership = formData.engagementType === 'Kaloné Food Partnerships';
+  const isMentorship = formData.engagementType === 'Mentorship';
+  const isTraining = formData.engagementType === 'Training & Masterclasses';
+  const isBankPartnership = formData.engagementType === 'B.A.N.K. of A Woman Partnerships';
+  const isMediaCollab = formData.engagementType === 'Media & Brand Collaborations';
+
+  useEffect(() => {
+    const updates: Partial<typeof formData> = {};
+    if (requestedPathway && PATHWAYS.some((p) => p.title === requestedPathway)) {
+      updates.engagementType = requestedPathway;
+    }
+    if (requestedProgramme) {
+      if (requestedPathway === 'Training & Masterclasses') {
+        updates.trainingProgramme = requestedProgramme;
+      } else if (requestedPathway === 'B.A.N.K. of A Woman Partnerships') {
+        updates.bankProgramme = requestedProgramme;
+      }
+    }
+    if (Object.keys(updates).length > 0) {
+      setFormData((prev) => ({ ...prev, ...updates }));
+    }
+    if (location.hash === '#enquiry-form' || requestedPathway) {
+      const frame = requestAnimationFrame(() => {
+        const formElement = document.getElementById('enquiry-form');
+        if (formElement) {
+          formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [requestedPathway, requestedProgramme, location.hash]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,24 +127,14 @@ export default function WorkWithPeace() {
   };
 
   const handleSelectPathway = (title: string) => {
-    setFormData({ ...formData, engagementType: title });
+    setFormData((prev) => ({ ...prev, engagementType: title }));
     const formElement = document.getElementById('enquiry-form');
     if (formElement) {
-      formElement.scrollIntoView({ behavior: 'smooth' });
+      formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
-  const pathways = [
-    { title: 'Agronomic Consulting', icon: Sprout, desc: 'Greenhouse setup, hydroponics, drip fertigation, and crop health supervision.' },
-    { title: 'Agribusiness Consulting', icon: TrendingUp, desc: 'Farm monetization, financial modeling, unit economics, and value addition.' },
-    { title: 'Speaking Engagements', icon: Award, desc: 'Keynote speaking for agricultural summits, conferences, and corporate events.' },
-    { title: 'Training & Masterclasses', icon: BookOpen, desc: 'Intensive agripreneurship bootcamps and technical agricultural training.' },
-    { title: 'Mentorship', icon: Sparkles, desc: '1-on-1 purpose discovery, career guidance, and agronomist mentorship.' },
-    { title: 'Kaloné Food Partnerships', icon: Building2, desc: 'Distribution, retail stocking, and agro-processing business collaborations.' },
-    { title: 'B.A.N.K. of A Woman Partnerships', icon: Users, desc: 'Sponsorships, grassroots grants, and financial literacy collaborations.' },
-    { title: 'Media & Brand Collaborations', icon: Heart, desc: 'Media interviews, brand ambassadorship, and thought leadership features.' },
-    { title: 'General Enquiries', icon: Mail, desc: 'All other professional collaborations and inquiries.' },
-  ];
+  const pathways = PATHWAYS;
 
   return (
     <div className="space-y-20 pb-20 bg-[#121212] text-zinc-100">
@@ -219,17 +311,746 @@ export default function WorkWithPeace() {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Project Details & Objectives *</label>
-                <textarea 
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Describe your project, goals, timeline, or event details..."
-                  className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
-                ></textarea>
-              </div>
+              {isSpeaking ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      Speaking Engagement Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Share a few details about your event so Peace’s team can confirm availability and tailor her session.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Event Name &amp; Theme *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.eventName}
+                        onChange={(e) => setFormData({ ...formData, eventName: e.target.value })}
+                        placeholder="e.g. AgriNext Summit — Scaling Smart Farming"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Event Date &amp; Time *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.eventDate}
+                        onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
+                        placeholder="e.g. 14th Aug 2027, 10:00 AM WAT"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Event Format *
+                      </label>
+                      <select
+                        value={formData.eventFormat}
+                        onChange={(e) => setFormData({ ...formData, eventFormat: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="In-Person" className="bg-[#18181B] text-white">In-Person</option>
+                        <option value="Virtual" className="bg-[#18181B] text-white">Virtual</option>
+                        <option value="Hybrid" className="bg-[#18181B] text-white">Hybrid</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Speaking Role *
+                      </label>
+                      <select
+                        value={formData.speakingRole}
+                        onChange={(e) => setFormData({ ...formData, speakingRole: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Keynote Speaker" className="bg-[#18181B] text-white">Keynote Speaker</option>
+                        <option value="Panelist" className="bg-[#18181B] text-white">Panelist</option>
+                        <option value="Workshop / Masterclass Facilitator" className="bg-[#18181B] text-white">Workshop / Masterclass Facilitator</option>
+                        <option value="Guest Lecturer" className="bg-[#18181B] text-white">Guest Lecturer</option>
+                        <option value="Fireside Chat / Moderator" className="bg-[#18181B] text-white">Fireside Chat / Moderator</option>
+                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Venue / Platform &amp; Location *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.eventVenue}
+                        onChange={(e) => setFormData({ ...formData, eventVenue: e.target.value })}
+                        placeholder="e.g. Conference Hall, Owerri / Zoom"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Expected Audience Profile &amp; Size *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.audienceProfile}
+                        onChange={(e) => setFormData({ ...formData, audienceProfile: e.target.value })}
+                        placeholder="e.g. 300 agripreneurs, students & founders"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Proposed Topic &amp; Session Duration
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.sessionTopic}
+                      onChange={(e) => setFormData({ ...formData, sessionTopic: e.target.value })}
+                      placeholder="e.g. Building Profitable Greenhouse Systems (45 mins + 15 min Q&A)"
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Key Takeaways, Event Objectives &amp; Logistics *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.speakingGoals}
+                      onChange={(e) => setFormData({ ...formData, speakingGoals: e.target.value })}
+                      placeholder="What specific insights or transformation should the audience leave with? Please also note any travel, accommodation, honorarium, or media coverage details..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : isAgronomic ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      Agronomic &amp; Farm Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Help us understand your farm setup, crops, and technical needs before we review your request.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Farm / Project Stage *
+                      </label>
+                      <select
+                        value={formData.farmStage}
+                        onChange={(e) => setFormData({ ...formData, farmStage: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Planning / New Setup" className="bg-[#18181B] text-white">Planning / New Setup</option>
+                        <option value="Active Production — Troubleshooting" className="bg-[#18181B] text-white">Active Production — Troubleshooting</option>
+                        <option value="Expansion / Scaling Up" className="bg-[#18181B] text-white">Expansion / Scaling Up</option>
+                        <option value="Nursery / Seedling Production" className="bg-[#18181B] text-white">Nursery / Seedling Production</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Production System *
+                      </label>
+                      <select
+                        value={formData.productionSystem}
+                        onChange={(e) => setFormData({ ...formData, productionSystem: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Greenhouse (Protected Agriculture)" className="bg-[#18181B] text-white">Greenhouse (Protected Agriculture)</option>
+                        <option value="Hydroponics / Soilless" className="bg-[#18181B] text-white">Hydroponics / Soilless</option>
+                        <option value="Open-Field" className="bg-[#18181B] text-white">Open-Field</option>
+                        <option value="Hybrid (Greenhouse + Open-Field)" className="bg-[#18181B] text-white">Hybrid (Greenhouse + Open-Field)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Primary Crops of Focus *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.primaryCrops}
+                        onChange={(e) => setFormData({ ...formData, primaryCrops: e.target.value })}
+                        placeholder="e.g. Bell Peppers, Tomatoes, Habanero Peppers"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Farm Size / Greenhouse Dimensions *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.farmSize}
+                        onChange={(e) => setFormData({ ...formData, farmSize: e.target.value })}
+                        placeholder="e.g. 2 greenhouses (10m x 30m) or 5 hectares"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Challenges, Technical Support Needed &amp; Timeline *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.agronomicNeeds}
+                      onChange={(e) => setFormData({ ...formData, agronomicNeeds: e.target.value })}
+                      placeholder="Describe current crop challenges (pests, diseases, yield gaps, irrigation/fertigation), whether you need virtual guidance or an on-site visit, and your target timeline..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : isAgribusiness ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      Business Advisory Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Tell us about your agribusiness stage, value chain, and the commercial outcomes you are targeting.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Business Stage *
+                      </label>
+                      <select
+                        value={formData.businessStage}
+                        onChange={(e) => setFormData({ ...formData, businessStage: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Idea / Pre-Launch" className="bg-[#18181B] text-white">Idea / Pre-Launch</option>
+                        <option value="Early-Stage (0–2 Years)" className="bg-[#18181B] text-white">Early-Stage (0–2 Years)</option>
+                        <option value="Established & Scaling" className="bg-[#18181B] text-white">Established &amp; Scaling</option>
+                        <option value="Restructuring / Turnaround" className="bg-[#18181B] text-white">Restructuring / Turnaround</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Primary Focus Area *
+                      </label>
+                      <select
+                        value={formData.advisoryFocus}
+                        onChange={(e) => setFormData({ ...formData, advisoryFocus: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Farm Monetization & Strategy" className="bg-[#18181B] text-white">Farm Monetization &amp; Strategy</option>
+                        <option value="Financial Modeling & Unit Economics" className="bg-[#18181B] text-white">Financial Modeling &amp; Unit Economics</option>
+                        <option value="Value Addition & Agro-Processing" className="bg-[#18181B] text-white">Value Addition &amp; Agro-Processing</option>
+                        <option value="Market Access & Off-Take Partnerships" className="bg-[#18181B] text-white">Market Access &amp; Off-Take Partnerships</option>
+                        <option value="Business Plan / Investor Readiness" className="bg-[#18181B] text-white">Business Plan / Investor Readiness</option>
+                        <option value="Full Business Advisory" className="bg-[#18181B] text-white">Full Business Advisory</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Core Products / Value Chain *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.coreProducts}
+                        onChange={(e) => setFormData({ ...formData, coreProducts: e.target.value })}
+                        placeholder="e.g. Fresh Greenhouse Vegetables, Agro-Processed Foods"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Preferred Format &amp; Timeline
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.advisoryTimeline}
+                        onChange={(e) => setFormData({ ...formData, advisoryTimeline: e.target.value })}
+                        placeholder="e.g. Next 30–60 days · Virtual & On-Site"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Current Bottlenecks, Revenue Goals &amp; Objectives *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.businessObjectives}
+                      onChange={(e) => setFormData({ ...formData, businessObjectives: e.target.value })}
+                      placeholder="Outline your key operational or sales bottlenecks, post-harvest loss concerns, current market channels, and the results you want from this advisory..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : isKalonePartnership ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      Kaloné Food Partnership Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Share your distribution, retail, supply, or collaboration details so the Kaloné Food team can follow up with tailored terms.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Partnership Type *
+                      </label>
+                      <select
+                        value={formData.kalonePartnershipType}
+                        onChange={(e) => setFormData({ ...formData, kalonePartnershipType: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Distribution / Wholesale" className="bg-[#18181B] text-white">Distribution / Wholesale</option>
+                        <option value="Supermarket / Retail Stocking" className="bg-[#18181B] text-white">Supermarket / Retail Stocking</option>
+                        <option value="Institutional / Bulk Supply" className="bg-[#18181B] text-white">Institutional / Bulk Supply</option>
+                        <option value="Export Partnership" className="bg-[#18181B] text-white">Export Partnership</option>
+                        <option value="Agro-Processing Collaboration" className="bg-[#18181B] text-white">Agro-Processing Collaboration</option>
+                        <option value="Co-Branding / Private Label" className="bg-[#18181B] text-white">Co-Branding / Private Label</option>
+                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Product(s) of Interest *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.kaloneProducts}
+                        onChange={(e) => setFormData({ ...formData, kaloneProducts: e.target.value })}
+                        placeholder="e.g. Kaloné Pap Powder, Custom Agro-Processed Foods"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Estimated Order Volume / Frequency
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.kaloneVolume}
+                        onChange={(e) => setFormData({ ...formData, kaloneVolume: e.target.value })}
+                        placeholder="e.g. 500 packs/month or trial order"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Delivery Location / Target Market *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.kaloneMarket}
+                        onChange={(e) => setFormData({ ...formData, kaloneMarket: e.target.value })}
+                        placeholder="e.g. Abia, Imo, Nationwide, or Diaspora Export"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Partnership Proposal, Logistics &amp; Timeline *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.kaloneProposal}
+                      onChange={(e) => setFormData({ ...formData, kaloneProposal: e.target.value })}
+                      placeholder="Describe your retail/distribution channels, packaging or labeling requirements, logistics expectations, and desired start timeline..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : isMentorship ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      Mentorship &amp; Coaching Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Share what area you want clarity on so Peace can prepare a focused, high-impact session for you.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Coaching / Mentorship Focus *
+                      </label>
+                      <select
+                        value={formData.mentorshipFocus}
+                        onChange={(e) => setFormData({ ...formData, mentorshipFocus: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Purpose Discovery & Clarity" className="bg-[#18181B] text-white">Purpose Discovery &amp; Clarity</option>
+                        <option value="Career Direction & Growth" className="bg-[#18181B] text-white">Career Direction &amp; Growth</option>
+                        <option value="Agronomy / Agribusiness Mentorship" className="bg-[#18181B] text-white">Agronomy / Agribusiness Mentorship</option>
+                        <option value="Entrepreneurship & Leadership" className="bg-[#18181B] text-white">Entrepreneurship &amp; Leadership</option>
+                        <option value="Personal Development" className="bg-[#18181B] text-white">Personal Development</option>
+                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Preferred Session Format *
+                      </label>
+                      <select
+                        value={formData.mentorshipFormat}
+                        onChange={(e) => setFormData({ ...formData, mentorshipFormat: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="1-on-1 Virtual Session" className="bg-[#18181B] text-white">1-on-1 Virtual Session</option>
+                        <option value="1-on-1 In-Person Session" className="bg-[#18181B] text-white">1-on-1 In-Person Session</option>
+                        <option value="Multi-Week Coaching Track" className="bg-[#18181B] text-white">Multi-Week Coaching Track</option>
+                        <option value="Group / Cohort Mentorship" className="bg-[#18181B] text-white">Group / Cohort Mentorship</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Preferred Days / Availability
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.mentorshipSchedule}
+                      onChange={(e) => setFormData({ ...formData, mentorshipSchedule: e.target.value })}
+                      placeholder="e.g. Weekday evenings (WAT) or Saturday mornings"
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Current Stage, Challenges &amp; Coaching Goals *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.mentorshipGoals}
+                      onChange={(e) => setFormData({ ...formData, mentorshipGoals: e.target.value })}
+                      placeholder="Tell us where you are currently, the challenges or questions you are navigating, and the specific clarity or outcome you hope to achieve..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : isTraining ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      Programme &amp; Training Edition Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Let us know which edition or training you are interested in so our team can share upcoming dates or help host a cohort for your group.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Programme / Edition of Interest *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.trainingProgramme}
+                        onChange={(e) => setFormData({ ...formData, trainingProgramme: e.target.value })}
+                        placeholder="e.g. Find Purpose Before Love Finds You"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Enquiry Type *
+                      </label>
+                      <select
+                        value={formData.trainingParticipation}
+                        onChange={(e) => setFormData({ ...formData, trainingParticipation: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Individual Attendee / Future Cohort Waitlist" className="bg-[#18181B] text-white">Individual Attendee / Future Cohort Waitlist</option>
+                        <option value="Group / Organization Booking" className="bg-[#18181B] text-white">Group / Organization Booking</option>
+                        <option value="Church / Community Cohort" className="bg-[#18181B] text-white">Church / Community Cohort</option>
+                        <option value="School / Campus Edition" className="bg-[#18181B] text-white">School / Campus Edition</option>
+                        <option value="Custom Training / Masterclass" className="bg-[#18181B] text-white">Custom Training / Masterclass</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Preferred Format *
+                      </label>
+                      <select
+                        value={formData.trainingFormat}
+                        onChange={(e) => setFormData({ ...formData, trainingFormat: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Virtual" className="bg-[#18181B] text-white">Virtual</option>
+                        <option value="In-Person" className="bg-[#18181B] text-white">In-Person</option>
+                        <option value="Hybrid" className="bg-[#18181B] text-white">Hybrid</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Expected Group Size / Target Timeline
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.trainingTimeline}
+                        onChange={(e) => setFormData({ ...formData, trainingTimeline: e.target.value })}
+                        placeholder="e.g. Just me, or 30 participants · Next quarter"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Questions, Learning Goals &amp; Cohort Details *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.trainingDetails}
+                      onChange={(e) => setFormData({ ...formData, trainingDetails: e.target.value })}
+                      placeholder="Share whether you'd like to be notified about the next open edition or host a private cohort, along with any questions or specific topics you'd like covered..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : isBankPartnership ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      B.A.N.K. of A Woman Partnership &amp; Sponsorship Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Tell us which initiative or upcoming edition you would like to support and how you would like to collaborate.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Partnership / Sponsorship Type *
+                      </label>
+                      <select
+                        value={formData.bankPartnershipType}
+                        onChange={(e) => setFormData({ ...formData, bankPartnershipType: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Event / Edition Sponsorship" className="bg-[#18181B] text-white">Event / Edition Sponsorship</option>
+                        <option value="Corporate / Brand Partnership" className="bg-[#18181B] text-white">Corporate / Brand Partnership</option>
+                        <option value="School Outreach Support" className="bg-[#18181B] text-white">School Outreach Support</option>
+                        <option value="Grants & Donations" className="bg-[#18181B] text-white">Grants &amp; Donations</option>
+                        <option value="Venue / Logistics Hosting" className="bg-[#18181B] text-white">Venue / Logistics Hosting</option>
+                        <option value="Volunteer / Speaker Collaboration" className="bg-[#18181B] text-white">Volunteer / Speaker Collaboration</option>
+                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Initiative / Edition of Interest *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.bankProgramme}
+                        onChange={(e) => setFormData({ ...formData, bankProgramme: e.target.value })}
+                        placeholder="e.g. KALON Conference, School Tour, or General Initiative"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Contribution / Support Type *
+                      </label>
+                      <select
+                        value={formData.bankSupportType}
+                        onChange={(e) => setFormData({ ...formData, bankSupportType: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Financial Sponsorship" className="bg-[#18181B] text-white">Financial Sponsorship</option>
+                        <option value="In-Kind / Materials / Venue" className="bg-[#18181B] text-white">In-Kind / Materials / Venue</option>
+                        <option value="Media & Publicity" className="bg-[#18181B] text-white">Media &amp; Publicity</option>
+                        <option value="Mentorship / Facilitators" className="bg-[#18181B] text-white">Mentorship / Facilitators</option>
+                        <option value="To Be Discussed" className="bg-[#18181B] text-white">To Be Discussed</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Target Timeline / Upcoming Edition
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.bankTimeline}
+                        onChange={(e) => setFormData({ ...formData, bankTimeline: e.target.value })}
+                        placeholder="e.g. Next edition or Q3 outreach"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Partnership Proposal, Impact Goals &amp; Collaboration Details *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.bankProposal}
+                      onChange={(e) => setFormData({ ...formData, bankProposal: e.target.value })}
+                      placeholder="Share how you or your organization would like to partner, any sponsorship expectations or visibility needs, and the impact you hope to support..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : isMediaCollab ? (
+                <div className="space-y-6 pt-2 border-t border-white/10">
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                      Media &amp; Brand Collaboration Details
+                    </h4>
+                    <p className="text-xs text-zinc-400">
+                      Share your platform, concept, and timeline so Peace’s team can respond with availability and next steps.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Collaboration Type *
+                      </label>
+                      <select
+                        value={formData.mediaCollabType}
+                        onChange={(e) => setFormData({ ...formData, mediaCollabType: e.target.value })}
+                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="Media Interview / Broadcast Feature" className="bg-[#18181B] text-white">Media Interview / Broadcast Feature</option>
+                        <option value="Podcast / Video Guest" className="bg-[#18181B] text-white">Podcast / Video Guest</option>
+                        <option value="Press / Editorial Contribution" className="bg-[#18181B] text-white">Press / Editorial Contribution</option>
+                        <option value="Brand Ambassadorship / Campaign" className="bg-[#18181B] text-white">Brand Ambassadorship / Campaign</option>
+                        <option value="Sponsored Content / Product Feature" className="bg-[#18181B] text-white">Sponsored Content / Product Feature</option>
+                        <option value="Co-Branded Initiative" className="bg-[#18181B] text-white">Co-Branded Initiative</option>
+                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Publication, Platform or Brand Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.mediaOutlet}
+                        onChange={(e) => setFormData({ ...formData, mediaOutlet: e.target.value })}
+                        placeholder="e.g. AgriAfrica Podcast, Channels TV, or Brand Name"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Target Audience / Distribution Channels
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.mediaChannels}
+                        onChange={(e) => setFormData({ ...formData, mediaChannels: e.target.value })}
+                        placeholder="e.g. LinkedIn, YouTube, TV, Print, Newsletter"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                        Proposed Publish Date / Campaign Timeline
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.mediaTimeline}
+                        onChange={(e) => setFormData({ ...formData, mediaTimeline: e.target.value })}
+                        placeholder="e.g. Recording in May, launch in June"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      Topic / Campaign Brief, Deliverables &amp; Terms *
+                    </label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={formData.mediaDetails}
+                      onChange={(e) => setFormData({ ...formData, mediaDetails: e.target.value })}
+                      placeholder="Outline the interview topic or campaign concept, expected deliverables, format (live/recorded/written), and any budget or partnership terms..."
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    ></textarea>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Project Details & Objectives *</label>
+                  <textarea 
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Describe your project, goals, timeline, or event details..."
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                  ></textarea>
+                </div>
+              )}
 
               <button 
                 type="submit"
