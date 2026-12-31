@@ -867,10 +867,10 @@ export default function Admin() {
           </button>
 
           <Link
-            to="/insights"
+            to="/"
             className="inline-flex items-center gap-1.5 text-xs text-zinc-600 hover:text-[#7A5E25] transition-colors"
           >
-            Back to Insights & Books <ArrowRight className="w-3.5 h-3.5" />
+            Back to Homepage <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
