@@ -54,7 +54,7 @@ export default function Expertise() {
                 className="w-full h-full object-cover object-center"
               />
             </div>
-            <p className="text-sm sm:text-base text-[#252A25] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
               Modern agriculture requires precision, scientific rigor, and advanced climate-smart engineering. I specialize in designing and managing multi-span greenhouse complexes and automated drip fertigation systems.
             </p>
             <div className="space-y-3 pt-2">
@@ -106,7 +106,7 @@ export default function Expertise() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <p className="text-sm sm:text-base text-[#252A25] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
               Producing crops is only half the battle. True agricultural success requires robust financial literacy, unit economic modeling, and strategic value addition to eliminate post-harvest losses and secure high-margin markets.
             </p>
             <div className="space-y-3 pt-2">
@@ -158,7 +158,7 @@ export default function Expertise() {
               className="w-full h-full object-cover object-top"
             />
           </div>
-          <p className="text-sm sm:text-base text-[#252A25] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
             Empowering the next generation of agronomists and entrepreneurs through digital thought leadership, published books, masterclasses, and keynote speaking engagements.
           </p>
           <div className="space-y-3 pt-2">

@@ -131,7 +131,7 @@ export default function Home() {
                 <Sprout className="w-6 h-6" />
               </div>
               <h3 className="font-serif text-xl font-bold text-[#1B3527]">Agronomy & Consulting</h3>
-              <p className="text-xs sm:text-sm text-[#4A554C] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A554C] leading-relaxed text-justify">
                 Specialized in greenhouse vegetable production, hydroponics, fertigation scheduling, and integrated pest management (IPM) achieving 1,800 kg per 10 by 30 meters greenhouse benchmark yields.
               </p>
               <ul className="space-y-2 text-xs text-zinc-700 pt-2 border-t border-gray-100">
@@ -154,7 +154,7 @@ export default function Home() {
                 <TrendingUp className="w-6 h-6" />
               </div>
               <h3 className="font-serif text-xl font-bold text-[#1B3527]">Agribusiness & Monetization</h3>
-              <p className="text-xs sm:text-sm text-[#4A554C] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A554C] leading-relaxed text-justify">
                 Transforming raw agricultural production into profitable commercial enterprises through value chain strategy, financial literacy, and market linkages.
               </p>
               <ul className="space-y-2 text-xs text-zinc-700 pt-2 border-t border-gray-100">
@@ -177,7 +177,7 @@ export default function Home() {
                 <Award className="w-6 h-6" />
               </div>
               <h3 className="font-serif text-xl font-bold text-[#1B3527]">Influence & Education</h3>
-              <p className="text-xs sm:text-sm text-[#4A554C] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A554C] leading-relaxed text-justify">
                 Author of 8 agribusiness books, keynoter, and digital thought leader reaching an engaged network of 18,000+ professionals and youth.
               </p>
               <ul className="space-y-2 text-xs text-zinc-700 pt-2 border-t border-gray-100">
