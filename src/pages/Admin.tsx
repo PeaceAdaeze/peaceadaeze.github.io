@@ -888,7 +888,7 @@ export default function Admin() {
             <h1 className="font-serif text-2xl font-bold text-[#1B3527]">Owner Access Required</h1>
             <p className="text-sm text-zinc-600 leading-relaxed">
               You are currently signed in as <span className="font-semibold text-[#1B3527]">{user.email}</span>.
-              Only authorized website owner accounts (<span className="text-[#7A5E25] font-medium">{OWNER_EMAILS.join(', ')}</span>) can manage books, articles, and comments.
+              Only authorized website owner accounts can manage books, articles, and comments.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
