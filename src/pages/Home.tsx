@@ -27,11 +27,11 @@ export default function Home() {
       
       {/* 1. HERO SECTION - MUTED GOLD THEME */}
       <section className="relative pt-0 pb-0 px-[20px]">
-        <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] px-6 pt-6 pb-[20px] sm:p-12 lg:p-16 xl:p-20 min-h-[515px] sm:min-h-[500px] lg:min-h-[560px] flex items-end sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
+        <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] px-6 pt-6 pb-[20px] sm:p-12 lg:p-16 xl:p-20 min-h-[clamp(490px,132vw,660px)] sm:min-h-[500px] lg:min-h-[560px] flex items-end sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
           
-          {/* Responsive Background Media Behind Text (Still Image on Mobile, Video on Desktop/Tablet) */}
+          {/* Responsive Background Media Behind Text (Still Image on Mobile/Small Tablet, Video on Desktop) */}
           <div className="absolute inset-0 md:-translate-x-[10px] z-0 overflow-hidden pointer-events-none">
-            <div className="w-full h-full flex items-start justify-center md:justify-end scale-100 origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
+            <div className="w-full h-full flex items-start justify-center sm:justify-end scale-100 origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
               {isDesktop ? (
                 <video 
                   src={`${import.meta.env.BASE_URL}assets/aistudio/VID-20261204-WA0006_f7dc0506.mp4`} 
@@ -48,10 +48,12 @@ export default function Home() {
                   loading="eager"
                   decoding="sync"
                   fetchPriority="high"
-                  className="w-full h-full object-cover object-[center_72%]"
+                  className="w-full h-full sm:w-auto sm:h-full object-cover sm:object-contain object-[center_22%] sm:object-top sm:[mask-image:linear-gradient(to_right,transparent_0%,black_24%,black_96%,transparent_100%)] sm:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_24%,black_96%,transparent_100%)]"
                 />
               )}
             </div>
+            {/* Subtle lower scrim on narrow mobile screens for crisp text legibility without altering upper portrait */}
+            <div className="sm:hidden absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#3b2113]/90 via-[#4e2e1c]/45 to-transparent" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 w-full">
@@ -63,7 +65,7 @@ export default function Home() {
                 <span className="italic font-normal text-[#B69A5A]">Anyaeriuba</span>
               </h1>
 
-              <div className="!mt-[8px] sm:!mt-6 text-justify sm:text-left text-xs sm:text-base text-[#F8F7F0]/90 leading-[1.42] sm:leading-relaxed md:max-w-[435px] lg:max-w-[730px] drop-shadow">
+              <div className="!mt-[8px] sm:!mt-6 text-justify sm:text-left text-xs sm:text-base text-[#F8F7F0]/90 leading-[1.42] sm:leading-relaxed sm:max-w-[360px] md:max-w-[435px] lg:max-w-[730px] drop-shadow">
                 <p>
                   I am Peace Adaeze Anyaeriuba — an agronomist, agribusiness consultant, agricultural monetisation strategist, entrepreneur, and purpose discovery advocate. I am the CEO of Kaloné Foods and founder of B.A.N.K. of a Woman Global Initiative.
                 </p>
