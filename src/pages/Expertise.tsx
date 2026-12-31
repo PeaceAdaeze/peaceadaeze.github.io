@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Sprout, TrendingUp, Award, CheckCircle2, ArrowRight } from 'lucide-react';
 import peaceGreenhouseImg from '../assets/images/peace_greenhouse_agronomy_1796820848321.jpg';
-import peaceInfluenceImg from '../assets/images/peace_agribusiness_influence_1796821696990.jpg';
 
 export default function Expertise() {
   const { division } = useParams();
@@ -153,10 +152,10 @@ export default function Expertise() {
           </h2>
           <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
             <img 
-              src={peaceInfluenceImg} 
-              alt="Peace Adaeze leading a practical nursery training session in the greenhouse" 
+              src={`${import.meta.env.BASE_URL}assets/aistudio/le_ff7360bf.jpeg`} 
+              alt="Peace Adaeze speaking on agribusiness influence and thought leadership" 
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center opacity-95"
+              className="w-full h-full object-cover object-top opacity-95"
             />
           </div>
           <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
