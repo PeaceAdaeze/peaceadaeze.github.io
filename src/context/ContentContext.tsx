@@ -521,7 +521,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   }, [refreshContent]);
 
   const signInWithGoogle = useCallback(async () => {
-    await signInWithPopup(auth, googleProvider);
+    const result = await signInWithPopup(auth, googleProvider);
+    const adminStatus = await checkIsAdminUser(result.user);
+    if (!adminStatus) {
+      await signOut(auth);
+      throw new Error('Access denied. Only authorized website owners can sign in.');
+    }
   }, []);
 
   const signOutOwner = useCallback(async () => {
