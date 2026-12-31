@@ -6,16 +6,10 @@ import {
   signOut,
 } from 'firebase/auth';
 import {
-  Timestamp,
-  collection,
   deleteDoc,
   deleteField,
   doc,
   getDoc,
-  getDocs,
-  limit,
-  orderBy,
-  query,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -32,9 +26,10 @@ import {
   auth,
   checkIsAdminUser,
   db,
+  getPublicDoc,
   googleProvider,
   handleFirestoreError,
-  isFirestoreReachable,
+  runPublicQuery,
 } from '../lib/firebase';
 import monetizationBlueprintVerticalImg from '../assets/images/monetization_blueprint_vertical_1797021793034.jpg';
 import wealthPathwaysVerticalImg from '../assets/images/wealth_pathways_vertical_1797021794929.jpg';
@@ -143,22 +138,6 @@ function normalizeStoredAssetUrl(url: string): string {
   return trimmed;
 }
 
-function isOfflineOrUnavailableError(err: unknown): boolean {
-  if (!(err instanceof Error)) return false;
-  const msg = err.message.toLowerCase();
-  const code = (err as { code?: string }).code?.toLowerCase() || '';
-  return (
-    code === 'unavailable' ||
-    msg.includes('client is offline') ||
-    msg.includes('offline') ||
-    msg.includes('backend didn\'t respond') ||
-    msg.includes('failed to fetch') ||
-    msg.includes('load failed') ||
-    msg.includes('http error has no status') ||
-    msg.includes('rpc_error') ||
-    msg.includes('network')
-  );
-}
 
 function makeSlugId(title: string, prefix: string): string {
   const base = title
@@ -248,37 +227,30 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const refreshContent = useCallback(async () => {
     setLoading(true);
     try {
-      const reachable = await isFirestoreReachable();
-      if (!reachable) {
+      const [commentDocs, metaResult] = await Promise.all([
+        runPublicQuery('comments', {
+          orderByField: 'createdAt',
+          direction: 'DESCENDING',
+          limit: 200,
+        }),
+        getPublicDoc('site_meta', 'catalog'),
+      ]);
+
+      if (!commentDocs || !metaResult) {
         setLoading(false);
         return;
       }
 
-      let commentsSnap;
-      try {
-        commentsSnap = await getDocs(
-          query(collection(db, 'comments'), orderBy('createdAt', 'desc'), limit(200)),
-        );
-      } catch (err) {
-        if (isOfflineOrUnavailableError(err)) {
-          console.warn('Firestore is currently unreachable; using cached content.');
-          setLoading(false);
-          return;
-        }
-        handleFirestoreError(err, OperationType.LIST, 'comments');
-      }
-
-      const loadedComments: CommentItem[] = commentsSnap.docs.map((docSnap) => {
-        const data = docSnap.data();
+      const loadedComments: CommentItem[] = commentDocs.map(({ id, data }) => {
         const createdAtVal = data.createdAt;
         const createdAtMs =
-          createdAtVal instanceof Timestamp
-            ? createdAtVal.toMillis()
-            : typeof createdAtVal?.toMillis === 'function'
-              ? createdAtVal.toMillis()
+          typeof createdAtVal === 'number' && Number.isFinite(createdAtVal)
+            ? createdAtVal
+            : typeof createdAtVal === 'string' && !Number.isNaN(Date.parse(createdAtVal))
+              ? Date.parse(createdAtVal)
               : Date.now();
         return {
-          id: docSnap.id,
+          id,
           targetType: data.targetType === 'book' ? 'book' : 'article',
           targetId: String(data.targetId || ''),
           authorName: String(data.authorName || 'Reader'),
@@ -288,20 +260,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       });
       setComments(loadedComments);
 
-      const metaRef = doc(db, 'site_meta', 'catalog');
-      let metaSnap;
-      try {
-        metaSnap = await getDoc(metaRef);
-      } catch (err) {
-        if (isOfflineOrUnavailableError(err)) {
-          console.warn('Firestore is currently unreachable; using default catalog.');
-          setLoading(false);
-          return;
-        }
-        handleFirestoreError(err, OperationType.GET, 'site_meta/catalog');
-      }
-
-      const seededFlag = Boolean(metaSnap?.exists() && metaSnap.data()?.seeded === true);
+      const seededFlag = Boolean(metaResult.exists && metaResult.data?.seeded === true);
       setIsSeeded(seededFlag);
 
       if (!seededFlag) {
@@ -311,37 +270,28 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      let booksSnap;
-      try {
-        booksSnap = await getDocs(
-          query(collection(db, 'books'), orderBy('sortOrder', 'asc'), limit(100)),
-        );
-      } catch (err) {
-        if (isOfflineOrUnavailableError(err)) {
-          setLoading(false);
-          return;
-        }
-        handleFirestoreError(err, OperationType.LIST, 'books');
+      const [bookDocs, articleDocs] = await Promise.all([
+        runPublicQuery('books', {
+          orderByField: 'sortOrder',
+          direction: 'ASCENDING',
+          limit: 100,
+        }),
+        runPublicQuery('articles', {
+          orderByField: 'sortOrder',
+          direction: 'ASCENDING',
+          limit: 100,
+        }),
+      ]);
+
+      if (!bookDocs || !articleDocs) {
+        setLoading(false);
+        return;
       }
 
-      let articlesSnap;
-      try {
-        articlesSnap = await getDocs(
-          query(collection(db, 'articles'), orderBy('sortOrder', 'asc'), limit(100)),
-        );
-      } catch (err) {
-        if (isOfflineOrUnavailableError(err)) {
-          setLoading(false);
-          return;
-        }
-        handleFirestoreError(err, OperationType.LIST, 'articles');
-      }
-
-      const loadedBooks: Book[] = booksSnap.docs.map((docSnap) => {
-        const data = docSnap.data();
+      const loadedBooks: Book[] = bookDocs.map(({ id, data }) => {
         const modalKey = typeof data.modalCoverKey === 'string' ? data.modalCoverKey : '';
         return {
-          id: docSnap.id,
+          id,
           title: String(data.title || ''),
           subtitle: String(data.subtitle || ''),
           year: String(data.year || ''),
@@ -357,20 +307,17 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         };
       });
 
-      const loadedArticles: Article[] = articlesSnap.docs.map((docSnap) => {
-        const data = docSnap.data();
-        return {
-          id: docSnap.id,
-          title: String(data.title || ''),
-          category: (data.category as Article['category']) || 'Agribusiness',
-          date: String(data.date || ''),
-          readTime: String(data.readTime || ''),
-          excerpt: String(data.excerpt || ''),
-          content: String(data.content || ''),
-          author: String(data.author || 'Peace Adaeze'),
-          image: resolveAssetUrl(String(data.image || '')),
-        };
-      });
+      const loadedArticles: Article[] = articleDocs.map(({ id, data }) => ({
+        id,
+        title: String(data.title || ''),
+        category: (data.category as Article['category']) || 'Agribusiness',
+        date: String(data.date || ''),
+        readTime: String(data.readTime || ''),
+        excerpt: String(data.excerpt || ''),
+        content: String(data.content || ''),
+        author: String(data.author || 'Peace Adaeze'),
+        image: resolveAssetUrl(String(data.image || '')),
+      }));
 
       setBooks(loadedBooks);
       setArticles(loadedArticles);

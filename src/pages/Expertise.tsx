@@ -1,10 +1,21 @@
-import { Link, useParams } from 'react-router-dom';
-import { Sprout, TrendingUp, Award, CheckCircle2, ArrowRight, ShieldCheck, Cpu } from 'lucide-react';
+import { useEffect } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { Sprout, TrendingUp, Award, CheckCircle2, ArrowRight } from 'lucide-react';
 import peaceGreenhouseImg from '../assets/images/peace_greenhouse_agronomy_1796820848321.jpg';
 import peaceInfluenceImg from '../assets/images/peace_agribusiness_influence_1796821696990.jpg';
 
 export default function Expertise() {
   const { division } = useParams();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    const targetId = (hash ? hash.replace('#', '') : division) || '';
+    if (!targetId) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [division, hash]);
 
   return (
     <div className="space-y-24 pb-20 bg-[#121212] text-zinc-100">

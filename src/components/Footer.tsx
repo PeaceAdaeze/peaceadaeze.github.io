@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sprout, ArrowRight, Linkedin, Instagram, Facebook, Mail, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Linkedin, Instagram, Facebook, Mail, CheckCircle2 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 
 export default function Footer() {
@@ -66,10 +66,7 @@ export default function Footer() {
           
           {/* Column 1: Peace Adaeze */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#B69A5A] flex items-center justify-center text-[#1E201E]">
-                <Sprout className="w-4 h-4" />
-              </div>
+            <div>
               <span className="font-serif text-lg font-bold tracking-tight text-white">
                 PEACE ADAEZE
               </span>
@@ -99,11 +96,9 @@ export default function Footer() {
               Expertise
             </h4>
             <ul className="space-y-2 text-xs text-zinc-400">
-              <li><Link to="/expertise/agronomy" className="hover:text-white transition-colors">Agronomy & Consulting</Link></li>
-              <li><Link to="/expertise/agribusiness" className="hover:text-white transition-colors">Agribusiness Monetization</Link></li>
-              <li><Link to="/expertise/influence" className="hover:text-white transition-colors">Agricultural Influence</Link></li>
-              <li><Link to="/expertise/agronomy#greenhouse" className="hover:text-white transition-colors">Greenhouse Production</Link></li>
-              <li><Link to="/expertise/agribusiness#strategy" className="hover:text-white transition-colors">Farm Business Strategy</Link></li>
+              <li><Link to="/expertise#agronomy" className="hover:text-white transition-colors">Agronomy & Consulting</Link></li>
+              <li><Link to="/expertise#agribusiness" className="hover:text-white transition-colors">Agribusiness Monetization</Link></li>
+              <li><Link to="/expertise#influence" className="hover:text-white transition-colors">Agricultural Influence</Link></li>
             </ul>
           </div>
 

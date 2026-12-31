@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Sprout, ArrowRight, TrendingUp, Award, Building2, Heart, 
@@ -9,6 +10,18 @@ import AnimatedCounter from '../components/AnimatedCounter';
 
 export default function Home() {
   const { books, articles } = useContent();
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const handleChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
+
   return (
     <div className="space-y-24 pb-20 overflow-hidden bg-[#F8F7F0] text-[#252A25]">
       
@@ -16,17 +29,26 @@ export default function Home() {
       <section className="relative pt-0 pb-0 px-[20px]">
         <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] px-6 pt-6 pb-[20px] sm:p-12 lg:p-16 xl:p-20 min-h-[515px] sm:min-h-[500px] lg:min-h-[560px] flex items-end sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
           
-          {/* Responsive Background Video Behind Text */}
+          {/* Responsive Background Media Behind Text (Still Image on Mobile, Video on Desktop/Tablet) */}
           <div className="absolute inset-0 -translate-x-[10px] z-0 overflow-hidden pointer-events-none">
             <div className="w-full h-full flex items-start justify-center md:justify-end scale-[1.32] origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
-              <video 
-                src={`${import.meta.env.BASE_URL}assets/aistudio/VID-20261204-WA0006_f7dc0506.mp4`} 
-                autoPlay 
-                loop 
-                muted 
-                playsInline 
-                className="w-full h-auto min-h-[120%] md:min-h-0 md:h-full md:w-auto object-cover md:object-contain object-top -translate-y-[calc(15.4%-11px)] md:-translate-y-[calc(15.4%-13px)] md:[mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_96%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_96%,transparent_100%)]"
-              />
+              {isDesktop ? (
+                <video 
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/VID-20261204-WA0006_f7dc0506.mp4`} 
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline 
+                  className="w-full h-auto min-h-[120%] md:min-h-0 md:h-full md:w-auto object-cover md:object-contain object-top -translate-y-[calc(15.4%-11px)] md:-translate-y-[calc(15.4%-13px)] md:[mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_96%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_96%,transparent_100%)]"
+                />
+              ) : (
+                <img 
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/hero_mobile_still.jpg`} 
+                  alt="Peace Adaeze Anyaeriuba" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto min-h-[120%] object-cover object-top -translate-y-[calc(15.4%-11px)]"
+                />
+              )}
             </div>
           </div>
 
