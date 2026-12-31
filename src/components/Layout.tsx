@@ -23,7 +23,7 @@ export default function Layout({ children }: LayoutProps) {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F7F0] text-[#252A25] font-sans selection:bg-[#B69A5A] selection:text-[#1E201E]">
+    <div className="min-h-screen flex flex-col bg-[#F8F7F0] text-[#252A25] font-sans selection:bg-[#B69A5A] selection:text-[#1B3527]">
       <Navbar />
       <main className="flex-grow">
         {children}

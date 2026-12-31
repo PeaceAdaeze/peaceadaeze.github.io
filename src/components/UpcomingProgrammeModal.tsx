@@ -102,11 +102,11 @@ export default function UpcomingProgrammeModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="upcoming-programme-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B3527]/75 backdrop-blur-sm p-3 sm:p-6"
       onClick={handleDismiss}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#18181B] border border-[#D4AF37]/40 shadow-2xl text-zinc-100"
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white border border-[#B69A5A]/45 shadow-2xl text-[#252A25]"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top Close Button */}
@@ -114,18 +114,18 @@ export default function UpcomingProgrammeModal() {
           type="button"
           onClick={handleDismiss}
           aria-label="Close upcoming programme announcement"
-          className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-[#121212]/90 border border-white/20 hover:border-[#D4AF37] text-zinc-200 hover:text-[#D4AF37] flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-[#F8F7F0] border border-[#1B3527]/15 hover:border-[#7A5E25] hover:bg-[#1B3527] text-[#1B3527] hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-sm"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Flier Column */}
-          <div className="lg:col-span-5 bg-[#121212] p-5 sm:p-6 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10">
+          <div className="lg:col-span-5 bg-[#EEF1E8] p-5 sm:p-6 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[#1B3527]/10">
             {failedImages[programme.id] ? (
-              <div className="w-full aspect-[3/4] rounded-2xl border border-white/10 bg-[#18181B] flex flex-col items-center justify-center p-6 text-center space-y-3">
-                <Megaphone className="w-10 h-10 text-[#D4AF37]" />
-                <p className="font-serif text-lg font-bold text-white">{programme.title}</p>
+              <div className="w-full aspect-[3/4] rounded-2xl border border-[#1B3527]/10 bg-white flex flex-col items-center justify-center p-6 text-center space-y-3">
+                <Megaphone className="w-10 h-10 text-[#7A5E25]" />
+                <p className="font-serif text-lg font-bold text-[#1B3527]">{programme.title}</p>
               </div>
             ) : (
               <img
@@ -135,7 +135,7 @@ export default function UpcomingProgrammeModal() {
                 onError={() =>
                   setFailedImages((prev) => ({ ...prev, [programme.id]: true }))
                 }
-                className="w-full max-h-[65vh] h-auto object-contain rounded-2xl border border-white/10 bg-[#18181B]"
+                className="w-full max-h-[65vh] h-auto object-contain rounded-2xl border border-[#1B3527]/10 bg-white shadow-sm"
               />
             )}
           </div>
@@ -143,14 +143,14 @@ export default function UpcomingProgrammeModal() {
           {/* Programme Details & Registration Column */}
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4 pr-8 lg:pr-10">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#D4AF37]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#7A5E25]">
                 <span>Upcoming Programme</span>
                 {programme.subtitle && (
                   <>
-                    <span aria-hidden="true" className="text-zinc-500">
+                    <span aria-hidden="true" className="text-zinc-400">
                       ·
                     </span>
-                    <span className="text-zinc-300 font-medium normal-case tracking-normal">
+                    <span className="text-[#4A554C] font-medium normal-case tracking-normal">
                       {programme.subtitle}
                     </span>
                   </>
@@ -159,84 +159,84 @@ export default function UpcomingProgrammeModal() {
 
               <h2
                 id="upcoming-programme-title"
-                className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight [text-wrap:balance]"
+                className="font-serif text-2xl sm:text-3xl font-bold text-[#1B3527] leading-tight [text-wrap:balance]"
               >
                 {programme.title}
               </h2>
 
               {(programme.schedule || programme.location) && (
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-zinc-300 py-3 border-y border-white/10">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#4A554C] py-3 border-y border-[#1B3527]/10">
                   {programme.schedule && (
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <Calendar className="w-4 h-4 text-[#7A5E25] shrink-0" />
                       <span>{programme.schedule}</span>
                     </span>
                   )}
                   {programme.location && (
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#7A5E25] shrink-0" />
                       <span>{programme.location}</span>
                     </span>
                   )}
                 </div>
               )}
 
-              <div className="text-sm text-zinc-200 leading-relaxed whitespace-pre-line">
+              <div className="text-sm text-[#252A25] leading-relaxed whitespace-pre-line">
                 {programme.details}
               </div>
 
               {programme.additionalInfo && (
-                <div className="bg-[#121212] border border-white/10 rounded-xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                  <Info className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                <div className="bg-[#EEF1E8]/70 border border-[#1B3527]/10 rounded-xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-[#4A554C]">
+                  <Info className="w-4 h-4 text-[#7A5E25] shrink-0 mt-0.5" />
                   <span className="whitespace-pre-line">{programme.additionalInfo}</span>
                 </div>
               )}
             </div>
 
             {/* Action Footer */}
-            <div className="space-y-4 pt-2 border-t border-white/10">
+            <div className="space-y-4 pt-2 border-t border-[#1B3527]/10">
               <div className="flex flex-wrap items-center gap-3">
                 {hasExternalUrl ? (
                   <a
                     href={rawUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] font-bold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-colors shadow-lg whitespace-nowrap"
+                    className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] font-bold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-colors shadow-lg whitespace-nowrap"
                   >
                     {ctaLabel}
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-4 h-4 text-[#B69A5A]" />
                   </a>
                 ) : hasInternalRoute ? (
                   <Link
                     to={rawUrl}
                     onClick={handleDismiss}
-                    className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] font-bold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-colors shadow-lg whitespace-nowrap"
+                    className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] font-bold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-colors shadow-lg whitespace-nowrap"
                   >
                     {ctaLabel}
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 text-[#B69A5A]" />
                   </Link>
                 ) : (
                   <Link
                     to={fallbackEnquiryRoute}
                     onClick={handleDismiss}
-                    className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] font-bold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-colors shadow-lg whitespace-nowrap"
+                    className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] font-bold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-colors shadow-lg whitespace-nowrap"
                   >
                     {ctaLabel === 'Register Now' ? 'Register / Inquire' : ctaLabel}
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 text-[#B69A5A]" />
                   </Link>
                 )}
 
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="bg-white/10 hover:bg-white/20 text-zinc-200 font-semibold px-5 py-3 rounded-xl text-sm transition-colors cursor-pointer whitespace-nowrap"
+                  className="bg-[#1B3527]/8 hover:bg-[#1B3527]/15 text-[#1B3527] font-semibold px-5 py-3 rounded-xl text-sm transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Close
                 </button>
               </div>
 
               {liveProgrammes.length > 1 && (
-                <div className="flex items-center justify-between text-xs text-zinc-400 pt-1">
+                <div className="flex items-center justify-between text-xs text-zinc-500 pt-1">
                   <span className="tabular-nums">
                     Announcement {safeIndex + 1} of {liveProgrammes.length}
                   </span>
@@ -249,7 +249,7 @@ export default function UpcomingProgrammeModal() {
                         )
                       }
                       aria-label="Previous upcoming programme"
-                      className="p-2 rounded-lg bg-[#121212] border border-white/10 hover:border-[#D4AF37] text-zinc-200 cursor-pointer"
+                      className="p-2 rounded-lg bg-[#F8F7F0] border border-[#1B3527]/15 hover:border-[#7A5E25] text-[#1B3527] cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -259,7 +259,7 @@ export default function UpcomingProgrammeModal() {
                         setActiveIndex((safeIndex + 1) % liveProgrammes.length)
                       }
                       aria-label="Next upcoming programme"
-                      className="p-2 rounded-lg bg-[#121212] border border-white/10 hover:border-[#D4AF37] text-zinc-200 cursor-pointer"
+                      className="p-2 rounded-lg bg-[#F8F7F0] border border-[#1B3527]/15 hover:border-[#7A5E25] text-[#1B3527] cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>

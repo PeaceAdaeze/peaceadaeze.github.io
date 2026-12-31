@@ -76,16 +76,16 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
   };
 
   return (
-    <div className="pt-6 border-t border-white/10 space-y-5">
+    <div className="pt-6 border-t border-[#1B3527]/10 space-y-5">
       <div className="flex items-center justify-between">
-        <h4 className="font-serif text-base sm:text-lg font-bold text-white flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-[#D4AF37]" />
+        <h4 className="font-serif text-base sm:text-lg font-bold text-[#1B3527] flex items-center gap-2">
+          <MessageSquare className="w-4 h-4 text-[#7A5E25]" />
           Comments ({itemComments.length})
         </h4>
       </div>
 
       {/* Add Comment Form */}
-      <form onSubmit={handleSubmit} className="bg-[#121212] border border-white/10 rounded-2xl p-4 space-y-3">
+      <form onSubmit={handleSubmit} className="bg-[#EEF1E8]/60 border border-[#1B3527]/12 rounded-2xl p-4 space-y-3">
         <div className="grid grid-cols-1 gap-3">
           <input
             type="text"
@@ -94,7 +94,7 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
             placeholder="Your Name *"
-            className="w-full bg-[#18181B] border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#D4AF37]"
+            className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#1B3527] placeholder-[#6B756B] focus:outline-none focus:border-[#1B3527]"
           />
           <textarea
             required
@@ -103,7 +103,7 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Share your thoughts or ask a question..."
-            className="w-full bg-[#18181B] border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#D4AF37]"
+            className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#1B3527] placeholder-[#6B756B] focus:outline-none focus:border-[#1B3527]"
           />
         </div>
 
@@ -111,14 +111,14 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
           <div
             className={`text-xs rounded-xl px-3 py-2 flex items-center gap-2 ${
               feedback.type === 'success'
-                ? 'bg-emerald-950/60 text-emerald-200 border border-emerald-500/30'
-                : 'bg-red-950/60 text-red-200 border border-red-500/30'
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
+                : 'bg-red-50 text-red-800 border border-red-300'
             }`}
           >
             {feedback.type === 'success' ? (
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
+              <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0" />
             )}
             <span>{feedback.text}</span>
           </div>
@@ -128,7 +128,7 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
           <button
             type="submit"
             disabled={submitting}
-            className="bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] font-bold px-4 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="bg-[#1B3527] hover:bg-[#244634] disabled:opacity-60 text-[#F8F7F0] font-bold px-4 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
           >
             {submitting ? (
               <>
@@ -145,7 +145,7 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
 
       {/* Comments List */}
       {itemComments.length === 0 ? (
-        <p className="text-xs text-zinc-400 italic">
+        <p className="text-xs text-zinc-500 italic">
           No comments yet. Be the first to share your thoughts!
         </p>
       ) : (
@@ -153,15 +153,15 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
           {itemComments.map((comment) => (
             <div
               key={comment.id}
-              className="bg-[#121212] border border-white/10 rounded-2xl p-4 space-y-2"
+              className="bg-[#EEF1E8]/50 border border-[#1B3527]/10 rounded-2xl p-4 space-y-2"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-7 h-7 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold flex items-center justify-center shrink-0 uppercase">
+                  <div className="w-7 h-7 rounded-full bg-[#B69A5A]/20 border border-[#B69A5A]/45 text-[#7A5E25] text-xs font-bold flex items-center justify-center shrink-0 uppercase">
                     {comment.authorName.charAt(0) || 'R'}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-white truncate">{comment.authorName}</p>
+                    <p className="text-xs font-bold text-[#1B3527] truncate">{comment.authorName}</p>
                     <p className="text-[11px] text-zinc-500">{formatCommentDate(comment.createdAtMs)}</p>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="bg-white/10 hover:bg-white/20 text-zinc-200 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                          className="bg-[#1B3527]/10 hover:bg-[#1B3527]/20 text-[#1B3527] text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -190,7 +190,7 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(comment.id)}
-                        className="text-red-300 hover:text-red-200 bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 text-[11px] font-semibold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 transition-colors cursor-pointer"
+                        className="text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 text-[11px] font-semibold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 transition-colors cursor-pointer"
                         aria-label="Delete comment"
                       >
                         <Trash2 className="w-3 h-3" /> Delete
@@ -200,7 +200,7 @@ export default function CommentsSection({ targetType, targetId }: CommentsSectio
                 )}
               </div>
 
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+              <p className="text-xs sm:text-sm text-[#252A25] leading-relaxed whitespace-pre-line">
                 {comment.text}
               </p>
             </div>

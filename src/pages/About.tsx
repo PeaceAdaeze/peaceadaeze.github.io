@@ -6,19 +6,19 @@ export default function About() {
   const cvUrl = `${import.meta.env.BASE_URL}assets/aistudio/AnyeariubaPeace_ExecutiveCV_121358_0962fb45.pdf`;
 
   return (
-    <div className="space-y-24 pb-20 bg-[#121212] text-zinc-100">
+    <div className="space-y-24 pb-20 bg-[#F8F7F0] text-[#252A25]">
       
       {/* Hero Header */}
-      <section className="bg-gradient-to-b from-[#18181B] to-[#121212] py-16 border-b border-white/10">
+      <section className="bg-gradient-to-b from-[#EEF1E8] to-[#F8F7F0] py-16 border-b border-[#1B3527]/10 text-[#1B3527]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="bg-[#18181B] text-[#D4AF37] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block border border-[#D4AF37]/30">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7A5E25] block">
               Executive Profile
             </span>
-            <h1 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#1B3527] tracking-tight">
               Meet Peace Adaeze Anyaeriuba
             </h1>
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#4A554C] leading-relaxed">
               Senior Agronomist, Greenhouse Production Specialist, Agribusiness Monetization Strategist, CEO of Kaloné Food, and Founder of B.A.N.K. of A Woman Global Initiative.
             </p>
           </div>
@@ -30,7 +30,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           <div className="lg:col-span-5 lg:sticky lg:top-28 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/5] bg-[#18181B]">
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-white">
               <img 
                 src={peaceAboutPortrait} 
                 alt="Peace Adaeze Anyaeriuba" 
@@ -38,14 +38,14 @@ export default function About() {
                 className="w-full h-full object-cover object-bottom scale-[1.04] origin-bottom"
               />
             </div>
-            <div className="absolute -bottom-6 -right-6 bg-[#18181B] text-white p-6 rounded-2xl shadow-2xl max-w-xs border border-[#D4AF37]/40">
-              <span className="text-[#D4AF37] text-xs font-bold uppercase tracking-wider block mb-1">Core Philosophy</span>
+            <div className="absolute -bottom-6 -right-6 bg-[#1B3527] text-[#F8F7F0] p-6 rounded-2xl shadow-2xl max-w-xs border border-[#B69A5A]/45">
+              <span className="text-[#B69A5A] text-xs font-bold uppercase tracking-wider block mb-1">Core Philosophy</span>
               <p className="font-serif italic text-sm">"Growing more than crops. Building people, businesses & possibilities."</p>
             </div>
           </div>
 
           <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed text-justify">
+            <div className="space-y-4 text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
               <p>
                 I am Peace Adaeze Anyaeriuba, an agronomist, greenhouse production specialist, agribusiness consultant, agricultural monetisation strategist, entrepreneur, speaker and purpose discovery advocate.
               </p>
@@ -85,9 +85,9 @@ export default function About() {
               <a
                 href={cvUrl}
                 download="Peace_Adaeze_Anyaeriuba_Executive_CV.pdf"
-                className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-sm font-bold shadow-xl transition-all inline-flex items-center gap-2"
+                className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] px-6 py-3 rounded-xl text-sm font-bold shadow-xl transition-all inline-flex items-center gap-2"
               >
-                <Download className="w-4 h-4 text-[#121212]" /> Download Executive CV
+                <Download className="w-4 h-4 text-[#B69A5A]" /> Download Executive CV
               </a>
             </div>
           </div>
@@ -96,14 +96,14 @@ export default function About() {
       </section>
 
       {/* Speaking & Media */}
-      <section id="speaking" className="bg-[#18181B] text-white py-20 border-y border-[#D4AF37]/30">
+      <section id="speaking" className="bg-[#EEF1E8] text-[#1B3527] py-20 border-y border-[#1B3527]/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div className="max-w-2xl mx-auto space-y-3">
-            <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Keynotes & Media</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Keynotes & Media</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
               Speaking Engagements & Media Features
             </h2>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-[#4A554C]">
               Invited keynote speaker at pan-African agricultural summits, entrepreneurship masterclasses, and national broadcast media.
             </p>
           </div>
@@ -111,13 +111,13 @@ export default function About() {
           <div className="flex flex-wrap items-center justify-center gap-6 pt-4">
             <Link 
               to="/work-with-peace?pathway=Speaking+Engagements#enquiry-form" 
-              className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all"
+              className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all"
             >
               Book Peace for Speaking
             </Link>
             <Link 
               to="/insights" 
-              className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
+              className="bg-white hover:bg-[#F8F7F0] text-[#1B3527] border border-[#1B3527]/20 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all shadow-sm"
             >
               View Media Features
             </Link>

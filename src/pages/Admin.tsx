@@ -814,9 +814,9 @@ export default function Admin() {
 
   if (!authReady || (user && !adminChecked)) {
     return (
-      <div className="min-h-[70vh] bg-[#121212] text-white flex items-center justify-center p-6">
-        <div className="flex items-center gap-3 text-zinc-300 text-sm">
-          <Loader2 className="w-5 h-5 animate-spin text-[#D4AF37]" />
+      <div className="min-h-[70vh] bg-[#F8F7F0] text-[#252A25] flex items-center justify-center p-6">
+        <div className="flex items-center gap-3 text-zinc-600 text-sm">
+          <Loader2 className="w-5 h-5 animate-spin text-[#7A5E25]" />
           <span>Checking owner session...</span>
         </div>
       </div>
@@ -825,24 +825,24 @@ export default function Admin() {
 
   if (!user) {
     return (
-      <div className="min-h-[75vh] bg-[#121212] text-white flex items-center justify-center px-4 py-20">
-        <div className="max-w-md w-full bg-[#18181B] border border-[#D4AF37]/30 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center mx-auto text-[#D4AF37]">
+      <div className="min-h-[75vh] bg-[#F8F7F0] text-[#252A25] flex items-center justify-center px-4 py-20">
+        <div className="max-w-md w-full bg-white border border-[#1B3527]/10 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-[#EEF1E8] border border-[#1B3527]/15 flex items-center justify-center mx-auto text-[#7A5E25]">
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#D4AF37] block">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#7A5E25] block">
               Website Owner Portal
             </span>
-            <h1 className="font-serif text-3xl font-bold text-white">Owner Sign In</h1>
-            <p className="text-sm text-zinc-400 leading-relaxed">
+            <h1 className="font-serif text-3xl font-bold text-[#1B3527]">Owner Sign In</h1>
+            <p className="text-sm text-zinc-600 leading-relaxed">
               Sign in with the website owner Google account to manage books, articles, comments, subscribers, and contact messages.
             </p>
           </div>
 
           {authError && (
-            <div className="bg-red-950/60 border border-red-500/40 text-red-200 text-xs rounded-xl p-3 text-left flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+            <div className="bg-red-50 border border-red-300 text-red-800 text-xs rounded-xl p-3 text-left flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
               <span>{authError}</span>
             </div>
           )}
@@ -851,7 +851,7 @@ export default function Admin() {
             type="button"
             onClick={handleSignIn}
             disabled={signingIn}
-            className="w-full bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] font-bold py-3.5 px-6 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+            className="w-full bg-[#1B3527] hover:bg-[#244634] disabled:opacity-60 text-[#F8F7F0] font-bold py-3.5 px-6 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-lg cursor-pointer"
           >
             {signingIn ? (
               <>
@@ -868,7 +868,7 @@ export default function Admin() {
 
           <Link
             to="/insights"
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-[#D4AF37] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-zinc-600 hover:text-[#7A5E25] transition-colors"
           >
             Back to Insights & Books <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -879,30 +879,30 @@ export default function Admin() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-[75vh] bg-[#121212] text-white flex items-center justify-center px-4 py-20">
-        <div className="max-w-lg w-full bg-[#18181B] border border-red-500/30 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto text-red-400">
+      <div className="min-h-[75vh] bg-[#F8F7F0] text-[#252A25] flex items-center justify-center px-4 py-20">
+        <div className="max-w-lg w-full bg-white border border-red-300 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center mx-auto text-red-600">
             <AlertCircle className="w-7 h-7" />
           </div>
           <div className="space-y-2">
-            <h1 className="font-serif text-2xl font-bold text-white">Owner Access Required</h1>
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              You are currently signed in as <span className="font-semibold text-white">{user.email}</span>.
-              Only authorized website owner accounts (<span className="text-[#D4AF37]">{OWNER_EMAILS.join(', ')}</span>) can manage books, articles, and comments.
+            <h1 className="font-serif text-2xl font-bold text-[#1B3527]">Owner Access Required</h1>
+            <p className="text-sm text-zinc-600 leading-relaxed">
+              You are currently signed in as <span className="font-semibold text-[#1B3527]">{user.email}</span>.
+              Only authorized website owner accounts (<span className="text-[#7A5E25] font-medium">{OWNER_EMAILS.join(', ')}</span>) can manage books, articles, and comments.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={handleSignIn}
-              className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] font-bold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
+              className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] font-bold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
             >
               Switch Google Account
             </button>
             <button
               type="button"
               onClick={signOutOwner}
-              className="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
+              className="bg-[#F8F7F0] hover:bg-[#EEF1E8] text-[#1B3527] border border-[#1B3527]/20 font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
             >
               Sign Out
             </button>
@@ -913,18 +913,18 @@ export default function Admin() {
   }
 
   return (
-    <div className="min-h-screen bg-[#121212] text-zinc-100 pb-20">
+    <div className="min-h-screen bg-[#F8F7F0] text-[#252A25] pb-20">
       {/* Header */}
-      <section className="bg-gradient-to-b from-[#18181B] to-[#121212] py-12 border-b border-white/10">
+      <section className="bg-[#1B3527] text-[#F8F7F0] py-12 border-b border-[#B69A5A]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <span className="bg-[#D4AF37]/15 text-[#D4AF37] text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 border border-[#D4AF37]/30">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8BE7D] inline-flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" /> Owner Content Manager
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#F8F7F0]">
               Manage Books, Articles, Comments, Subscribers &amp; Messages
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-400">
+            <p className="text-xs sm:text-sm text-[#D6DDD6]">
               Signed in as <span className="text-white font-medium">{user.email}</span>. Changes appear live across your website immediately.
             </p>
           </div>
@@ -932,14 +932,14 @@ export default function Admin() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/insights"
-              className="bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+              className="bg-[#234131] hover:bg-[#2B4E3B] text-[#F8F7F0] border border-[#F8F7F0]/20 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
             >
-              View Live Insights <ExternalLink className="w-4 h-4 text-[#D4AF37]" />
+              View Live Insights <ExternalLink className="w-4 h-4 text-[#B69A5A]" />
             </Link>
             <button
               type="button"
               onClick={signOutOwner}
-              className="bg-[#18181B] hover:bg-white/10 text-zinc-300 border border-white/15 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+              className="bg-[#234131] hover:bg-[#2B4E3B] text-[#F8F7F0] border border-[#F8F7F0]/20 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" /> Sign Out
             </button>
@@ -953,21 +953,21 @@ export default function Admin() {
           <div
             className={`rounded-2xl p-4 border flex items-start gap-3 text-sm ${
               statusMessage.type === 'success'
-                ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
-                : 'bg-red-950/50 border-red-500/40 text-red-200'
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-red-50 border-red-300 text-red-900'
             }`}
           >
             {statusMessage.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
             )}
             <span className="flex-1">{statusMessage.text}</span>
           </div>
         )}
 
         {/* Section Tabs */}
-        <div className="flex flex-wrap gap-3 border-b border-white/10 pb-4">
+        <div className="flex flex-wrap gap-3 border-b border-[#1B3527]/10 pb-4">
           <button
             type="button"
             onClick={() => {
@@ -976,8 +976,8 @@ export default function Admin() {
             }}
             className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'books'
-                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
-                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -991,8 +991,8 @@ export default function Admin() {
             }}
             className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'articles'
-                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
-                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -1006,8 +1006,8 @@ export default function Admin() {
             }}
             className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'programmes'
-                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
-                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
             }`}
           >
             <Megaphone className="w-4 h-4" />
@@ -1021,8 +1021,8 @@ export default function Admin() {
             }}
             className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'comments'
-                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
-                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
             }`}
           >
             <MessageSquare className="w-4 h-4" />
@@ -1036,8 +1036,8 @@ export default function Admin() {
             }}
             className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'subscribers'
-                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
-                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
             }`}
           >
             <Mail className="w-4 h-4" />
@@ -1051,8 +1051,8 @@ export default function Admin() {
             }}
             className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'messages'
-                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
-                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
             }`}
           >
             <Inbox className="w-4 h-4" />
@@ -1066,8 +1066,8 @@ export default function Admin() {
             }}
             className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'enquiries'
-                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
-                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
             }`}
           >
             <Briefcase className="w-4 h-4" />
@@ -1082,16 +1082,16 @@ export default function Admin() {
             <form
               ref={bookFormRef}
               onSubmit={handleSubmitBook}
-              className="lg:col-span-5 bg-[#18181B] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl scroll-mt-24"
+              className="lg:col-span-5 bg-white border border-[#1B3527]/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl scroll-mt-24"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between gap-2 border-b border-[#1B3527]/10 pb-4">
                 <div className="flex items-center gap-2">
                   {editingBookId ? (
-                    <Pencil className="w-5 h-5 text-[#D4AF37]" />
+                    <Pencil className="w-5 h-5 text-[#7A5E25]" />
                   ) : (
-                    <Plus className="w-5 h-5 text-[#D4AF37]" />
+                    <Plus className="w-5 h-5 text-[#7A5E25]" />
                   )}
-                  <h2 className="font-serif text-xl font-bold text-white">
+                  <h2 className="font-serif text-xl font-bold text-[#1B3527]">
                     {editingBookId ? 'Edit Book' : 'Add New Book'}
                   </h2>
                 </div>
@@ -1099,7 +1099,7 @@ export default function Admin() {
                   <button
                     type="button"
                     onClick={resetBookForm}
-                    className="text-xs text-zinc-400 hover:text-white inline-flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded-lg cursor-pointer"
+                    className="text-xs text-zinc-500 hover:text-[#1B3527] inline-flex items-center gap-1 bg-[#F8F7F0] px-2.5 py-1 rounded-lg cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" /> Cancel
                   </button>
@@ -1107,7 +1107,7 @@ export default function Admin() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Book Title *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Book Title *</label>
                 <input
                   type="text"
                   required
@@ -1115,13 +1115,13 @@ export default function Admin() {
                   value={bookTitle}
                   onChange={(e) => setBookTitle(e.target.value)}
                   placeholder="e.g., Smart Greenhouse Economics"
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2 space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Subtitle *</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Subtitle *</label>
                   <input
                     type="text"
                     required
@@ -1129,11 +1129,11 @@ export default function Admin() {
                     value={bookSubtitle}
                     onChange={(e) => setBookSubtitle(e.target.value)}
                     placeholder="Concise tagline or subtitle"
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Year *</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Year *</label>
                   <input
                     type="text"
                     required
@@ -1141,13 +1141,13 @@ export default function Admin() {
                     value={bookYear}
                     onChange={(e) => setBookYear(e.target.value)}
                     placeholder="2026"
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Short Card Summary *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Short Card Summary *</label>
                 <textarea
                   required
                   rows={3}
@@ -1155,24 +1155,24 @@ export default function Admin() {
                   value={bookDescription}
                   onChange={(e) => setBookDescription(e.target.value)}
                   placeholder="Brief overview displayed on the book card..."
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Full Book Details (Learn More Modal)</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Full Book Details (Learn More Modal)</label>
                 <textarea
                   rows={4}
                   maxLength={12000}
                   value={bookFullCopy}
                   onChange={(e) => setBookFullCopy(e.target.value)}
                   placeholder="Detailed copy shown when a visitor clicks Learn More..."
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">
                   Key Takeaways / Highlights (one per line)
                 </label>
                 <textarea
@@ -1180,26 +1180,26 @@ export default function Admin() {
                   value={bookHighlightsText}
                   onChange={(e) => setBookHighlightsText(e.target.value)}
                   placeholder={"Spot profitable agribusiness niches\nBuild repeatable cashflow systems"}
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Order / Selar Link</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Order / Selar Link</label>
                 <input
                   type="url"
                   maxLength={500}
                   value={bookOrderUrl}
                   onChange={(e) => setBookOrderUrl(e.target.value)}
                   placeholder="https://selar.com/..."
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-300 block">Book Cover Image</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Book Cover Image</label>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="bg-[#121212] hover:bg-[#27272A] border border-[#D4AF37]/40 text-[#D4AF37] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                  <label className="bg-[#F8F7F0] hover:bg-[#EFECE0] border border-[#B69A5A]/50 text-[#7A5E25] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
                     {bookImageBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{bookImageBusy ? 'Processing...' : 'Upload Image'}</span>
                     <input
@@ -1212,7 +1212,7 @@ export default function Admin() {
                   <select
                     value={bookCoverFit}
                     onChange={(e) => setBookCoverFit(e.target.value as 'cover' | 'contain')}
-                    className="bg-[#121212] border border-white/15 rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#D4AF37]"
+                    className="bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-3 py-2 text-xs text-[#1B3527] focus:outline-none focus:border-[#7A5E25]"
                   >
                     <option value="cover">Fill Card (Cover)</option>
                     <option value="contain">Full Cover (Contain)</option>
@@ -1223,10 +1223,10 @@ export default function Admin() {
                   value={bookCoverImage}
                   onChange={(e) => setBookCoverImage(e.target.value)}
                   placeholder="Or paste an image URL (https://...)"
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2 text-xs text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
                 {bookCoverImage && (
-                  <div className="h-36 rounded-xl overflow-hidden border border-white/10 bg-[#121212]">
+                  <div className="h-36 rounded-xl overflow-hidden border border-[#1B3527]/10 bg-[#F8F7F0]">
                     <img
                       src={bookCoverImage}
                       alt="Book cover preview"
@@ -1240,7 +1240,7 @@ export default function Admin() {
                 <button
                   type="submit"
                   disabled={bookSubmitting || bookImageBusy}
-                  className="flex-1 bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] font-bold py-3.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 bg-[#B69A5A] hover:bg-[#C7AC6E] disabled:opacity-60 text-[#1B3527] font-bold py-3.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {bookSubmitting ? (
                     <>
@@ -1260,7 +1260,7 @@ export default function Admin() {
                   <button
                     type="button"
                     onClick={resetBookForm}
-                    className="bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-3.5 rounded-xl text-sm transition-colors cursor-pointer"
+                    className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 font-semibold px-4 py-3.5 rounded-xl text-sm transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1271,12 +1271,12 @@ export default function Admin() {
             {/* Existing Books List */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-serif text-xl font-bold text-white">Published Books</h2>
-                {loading && <span className="text-xs text-zinc-400">Syncing...</span>}
+                <h2 className="font-serif text-xl font-bold text-[#1B3527]">Published Books</h2>
+                {loading && <span className="text-xs text-zinc-600">Syncing...</span>}
               </div>
 
               {books.length === 0 ? (
-                <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+                <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
                   No books are currently published. Use the form to add your first book.
                 </div>
               ) : (
@@ -1284,8 +1284,8 @@ export default function Admin() {
                   {books.map((book) => (
                     <div
                       key={book.id}
-                      className={`bg-[#18181B] border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xl transition-colors ${
-                        editingBookId === book.id ? 'border-[#D4AF37]' : 'border-white/10'
+                      className={`bg-white border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xl transition-colors ${
+                        editingBookId === book.id ? 'border-[#B69A5A]' : 'border-[#1B3527]/10'
                       }`}
                     >
                       <div className="flex items-start gap-4 min-w-0 flex-1">
@@ -1293,11 +1293,11 @@ export default function Admin() {
                           src={book.coverImage}
                           alt={book.title}
                           referrerPolicy="no-referrer"
-                          className="w-20 h-24 rounded-xl object-cover shrink-0 border border-white/10 bg-[#121212]"
+                          className="w-20 h-24 rounded-xl object-cover shrink-0 border border-[#1B3527]/10 bg-[#F8F7F0]"
                         />
                         <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[11px] font-bold bg-[#121212] text-[#D4AF37] px-2.5 py-0.5 rounded-md border border-[#D4AF37]/30">
+                            <span className="text-[11px] font-bold bg-[#B69A5A]/15 text-[#7A5E25] px-2.5 py-0.5 rounded-md border border-[#B69A5A]/35">
                               {book.year}
                             </span>
                             {book.orderUrl && (
@@ -1305,15 +1305,15 @@ export default function Admin() {
                                 href={book.orderUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[11px] text-zinc-400 hover:text-[#D4AF37] inline-flex items-center gap-1"
+                                className="text-[11px] text-zinc-600 hover:text-[#7A5E25] inline-flex items-center gap-1"
                               >
                                 Order Link <ExternalLink className="w-3 h-3" />
                               </a>
                             )}
                           </div>
-                          <h3 className="font-serif text-lg font-bold text-white">{book.title}</h3>
-                          <p className="text-xs text-[#D4AF37] font-medium line-clamp-1">{book.subtitle}</p>
-                          <p className="text-xs text-zinc-400 line-clamp-2">{book.description}</p>
+                          <h3 className="font-serif text-lg font-bold text-[#1B3527]">{book.title}</h3>
+                          <p className="text-xs text-[#7A5E25] font-medium line-clamp-1">{book.subtitle}</p>
+                          <p className="text-xs text-zinc-600 line-clamp-2">{book.description}</p>
                         </div>
                       </div>
 
@@ -1331,7 +1331,7 @@ export default function Admin() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteBookId(null)}
-                              className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                              className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1341,14 +1341,14 @@ export default function Admin() {
                             <button
                               type="button"
                               onClick={() => startEditBook(book)}
-                              className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                              className="bg-[#B69A5A]/15 hover:bg-[#B69A5A]/25 text-[#7A5E25] border border-[#B69A5A]/40 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <Pencil className="w-3.5 h-3.5" /> Edit
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteBookId(book.id)}
-                              className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                              className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" /> Delete
                             </button>
@@ -1370,16 +1370,16 @@ export default function Admin() {
             <form
               ref={articleFormRef}
               onSubmit={handleSubmitArticle}
-              className="lg:col-span-5 bg-[#18181B] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl scroll-mt-24"
+              className="lg:col-span-5 bg-white border border-[#1B3527]/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl scroll-mt-24"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between gap-2 border-b border-[#1B3527]/10 pb-4">
                 <div className="flex items-center gap-2">
                   {editingArticleId ? (
-                    <Pencil className="w-5 h-5 text-[#D4AF37]" />
+                    <Pencil className="w-5 h-5 text-[#7A5E25]" />
                   ) : (
-                    <Plus className="w-5 h-5 text-[#D4AF37]" />
+                    <Plus className="w-5 h-5 text-[#7A5E25]" />
                   )}
-                  <h2 className="font-serif text-xl font-bold text-white">
+                  <h2 className="font-serif text-xl font-bold text-[#1B3527]">
                     {editingArticleId ? 'Edit Article' : 'Add New Article'}
                   </h2>
                 </div>
@@ -1387,7 +1387,7 @@ export default function Admin() {
                   <button
                     type="button"
                     onClick={resetArticleForm}
-                    className="text-xs text-zinc-400 hover:text-white inline-flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded-lg cursor-pointer"
+                    className="text-xs text-zinc-500 hover:text-[#1B3527] inline-flex items-center gap-1 bg-[#F8F7F0] px-2.5 py-1 rounded-lg cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" /> Cancel
                   </button>
@@ -1395,7 +1395,7 @@ export default function Admin() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Article Title *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Article Title *</label>
                 <input
                   type="text"
                   required
@@ -1403,17 +1403,17 @@ export default function Admin() {
                   value={articleTitle}
                   onChange={(e) => setArticleTitle(e.target.value)}
                   placeholder="e.g., Maximizing Bell Pepper Yields in Soilless Substrates"
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Category *</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Category *</label>
                   <select
                     value={articleCategory}
                     onChange={(e) => setArticleCategory(e.target.value as Article['category'])}
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-3.5 py-2.5 text-sm text-[#1B3527] focus:outline-none focus:border-[#7A5E25]"
                   >
                     {ARTICLE_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -1423,32 +1423,32 @@ export default function Admin() {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Author *</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Author *</label>
                   <input
                     type="text"
                     required
                     maxLength={120}
                     value={articleAuthor}
                     onChange={(e) => setArticleAuthor(e.target.value)}
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Publication Date *</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Publication Date *</label>
                   <input
                     type="text"
                     required
                     maxLength={60}
                     value={articleDate}
                     onChange={(e) => setArticleDate(e.target.value)}
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Read Time *</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Read Time *</label>
                   <input
                     type="text"
                     required
@@ -1456,13 +1456,13 @@ export default function Admin() {
                     value={articleReadTime}
                     onChange={(e) => setArticleReadTime(e.target.value)}
                     placeholder="5 min read"
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Short Excerpt *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Short Excerpt *</label>
                 <textarea
                   required
                   rows={2}
@@ -1470,12 +1470,12 @@ export default function Admin() {
                   value={articleExcerpt}
                   onChange={(e) => setArticleExcerpt(e.target.value)}
                   placeholder="Short teaser summary displayed on article cards..."
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Full Article Content *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Full Article Content *</label>
                 <textarea
                   required
                   rows={7}
@@ -1483,14 +1483,14 @@ export default function Admin() {
                   value={articleContent}
                   onChange={(e) => setArticleContent(e.target.value)}
                   placeholder="Write your full article here..."
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-300 block">Article Header Image</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Article Header Image</label>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="bg-[#121212] hover:bg-[#27272A] border border-[#D4AF37]/40 text-[#D4AF37] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                  <label className="bg-[#F8F7F0] hover:bg-[#EFECE0] border border-[#B69A5A]/50 text-[#7A5E25] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
                     {articleImageBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{articleImageBusy ? 'Processing...' : 'Upload Image'}</span>
                     <input
@@ -1506,10 +1506,10 @@ export default function Admin() {
                   value={articleImage}
                   onChange={(e) => setArticleImage(e.target.value)}
                   placeholder="Or paste an image URL (https://...)"
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2 text-xs text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
                 {articleImage && (
-                  <div className="h-36 rounded-xl overflow-hidden border border-white/10 bg-[#121212]">
+                  <div className="h-36 rounded-xl overflow-hidden border border-[#1B3527]/10 bg-[#F8F7F0]">
                     <img
                       src={articleImage}
                       alt="Article preview"
@@ -1523,7 +1523,7 @@ export default function Admin() {
                 <button
                   type="submit"
                   disabled={articleSubmitting || articleImageBusy}
-                  className="flex-1 bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] font-bold py-3.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 bg-[#B69A5A] hover:bg-[#C7AC6E] disabled:opacity-60 text-[#1B3527] font-bold py-3.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {articleSubmitting ? (
                     <>
@@ -1543,7 +1543,7 @@ export default function Admin() {
                   <button
                     type="button"
                     onClick={resetArticleForm}
-                    className="bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-3.5 rounded-xl text-sm transition-colors cursor-pointer"
+                    className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 font-semibold px-4 py-3.5 rounded-xl text-sm transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1554,12 +1554,12 @@ export default function Admin() {
             {/* Existing Articles List */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-serif text-xl font-bold text-white">Published Articles</h2>
-                {loading && <span className="text-xs text-zinc-400">Syncing...</span>}
+                <h2 className="font-serif text-xl font-bold text-[#1B3527]">Published Articles</h2>
+                {loading && <span className="text-xs text-zinc-600">Syncing...</span>}
               </div>
 
               {articles.length === 0 ? (
-                <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+                <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
                   No articles are currently published. Use the form to add your first article.
                 </div>
               ) : (
@@ -1567,8 +1567,8 @@ export default function Admin() {
                   {articles.map((article) => (
                     <div
                       key={article.id}
-                      className={`bg-[#18181B] border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xl transition-colors ${
-                        editingArticleId === article.id ? 'border-[#D4AF37]' : 'border-white/10'
+                      className={`bg-white border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xl transition-colors ${
+                        editingArticleId === article.id ? 'border-[#B69A5A]' : 'border-[#1B3527]/10'
                       }`}
                     >
                       <div className="flex items-start gap-4 min-w-0 flex-1">
@@ -1576,19 +1576,19 @@ export default function Admin() {
                           src={article.image}
                           alt={article.title}
                           referrerPolicy="no-referrer"
-                          className="w-24 h-20 rounded-xl object-cover shrink-0 border border-white/10 bg-[#121212]"
+                          className="w-24 h-20 rounded-xl object-cover shrink-0 border border-[#1B3527]/10 bg-[#F8F7F0]"
                         />
                         <div className="space-y-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-                            <span className="bg-[#D4AF37] text-[#121212] font-bold px-2.5 py-0.5 rounded-full">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-600">
+                            <span className="bg-[#B69A5A] text-[#1B3527] font-bold px-2.5 py-0.5 rounded-full">
                               {article.category}
                             </span>
                             <span>{article.date}</span>
                             <span>•</span>
                             <span>{article.readTime}</span>
                           </div>
-                          <h3 className="font-serif text-lg font-bold text-white">{article.title}</h3>
-                          <p className="text-xs text-zinc-400 line-clamp-2">{article.excerpt}</p>
+                          <h3 className="font-serif text-lg font-bold text-[#1B3527]">{article.title}</h3>
+                          <p className="text-xs text-zinc-600 line-clamp-2">{article.excerpt}</p>
                         </div>
                       </div>
 
@@ -1606,7 +1606,7 @@ export default function Admin() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteArticleId(null)}
-                              className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                              className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1616,14 +1616,14 @@ export default function Admin() {
                             <button
                               type="button"
                               onClick={() => startEditArticle(article)}
-                              className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                              className="bg-[#B69A5A]/15 hover:bg-[#B69A5A]/25 text-[#7A5E25] border border-[#B69A5A]/40 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <Pencil className="w-3.5 h-3.5" /> Edit
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteArticleId(article.id)}
-                              className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                              className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" /> Delete
                             </button>
@@ -1642,12 +1642,12 @@ export default function Admin() {
         {activeTab === 'comments' && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-xl font-bold text-white">Reader Comments</h2>
-              {loading && <span className="text-xs text-zinc-400">Syncing...</span>}
+              <h2 className="font-serif text-xl font-bold text-[#1B3527]">Reader Comments</h2>
+              {loading && <span className="text-xs text-zinc-600">Syncing...</span>}
             </div>
 
             {comments.length === 0 ? (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
                 No comments have been posted yet.
               </div>
             ) : (
@@ -1655,21 +1655,21 @@ export default function Admin() {
                 {comments.map((comment) => (
                   <div
                     key={comment.id}
-                    className="bg-[#18181B] border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xl"
+                    className="bg-white border border-[#1B3527]/10 rounded-2xl p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xl"
                   >
                     <div className="space-y-1.5 min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-                        <span className="bg-[#121212] text-[#D4AF37] font-bold px-2.5 py-0.5 rounded-md border border-[#D4AF37]/30 uppercase">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-600">
+                        <span className="bg-[#B69A5A]/15 text-[#7A5E25] font-bold px-2.5 py-0.5 rounded-md border border-[#B69A5A]/35 uppercase">
                           {comment.targetType}
                         </span>
-                        <span className="text-zinc-300 font-medium truncate">
+                        <span className="text-zinc-700 font-medium truncate">
                           On: {getCommentTargetTitle(comment.targetType, comment.targetId)}
                         </span>
                         <span>•</span>
                         <span>{formatCommentDate(comment.createdAtMs)}</span>
                       </div>
-                      <p className="text-xs font-bold text-white">{comment.authorName}</p>
-                      <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+                      <p className="text-xs font-bold text-[#1B3527]">{comment.authorName}</p>
+                      <p className="text-sm text-zinc-700 leading-relaxed whitespace-pre-line">
                         {comment.text}
                       </p>
                     </div>
@@ -1688,7 +1688,7 @@ export default function Admin() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteCommentId(null)}
-                            className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                            className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1697,7 +1697,7 @@ export default function Admin() {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteCommentId(comment.id)}
-                          className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" /> Delete
                         </button>
@@ -1715,10 +1715,10 @@ export default function Admin() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h2 className="font-serif text-xl font-bold text-white">
+                <h2 className="font-serif text-xl font-bold text-[#1B3527]">
                   Newsletter Subscribers ({uniqueSubscribers.length})
                 </h2>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-zinc-600">
                   Emails saved from the footer newsletter signup form. Duplicate emails are automatically merged when viewing and exporting.
                 </p>
               </div>
@@ -1727,7 +1727,7 @@ export default function Admin() {
                   type="button"
                   onClick={handleRefreshSubscribers}
                   disabled={subscribersLoading}
-                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="bg-white hover:bg-[#F8F7F0] disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${subscribersLoading ? 'animate-spin' : ''}`} />
                   Refresh
@@ -1736,7 +1736,7 @@ export default function Admin() {
                   type="button"
                   onClick={handleDownloadSubscribersCsv}
                   disabled={uniqueSubscribers.length === 0 || subscribersLoading}
-                  className="bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-50 text-[#121212] px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors shadow-lg cursor-pointer"
+                  className="bg-[#B69A5A] hover:bg-[#C7AC6E] disabled:opacity-50 text-[#1B3527] px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors shadow-lg cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Download CSV
@@ -1745,19 +1745,19 @@ export default function Admin() {
             </div>
 
             {subscribersLoading && uniqueSubscribers.length === 0 ? (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
-                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-600 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin text-[#7A5E25]" />
                 <span>Loading newsletter subscribers...</span>
               </div>
             ) : uniqueSubscribers.length === 0 ? (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
                 No newsletter subscribers yet. New signups from the footer form will appear here automatically.
               </div>
             ) : (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl overflow-hidden shadow-xl">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#141417] border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400">
+                    <thead className="bg-[#F8F7F0] border-b border-[#1B3527]/10 text-[11px] uppercase tracking-wider text-zinc-600">
                       <tr>
                         <th className="px-6 py-4 font-semibold">Email Address</th>
                         <th className="px-6 py-4 font-semibold">Subscribed</th>
@@ -1765,15 +1765,15 @@ export default function Admin() {
                         <th className="px-6 py-4 font-semibold text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/10">
+                    <tbody className="divide-y divide-[#1B3527]/10">
                       {uniqueSubscribers.map((sub) => (
-                        <tr key={sub.id} className="hover:bg-white/[0.02] transition-colors">
-                          <td className="px-6 py-4 font-medium text-white break-all">{sub.email}</td>
-                          <td className="px-6 py-4 text-xs text-zinc-300 whitespace-nowrap">
+                        <tr key={sub.id} className="hover:bg-[#F8F7F0]/60 transition-colors">
+                          <td className="px-6 py-4 font-medium text-[#1B3527] break-all">{sub.email}</td>
+                          <td className="px-6 py-4 text-xs text-zinc-700 whitespace-nowrap">
                             {formatCommentDate(sub.createdAtMs)}
                           </td>
                           <td className="px-6 py-4">
-                            <span className="bg-[#121212] text-[#D4AF37] text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-[#D4AF37]/30 uppercase">
+                            <span className="bg-[#B69A5A]/15 text-[#7A5E25] text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-[#B69A5A]/35 uppercase">
                               {sub.source}
                             </span>
                           </td>
@@ -1791,7 +1791,7 @@ export default function Admin() {
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteSubscriberId(null)}
-                                  className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+                                  className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
                                 >
                                   Cancel
                                 </button>
@@ -1800,7 +1800,7 @@ export default function Admin() {
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteSubscriberId(sub.id)}
-                                className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                                className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" /> Remove
                               </button>
@@ -1821,10 +1821,10 @@ export default function Admin() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h2 className="font-serif text-xl font-bold text-white">
+                <h2 className="font-serif text-xl font-bold text-[#1B3527]">
                   Contact Messages ({contactMessages.length})
                 </h2>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-zinc-600">
                   Direct enquiries submitted from the Get in Touch form on the Contact page.
                 </p>
               </div>
@@ -1833,7 +1833,7 @@ export default function Admin() {
                   type="button"
                   onClick={handleRefreshMessages}
                   disabled={contactMessagesLoading}
-                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="bg-white hover:bg-[#F8F7F0] disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${contactMessagesLoading ? 'animate-spin' : ''}`} />
                   Refresh
@@ -1842,12 +1842,12 @@ export default function Admin() {
             </div>
 
             {contactMessagesLoading && contactMessages.length === 0 ? (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
-                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-600 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin text-[#7A5E25]" />
                 <span>Loading contact messages...</span>
               </div>
             ) : contactMessages.length === 0 ? (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
                 No contact messages yet. Submissions from the Get in Touch form will appear here automatically.
               </div>
             ) : (
@@ -1855,32 +1855,32 @@ export default function Admin() {
                 {contactMessages.map((msg) => (
                   <div
                     key={msg.id}
-                    className="bg-[#18181B] border border-white/10 rounded-2xl p-6 space-y-4 shadow-xl"
+                    className="bg-white border border-[#1B3527]/10 rounded-2xl p-6 space-y-4 shadow-xl"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-1.5 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-                          <span className="bg-[#D4AF37]/15 text-[#D4AF37] font-bold px-2.5 py-0.5 rounded-md border border-[#D4AF37]/30">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-600">
+                          <span className="bg-[#B69A5A]/15 text-[#7A5E25] font-bold px-2.5 py-0.5 rounded-md border border-[#B69A5A]/35">
                             {msg.subject}
                           </span>
                           <span>•</span>
                           <span>{formatCommentDate(msg.createdAtMs)}</span>
                         </div>
-                        <h3 className="font-serif text-lg font-bold text-white">{msg.name}</h3>
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-300 pt-1">
+                        <h3 className="font-serif text-lg font-bold text-[#1B3527]">{msg.name}</h3>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-700 pt-1">
                           <a
                             href={`mailto:${msg.email}`}
-                            className="inline-flex items-center gap-1.5 text-[#D4AF37] hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-[#7A5E25] hover:underline break-all"
                           >
                             <Mail className="w-3.5 h-3.5 shrink-0" />
                             {msg.email}
                           </a>
-                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
-                            <Phone className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                          <span className="inline-flex items-center gap-1.5 text-zinc-700">
+                            <Phone className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
                             {msg.whatsapp}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
-                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                          <span className="inline-flex items-center gap-1.5 text-zinc-700">
+                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
                             {msg.city}, {msg.country}
                           </span>
                         </div>
@@ -1889,7 +1889,7 @@ export default function Admin() {
                       <div className="flex items-center gap-2 shrink-0 self-end sm:self-start">
                         <a
                           href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: ${msg.subject}`)}`}
-                          className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
+                          className="bg-[#B69A5A]/15 hover:bg-[#B69A5A]/25 text-[#7A5E25] border border-[#B69A5A]/40 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
                         >
                           <Mail className="w-3.5 h-3.5" /> Reply
                         </a>
@@ -1906,7 +1906,7 @@ export default function Admin() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteMessageId(null)}
-                              className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                              className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1915,7 +1915,7 @@ export default function Admin() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteMessageId(msg.id)}
-                            className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" /> Remove
                           </button>
@@ -1923,7 +1923,7 @@ export default function Admin() {
                       </div>
                     </div>
 
-                    <div className="bg-[#121212] border border-white/10 rounded-xl p-4 text-sm text-zinc-200 leading-relaxed whitespace-pre-line break-words">
+                    <div className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-xl p-4 text-sm text-[#252A25] leading-relaxed whitespace-pre-line break-words">
                       {msg.message}
                     </div>
                   </div>
@@ -1938,10 +1938,10 @@ export default function Admin() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <h2 className="font-serif text-xl font-bold text-white">
+                <h2 className="font-serif text-xl font-bold text-[#1B3527]">
                   Engagement Enquiries ({engagementRequests.length})
                 </h2>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-zinc-600">
                   Submissions from the Work With Peace engagement request form across all 9 pathways.
                 </p>
               </div>
@@ -1950,7 +1950,7 @@ export default function Admin() {
                   type="button"
                   onClick={handleRefreshEnquiries}
                   disabled={engagementRequestsLoading}
-                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="bg-white hover:bg-[#F8F7F0] disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${engagementRequestsLoading ? 'animate-spin' : ''}`} />
                   Refresh
@@ -1959,12 +1959,12 @@ export default function Admin() {
             </div>
 
             {engagementRequestsLoading && engagementRequests.length === 0 ? (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
-                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-600 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin text-[#7A5E25]" />
                 <span>Loading engagement requests...</span>
               </div>
             ) : engagementRequests.length === 0 ? (
-              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
                 No engagement requests yet. Submissions from the Work With Peace form will appear here automatically.
               </div>
             ) : (
@@ -1972,12 +1972,12 @@ export default function Admin() {
                 {engagementRequests.map((req) => (
                   <div
                     key={req.id}
-                    className="bg-[#18181B] border border-white/10 rounded-2xl p-6 space-y-4 shadow-xl"
+                    className="bg-white border border-[#1B3527]/10 rounded-2xl p-6 space-y-4 shadow-xl"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-1.5 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-                          <span className="bg-[#D4AF37] text-[#121212] font-bold px-2.5 py-0.5 rounded-md">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-600">
+                          <span className="bg-[#B69A5A] text-[#1B3527] font-bold px-2.5 py-0.5 rounded-md">
                             {req.engagementType}
                           </span>
                           <span>•</span>
@@ -1985,28 +1985,28 @@ export default function Admin() {
                           {req.organization && (
                             <>
                               <span>•</span>
-                              <span className="inline-flex items-center gap-1 text-zinc-200 font-medium">
-                                <Building2 className="w-3 h-3 text-[#D4AF37]" />
+                              <span className="inline-flex items-center gap-1 text-[#1B3527] font-medium">
+                                <Building2 className="w-3 h-3 text-[#7A5E25]" />
                                 {req.organization}
                               </span>
                             </>
                           )}
                         </div>
-                        <h3 className="font-serif text-lg font-bold text-white">{req.fullName}</h3>
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-300 pt-1">
+                        <h3 className="font-serif text-lg font-bold text-[#1B3527]">{req.fullName}</h3>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-700 pt-1">
                           <a
                             href={`mailto:${req.email}`}
-                            className="inline-flex items-center gap-1.5 text-[#D4AF37] hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-[#7A5E25] hover:underline break-all"
                           >
                             <Mail className="w-3.5 h-3.5 shrink-0" />
                             {req.email}
                           </a>
-                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
-                            <Phone className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                          <span className="inline-flex items-center gap-1.5 text-zinc-700">
+                            <Phone className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
                             {req.whatsapp}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
-                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                          <span className="inline-flex items-center gap-1.5 text-zinc-700">
+                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
                             {req.city}, {req.country}
                           </span>
                         </div>
@@ -2015,7 +2015,7 @@ export default function Admin() {
                       <div className="flex items-center gap-2 shrink-0 self-end sm:self-start">
                         <a
                           href={`mailto:${req.email}?subject=${encodeURIComponent(`Re: ${req.engagementType} Enquiry`)}`}
-                          className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
+                          className="bg-[#B69A5A]/15 hover:bg-[#B69A5A]/25 text-[#7A5E25] border border-[#B69A5A]/40 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
                         >
                           <Mail className="w-3.5 h-3.5" /> Reply
                         </a>
@@ -2032,7 +2032,7 @@ export default function Admin() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteEnquiryId(null)}
-                              className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                              className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -2041,7 +2041,7 @@ export default function Admin() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteEnquiryId(req.id)}
-                            className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" /> Remove
                           </button>
@@ -2049,7 +2049,7 @@ export default function Admin() {
                       </div>
                     </div>
 
-                    <div className="bg-[#121212] border border-white/10 rounded-xl p-4 text-sm text-zinc-200 leading-relaxed whitespace-pre-line break-words">
+                    <div className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-xl p-4 text-sm text-[#252A25] leading-relaxed whitespace-pre-line break-words">
                       {req.details}
                     </div>
                   </div>
@@ -2069,16 +2069,16 @@ export default function Admin() {
                 e.preventDefault();
                 handleSaveProgramme(true);
               }}
-              className="lg:col-span-5 bg-[#18181B] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl scroll-mt-24"
+              className="lg:col-span-5 bg-white border border-[#1B3527]/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl scroll-mt-24"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between gap-2 border-b border-[#1B3527]/10 pb-4">
                 <div className="flex items-center gap-2">
                   {editingProgrammeId ? (
-                    <Pencil className="w-5 h-5 text-[#D4AF37]" />
+                    <Pencil className="w-5 h-5 text-[#7A5E25]" />
                   ) : (
-                    <Megaphone className="w-5 h-5 text-[#D4AF37]" />
+                    <Megaphone className="w-5 h-5 text-[#7A5E25]" />
                   )}
-                  <h2 className="font-serif text-xl font-bold text-white">
+                  <h2 className="font-serif text-xl font-bold text-[#1B3527]">
                     {editingProgrammeId ? 'Edit Upcoming Programme' : 'New Programme Announcement'}
                   </h2>
                 </div>
@@ -2086,22 +2086,22 @@ export default function Admin() {
                   <button
                     type="button"
                     onClick={resetProgrammeForm}
-                    className="text-xs text-zinc-400 hover:text-white inline-flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded-lg cursor-pointer"
+                    className="text-xs text-zinc-500 hover:text-[#1B3527] inline-flex items-center gap-1 bg-[#F8F7F0] px-2.5 py-1 rounded-lg cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" /> Cancel
                   </button>
                 )}
               </div>
 
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <p className="text-xs text-zinc-600 leading-relaxed">
                 Upload the event flier and enter the details below. When set to Live, this programme automatically pops up for visitors when they open the website, and they can close it anytime.
               </p>
 
               {/* Flier Upload */}
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-300 block">Programme Flier *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Programme Flier *</label>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="bg-[#121212] hover:bg-[#27272A] border border-[#D4AF37]/40 text-[#D4AF37] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                  <label className="bg-[#F8F7F0] hover:bg-[#EFECE0] border border-[#B69A5A]/50 text-[#7A5E25] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
                     {progImageBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{progImageBusy ? 'Processing Flier...' : 'Upload Flier Image'}</span>
                     <input
@@ -2117,10 +2117,10 @@ export default function Admin() {
                   value={progFlyerImage}
                   onChange={(e) => setProgFlyerImage(e.target.value)}
                   placeholder="Or paste flier image URL (https://...)"
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2 text-xs text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
                 {progFlyerImage && (
-                  <div className="h-52 rounded-xl overflow-hidden border border-white/10 bg-[#121212] flex items-center justify-center p-2">
+                  <div className="h-52 rounded-xl overflow-hidden border border-[#1B3527]/10 bg-[#F8F7F0] flex items-center justify-center p-2">
                     <img
                       src={progFlyerImage}
                       alt="Programme flier preview"
@@ -2131,7 +2131,7 @@ export default function Admin() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Programme Title *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Programme Title *</label>
                 <input
                   type="text"
                   required
@@ -2139,49 +2139,49 @@ export default function Admin() {
                   value={progTitle}
                   onChange={(e) => setProgTitle(e.target.value)}
                   placeholder="e.g., Find Purpose Before Love Finds You"
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Subtitle / Tagline</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Subtitle / Tagline</label>
                 <input
                   type="text"
                   maxLength={250}
                   value={progSubtitle}
                   onChange={(e) => setProgSubtitle(e.target.value)}
                   placeholder="e.g., A Three-Week Coaching Programme for Singles"
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Date &amp; Time</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Date &amp; Time</label>
                   <input
                     type="text"
                     maxLength={150}
                     value={progSchedule}
                     onChange={(e) => setProgSchedule(e.target.value)}
                     placeholder="e.g., May 4 – May 25, 2026 · 7 PM WAT"
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Venue / Mode</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Venue / Mode</label>
                   <input
                     type="text"
                     maxLength={150}
                     value={progLocation}
                     onChange={(e) => setProgLocation(e.target.value)}
                     placeholder="e.g., Virtual (Zoom) or Lagos"
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">Programme Details *</label>
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">Programme Details *</label>
                 <textarea
                   required
                   rows={5}
@@ -2189,37 +2189,37 @@ export default function Admin() {
                   value={progDetails}
                   onChange={(e) => setProgDetails(e.target.value)}
                   placeholder="Describe what participants will learn, who it is for, and key highlights..."
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2 space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Registration Link</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Registration Link</label>
                   <input
                     type="text"
                     maxLength={500}
                     value={progRegUrl}
                     onChange={(e) => setProgRegUrl(e.target.value)}
                     placeholder="https://selar.com/... or /work-with-peace"
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-300 block">Button Label</label>
+                  <label className="text-xs font-semibold text-[#1B3527]/80 block">Button Label</label>
                   <input
                     type="text"
                     maxLength={60}
                     value={progRegLabel}
                     onChange={(e) => setProgRegLabel(e.target.value)}
                     placeholder="Register Now"
-                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-300 block">
+                <label className="text-xs font-semibold text-[#1B3527]/80 block">
                   Additional Registration Info (Optional)
                 </label>
                 <textarea
@@ -2228,7 +2228,7 @@ export default function Admin() {
                   value={progAdditionalInfo}
                   onChange={(e) => setProgAdditionalInfo(e.target.value)}
                   placeholder="Fee, payment instructions, WhatsApp contact, or early-bird notes..."
-                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F8F7F0] border border-[#1B3527]/15 rounded-xl px-4 py-2.5 text-sm text-[#1B3527] placeholder-zinc-500 focus:outline-none focus:border-[#7A5E25]"
                 />
               </div>
 
@@ -2236,7 +2236,7 @@ export default function Admin() {
                 <button
                   type="submit"
                   disabled={progSubmitting || progImageBusy}
-                  className="flex-1 min-w-[160px] bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] font-bold py-3.5 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                  className="flex-1 min-w-[160px] bg-[#B69A5A] hover:bg-[#C7AC6E] disabled:opacity-60 text-[#1B3527] font-bold py-3.5 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                 >
                   {progSubmitting ? (
                     <>
@@ -2252,7 +2252,7 @@ export default function Admin() {
                   type="button"
                   disabled={progSubmitting || progImageBusy}
                   onClick={() => handleSaveProgramme(false)}
-                  className="bg-white/10 hover:bg-white/20 disabled:opacity-60 text-white font-semibold px-4 py-3.5 rounded-xl text-sm transition-colors cursor-pointer"
+                  className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 font-semibold px-4 py-3.5 rounded-xl text-sm transition-colors cursor-pointer"
                 >
                   Save Draft
                 </button>
@@ -2263,8 +2263,8 @@ export default function Admin() {
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
-                  <h2 className="font-serif text-xl font-bold text-white">Upcoming Programmes</h2>
-                  <p className="text-xs text-zinc-400">
+                  <h2 className="font-serif text-xl font-bold text-[#1B3527]">Upcoming Programmes</h2>
+                  <p className="text-xs text-zinc-600">
                     {adminProgrammes.some((p) => p.isLive)
                       ? `${adminProgrammes.filter((p) => p.isLive).length} live announcement currently popping up for site visitors.`
                       : 'No announcement is currently live. Click Go Live on any programme to show the site popup.'}
@@ -2274,7 +2274,7 @@ export default function Admin() {
                   type="button"
                   onClick={() => fetchAdminProgrammes()}
                   disabled={adminProgrammesLoading}
-                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="bg-white hover:bg-[#F8F7F0] disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${adminProgrammesLoading ? 'animate-spin' : ''}`} />
                   Refresh
@@ -2282,12 +2282,12 @@ export default function Admin() {
               </div>
 
               {adminProgrammesLoading && adminProgrammes.length === 0 ? (
-                <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
-                  <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-600 text-sm">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#7A5E25]" />
                   <span>Loading programmes...</span>
                 </div>
               ) : adminProgrammes.length === 0 ? (
-                <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+                <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
                   No programme announcements yet. Upload a flier and add details on the left, then click Go Live Now.
                 </div>
               ) : (
@@ -2295,12 +2295,12 @@ export default function Admin() {
                   {adminProgrammes.map((programme) => (
                     <div
                       key={programme.id}
-                      className={`bg-[#18181B] border rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl transition-colors ${
+                      className={`bg-white border rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl transition-colors ${
                         programme.isLive
-                          ? 'border-emerald-500/40'
+                          ? 'border-emerald-500/60'
                           : editingProgrammeId === programme.id
-                            ? 'border-[#D4AF37]'
-                            : 'border-white/10'
+                            ? 'border-[#B69A5A]'
+                            : 'border-[#1B3527]/10'
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row gap-4 items-start justify-between">
@@ -2309,45 +2309,45 @@ export default function Admin() {
                             src={programme.flyerImage}
                             alt={programme.title}
                             referrerPolicy="no-referrer"
-                            className="w-20 h-28 rounded-xl object-contain shrink-0 border border-white/10 bg-[#121212] p-1"
+                            className="w-20 h-28 rounded-xl object-contain shrink-0 border border-[#1B3527]/10 bg-[#F8F7F0] p-1"
                           />
                           <div className="space-y-1.5 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               <span
                                 className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${
                                   programme.isLive
-                                    ? 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
-                                    : 'bg-[#121212] text-zinc-400 border-white/15'
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                                    : 'bg-[#F8F7F0] text-zinc-600 border-[#1B3527]/15'
                                 }`}
                               >
                                 {programme.isLive ? 'Live on Site' : 'Draft'}
                               </span>
                               {programme.schedule && (
-                                <span className="text-[11px] text-zinc-300 inline-flex items-center gap-1">
-                                  <Calendar className="w-3 h-3 text-[#D4AF37]" />
+                                <span className="text-[11px] text-zinc-700 inline-flex items-center gap-1">
+                                  <Calendar className="w-3 h-3 text-[#7A5E25]" />
                                   {programme.schedule}
                                 </span>
                               )}
                               {programme.location && (
-                                <span className="text-[11px] text-zinc-400 inline-flex items-center gap-1">
-                                  <MapPin className="w-3 h-3 text-[#D4AF37]" />
+                                <span className="text-[11px] text-zinc-600 inline-flex items-center gap-1">
+                                  <MapPin className="w-3 h-3 text-[#7A5E25]" />
                                   {programme.location}
                                 </span>
                               )}
                             </div>
 
-                            <h3 className="font-serif text-lg font-bold text-white">{programme.title}</h3>
+                            <h3 className="font-serif text-lg font-bold text-[#1B3527]">{programme.title}</h3>
                             {programme.subtitle && (
-                              <p className="text-xs text-[#D4AF37] font-medium">{programme.subtitle}</p>
+                              <p className="text-xs text-[#7A5E25] font-medium">{programme.subtitle}</p>
                             )}
-                            <p className="text-xs text-zinc-400 line-clamp-2">{programme.details}</p>
+                            <p className="text-xs text-zinc-600 line-clamp-2">{programme.details}</p>
 
                             {programme.registrationUrl && (
-                              <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-                                <span className="text-zinc-300 font-semibold">
+                              <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] text-zinc-600">
+                                <span className="text-zinc-700 font-semibold">
                                   {programme.registrationLabel || 'Register Now'}:
                                 </span>
-                                <span className="truncate max-w-xs text-[#D4AF37]">
+                                <span className="truncate max-w-xs text-[#7A5E25]">
                                   {programme.registrationUrl}
                                 </span>
                               </div>
@@ -2362,7 +2362,7 @@ export default function Admin() {
                             onClick={() => handleToggleProgrammeLive(programme)}
                             className={`text-xs font-bold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
                               programme.isLive
-                                ? 'bg-amber-950/60 hover:bg-amber-900/70 text-amber-200 border border-amber-500/40'
+                                ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300'
                                 : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md'
                             }`}
                           >
@@ -2389,7 +2389,7 @@ export default function Admin() {
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteProgrammeId(null)}
-                                className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                                className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
                               >
                                 Cancel
                               </button>
@@ -2399,14 +2399,14 @@ export default function Admin() {
                               <button
                                 type="button"
                                 onClick={() => startEditProgramme(programme)}
-                                className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                                className="bg-[#B69A5A]/15 hover:bg-[#B69A5A]/25 text-[#7A5E25] border border-[#B69A5A]/40 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                               >
                                 <Pencil className="w-3.5 h-3.5" /> Edit
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteProgrammeId(programme.id)}
-                                className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                                className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" /> Delete
                               </button>

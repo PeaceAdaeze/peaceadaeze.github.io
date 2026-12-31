@@ -251,18 +251,18 @@ export default function WorkWithPeace() {
   const pathways = PATHWAYS;
 
   return (
-    <div className="space-y-20 pb-20 bg-[#121212] text-zinc-100">
+    <div className="space-y-20 pb-20 bg-[#F8F7F0] text-[#252A25]">
       
       {/* Hero */}
-      <section className="bg-[#18181B] text-white py-16 text-center relative overflow-hidden border-b border-[#D4AF37]/30">
+      <section className="bg-gradient-to-b from-[#EEF1E8] to-[#F8F7F0] text-[#1B3527] py-16 text-center relative overflow-hidden border-b border-[#1B3527]/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
-          <span className="bg-[#D4AF37] text-[#121212] text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7A5E25] block">
             Professional Engagement Gateway
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#1B3527]">
             Work With Peace Adaeze
           </h1>
-          <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#4A554C] max-w-2xl mx-auto leading-relaxed">
             Choose your engagement pathway below or fill out the collaboration form to start a project, book a speaking session, or partner with Kaloné Food.
           </p>
         </div>
@@ -271,8 +271,8 @@ export default function WorkWithPeace() {
       {/* Pathways Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-          <h2 className="font-serif text-3xl font-bold text-white">Select Your Engagement Pathway</h2>
-          <p className="text-sm text-zinc-400">Click any option to pre-select it and jump straight to the enquiry form below.</p>
+          <h2 className="font-serif text-3xl font-bold text-[#1B3527]">Select Your Engagement Pathway</h2>
+          <p className="text-sm text-zinc-600">Click any option to pre-select it and jump straight to the enquiry form below.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -285,24 +285,24 @@ export default function WorkWithPeace() {
                 onClick={() => handleSelectPathway(path.title)}
                 className={`p-6 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                   isSelected 
-                    ? 'bg-[#18181B] text-white border-[#D4AF37] shadow-2xl scale-[1.02]' 
-                    : 'bg-[#18181B] text-zinc-300 border-white/10 hover:border-white/30 shadow-xl'
+                    ? 'bg-[#1B3527] text-[#F8F7F0] border-[#B69A5A] shadow-2xl scale-[1.02]' 
+                    : 'bg-white text-[#252A25] border-[#1B3527]/10 hover:border-[#B69A5A]/60 shadow-xl'
                 }`}
               >
                 <div className="space-y-3">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    isSelected ? 'bg-[#D4AF37] text-[#121212]' : 'bg-white/5 text-[#D4AF37] border border-white/10'
+                    isSelected ? 'bg-[#B69A5A] text-[#1B3527]' : 'bg-[#EEF1E8] text-[#7A5E25] border border-[#1B3527]/10'
                   }`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-white">{path.title}</h3>
-                  <p className={`text-xs ${isSelected ? 'text-zinc-200' : 'text-zinc-400'}`}>{path.desc}</p>
+                  <h3 className={`font-serif text-lg font-bold ${isSelected ? 'text-[#F8F7F0]' : 'text-[#1B3527]'}`}>{path.title}</h3>
+                  <p className={`text-xs ${isSelected ? 'text-[#D6DDD6]' : 'text-zinc-600'}`}>{path.desc}</p>
                 </div>
                 <div className="pt-4 flex items-center justify-between text-xs font-semibold">
-                  <span className={isSelected ? 'text-[#D4AF37]' : 'text-zinc-400'}>
+                  <span className={isSelected ? 'text-[#B69A5A]' : 'text-zinc-600'}>
                     {isSelected ? '✓ Selected Pathway' : 'Select Pathway'}
                   </span>
-                  <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
+                  <ArrowRight className={`w-4 h-4 ${isSelected ? 'text-[#B69A5A]' : 'text-[#7A5E25]'}`} />
                 </div>
               </div>
             );
@@ -312,24 +312,24 @@ export default function WorkWithPeace() {
 
       {/* Enquiry Form */}
       <section id="enquiry-form" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
-        <div className="bg-[#18181B] text-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-white/15">
+        <div className="bg-white text-[#252A25] rounded-3xl p-8 sm:p-12 shadow-2xl border border-[#1B3527]/10">
           <div className="space-y-3 mb-8 text-center">
-            <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Direct Submission</span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+            <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Direct Submission</span>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1B3527]">
               Enquiry Form: {formData.engagementType}
             </h3>
-            <p className="text-xs sm:text-sm text-zinc-400">
+            <p className="text-xs sm:text-sm text-zinc-600">
               Provide your details below and our team will get back to you within 24 business hours.
             </p>
           </div>
 
           {submitted ? (
-            <div className="bg-[#121212] text-zinc-200 p-8 rounded-2xl text-center space-y-4 border border-[#D4AF37]">
-              <CheckCircle2 className="w-12 h-12 text-[#D4AF37] mx-auto" />
-              <h4 className="font-serif text-2xl font-bold text-white">Enquiry Received Successfully!</h4>
-              <p className="text-sm text-zinc-300 max-w-md mx-auto">
+            <div className="bg-[#F8F7F0] text-[#252A25] p-8 rounded-2xl text-center space-y-4 border border-[#B69A5A]">
+              <CheckCircle2 className="w-12 h-12 text-[#7A5E25] mx-auto" />
+              <h4 className="font-serif text-2xl font-bold text-[#1B3527]">Enquiry Received Successfully!</h4>
+              <p className="text-sm text-zinc-600 max-w-md mx-auto">
                 Thank you, {submittedSummary?.fullName || 'friend'}. Your request for{' '}
-                <strong className="text-white">{submittedSummary?.engagementType || formData.engagementType}</strong>{' '}
+                <strong className="text-[#1B3527]">{submittedSummary?.engagementType || formData.engagementType}</strong>{' '}
                 has been logged. Peace’s executive office will review it and reach out via{' '}
                 {submittedSummary?.email || 'your email'}.
               </p>
@@ -339,7 +339,7 @@ export default function WorkWithPeace() {
                   setSubmitted(false);
                   setSubmitError('');
                 }}
-                className="bg-[#D4AF37] text-[#121212] px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#C5A059] transition-colors cursor-pointer"
+                className="bg-[#B69A5A] text-[#1B3527] px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#C7AC6E] transition-colors cursor-pointer"
               >
                 Submit Another Enquiry
               </button>
@@ -347,15 +347,15 @@ export default function WorkWithPeace() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               {submitError && (
-                <div className="bg-red-950/60 border border-red-500/40 text-red-200 text-xs rounded-xl p-3.5 flex items-start gap-2" role="alert">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                <div className="bg-red-50 border border-red-300 text-red-800 text-xs rounded-xl p-3.5 flex items-start gap-2" role="alert">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
                   <span>{submitError}</span>
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Full Name *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Full Name *</label>
                   <input 
                     type="text"
                     required
@@ -364,11 +364,11 @@ export default function WorkWithPeace() {
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="e.g. Dr. Amina Bello"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Email Address *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Email Address *</label>
                   <input 
                     type="email"
                     required
@@ -377,14 +377,14 @@ export default function WorkWithPeace() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="e.g. amina@company.com"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25] disabled:opacity-60"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">WhatsApp Contact *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">WhatsApp Contact *</label>
                   <input 
                     type="tel"
                     required
@@ -393,11 +393,11 @@ export default function WorkWithPeace() {
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                     placeholder="e.g. +234 800 000 0000"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">City *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">City *</label>
                   <input 
                     type="text"
                     required
@@ -406,11 +406,11 @@ export default function WorkWithPeace() {
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     placeholder="e.g. Uyo"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Country *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Country *</label>
                   <input 
                     type="text"
                     required
@@ -419,14 +419,14 @@ export default function WorkWithPeace() {
                     value={formData.country}
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                     placeholder="e.g. Nigeria"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25] disabled:opacity-60"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Organization / Farm Name</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Organization / Farm Name</label>
                   <input 
                     type="text"
                     maxLength={150}
@@ -434,37 +434,37 @@ export default function WorkWithPeace() {
                     value={formData.organization}
                     onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                     placeholder="e.g. GreenFields Agro Ltd"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Selected Pathway</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Selected Pathway</label>
                   <select 
                     value={formData.engagementType}
                     onChange={(e) => setFormData({ ...formData, engagementType: e.target.value })}
-                    className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                   >
                     {pathways.map((p, idx) => (
-                      <option key={idx} value={p.title} className="bg-[#18181B] text-white">{p.title}</option>
+                      <option key={idx} value={p.title} className="bg-white text-[#1B3527]">{p.title}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
               {isSpeaking ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       Speaking Engagement Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Share a few details about your event so Peace’s team can confirm availability and tailor her session.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Event Name &amp; Theme *
                       </label>
                       <input
@@ -473,11 +473,11 @@ export default function WorkWithPeace() {
                         value={formData.eventName}
                         onChange={(e) => setFormData({ ...formData, eventName: e.target.value })}
                         placeholder="e.g. AgriNext Summit — Scaling Smart Farming"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Event Date &amp; Time *
                       </label>
                       <input
@@ -486,48 +486,48 @@ export default function WorkWithPeace() {
                         value={formData.eventDate}
                         onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
                         placeholder="e.g. 14th Aug 2027, 10:00 AM WAT"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Event Format *
                       </label>
                       <select
                         value={formData.eventFormat}
                         onChange={(e) => setFormData({ ...formData, eventFormat: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="In-Person" className="bg-[#18181B] text-white">In-Person</option>
-                        <option value="Virtual" className="bg-[#18181B] text-white">Virtual</option>
-                        <option value="Hybrid" className="bg-[#18181B] text-white">Hybrid</option>
+                        <option value="In-Person" className="bg-white text-[#1B3527]">In-Person</option>
+                        <option value="Virtual" className="bg-white text-[#1B3527]">Virtual</option>
+                        <option value="Hybrid" className="bg-white text-[#1B3527]">Hybrid</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Speaking Role *
                       </label>
                       <select
                         value={formData.speakingRole}
                         onChange={(e) => setFormData({ ...formData, speakingRole: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Keynote Speaker" className="bg-[#18181B] text-white">Keynote Speaker</option>
-                        <option value="Panelist" className="bg-[#18181B] text-white">Panelist</option>
-                        <option value="Workshop / Masterclass Facilitator" className="bg-[#18181B] text-white">Workshop / Masterclass Facilitator</option>
-                        <option value="Guest Lecturer" className="bg-[#18181B] text-white">Guest Lecturer</option>
-                        <option value="Fireside Chat / Moderator" className="bg-[#18181B] text-white">Fireside Chat / Moderator</option>
-                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                        <option value="Keynote Speaker" className="bg-white text-[#1B3527]">Keynote Speaker</option>
+                        <option value="Panelist" className="bg-white text-[#1B3527]">Panelist</option>
+                        <option value="Workshop / Masterclass Facilitator" className="bg-white text-[#1B3527]">Workshop / Masterclass Facilitator</option>
+                        <option value="Guest Lecturer" className="bg-white text-[#1B3527]">Guest Lecturer</option>
+                        <option value="Fireside Chat / Moderator" className="bg-white text-[#1B3527]">Fireside Chat / Moderator</option>
+                        <option value="Other" className="bg-white text-[#1B3527]">Other</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Venue / Platform &amp; Location *
                       </label>
                       <input
@@ -536,11 +536,11 @@ export default function WorkWithPeace() {
                         value={formData.eventVenue}
                         onChange={(e) => setFormData({ ...formData, eventVenue: e.target.value })}
                         placeholder="e.g. Conference Hall, Owerri / Zoom"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Expected Audience Profile &amp; Size *
                       </label>
                       <input
@@ -549,13 +549,13 @@ export default function WorkWithPeace() {
                         value={formData.audienceProfile}
                         onChange={(e) => setFormData({ ...formData, audienceProfile: e.target.value })}
                         placeholder="e.g. 300 agripreneurs, students & founders"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Proposed Topic &amp; Session Duration
                     </label>
                     <input
@@ -563,12 +563,12 @@ export default function WorkWithPeace() {
                       value={formData.sessionTopic}
                       onChange={(e) => setFormData({ ...formData, sessionTopic: e.target.value })}
                       placeholder="e.g. Building Profitable Greenhouse Systems (45 mins + 15 min Q&A)"
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Key Takeaways, Event Objectives &amp; Logistics *
                     </label>
                     <textarea
@@ -577,57 +577,57 @@ export default function WorkWithPeace() {
                       value={formData.speakingGoals}
                       onChange={(e) => setFormData({ ...formData, speakingGoals: e.target.value })}
                       placeholder="What specific insights or transformation should the audience leave with? Please also note any travel, accommodation, honorarium, or media coverage details..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : isAgronomic ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       Agronomic &amp; Farm Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Help us understand your farm setup, crops, and technical needs before we review your request.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Farm / Project Stage *
                       </label>
                       <select
                         value={formData.farmStage}
                         onChange={(e) => setFormData({ ...formData, farmStage: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Planning / New Setup" className="bg-[#18181B] text-white">Planning / New Setup</option>
-                        <option value="Active Production — Troubleshooting" className="bg-[#18181B] text-white">Active Production — Troubleshooting</option>
-                        <option value="Expansion / Scaling Up" className="bg-[#18181B] text-white">Expansion / Scaling Up</option>
-                        <option value="Nursery / Seedling Production" className="bg-[#18181B] text-white">Nursery / Seedling Production</option>
+                        <option value="Planning / New Setup" className="bg-white text-[#1B3527]">Planning / New Setup</option>
+                        <option value="Active Production — Troubleshooting" className="bg-white text-[#1B3527]">Active Production — Troubleshooting</option>
+                        <option value="Expansion / Scaling Up" className="bg-white text-[#1B3527]">Expansion / Scaling Up</option>
+                        <option value="Nursery / Seedling Production" className="bg-white text-[#1B3527]">Nursery / Seedling Production</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Production System *
                       </label>
                       <select
                         value={formData.productionSystem}
                         onChange={(e) => setFormData({ ...formData, productionSystem: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Greenhouse (Protected Agriculture)" className="bg-[#18181B] text-white">Greenhouse (Protected Agriculture)</option>
-                        <option value="Hydroponics / Soilless" className="bg-[#18181B] text-white">Hydroponics / Soilless</option>
-                        <option value="Open-Field" className="bg-[#18181B] text-white">Open-Field</option>
-                        <option value="Hybrid (Greenhouse + Open-Field)" className="bg-[#18181B] text-white">Hybrid (Greenhouse + Open-Field)</option>
+                        <option value="Greenhouse (Protected Agriculture)" className="bg-white text-[#1B3527]">Greenhouse (Protected Agriculture)</option>
+                        <option value="Hydroponics / Soilless" className="bg-white text-[#1B3527]">Hydroponics / Soilless</option>
+                        <option value="Open-Field" className="bg-white text-[#1B3527]">Open-Field</option>
+                        <option value="Hybrid (Greenhouse + Open-Field)" className="bg-white text-[#1B3527]">Hybrid (Greenhouse + Open-Field)</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Primary Crops of Focus *
                       </label>
                       <input
@@ -636,11 +636,11 @@ export default function WorkWithPeace() {
                         value={formData.primaryCrops}
                         onChange={(e) => setFormData({ ...formData, primaryCrops: e.target.value })}
                         placeholder="e.g. Bell Peppers, Tomatoes, Habanero Peppers"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Farm Size / Greenhouse Dimensions *
                       </label>
                       <input
@@ -649,13 +649,13 @@ export default function WorkWithPeace() {
                         value={formData.farmSize}
                         onChange={(e) => setFormData({ ...formData, farmSize: e.target.value })}
                         placeholder="e.g. 2 greenhouses (10m x 30m) or 5 hectares"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Challenges, Technical Support Needed &amp; Timeline *
                     </label>
                     <textarea
@@ -664,59 +664,59 @@ export default function WorkWithPeace() {
                       value={formData.agronomicNeeds}
                       onChange={(e) => setFormData({ ...formData, agronomicNeeds: e.target.value })}
                       placeholder="Describe current crop challenges (pests, diseases, yield gaps, irrigation/fertigation), whether you need virtual guidance or an on-site visit, and your target timeline..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : isAgribusiness ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       Business Advisory Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Tell us about your agribusiness stage, value chain, and the commercial outcomes you are targeting.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Business Stage *
                       </label>
                       <select
                         value={formData.businessStage}
                         onChange={(e) => setFormData({ ...formData, businessStage: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Idea / Pre-Launch" className="bg-[#18181B] text-white">Idea / Pre-Launch</option>
-                        <option value="Early-Stage (0–2 Years)" className="bg-[#18181B] text-white">Early-Stage (0–2 Years)</option>
-                        <option value="Established & Scaling" className="bg-[#18181B] text-white">Established &amp; Scaling</option>
-                        <option value="Restructuring / Turnaround" className="bg-[#18181B] text-white">Restructuring / Turnaround</option>
+                        <option value="Idea / Pre-Launch" className="bg-white text-[#1B3527]">Idea / Pre-Launch</option>
+                        <option value="Early-Stage (0–2 Years)" className="bg-white text-[#1B3527]">Early-Stage (0–2 Years)</option>
+                        <option value="Established & Scaling" className="bg-white text-[#1B3527]">Established &amp; Scaling</option>
+                        <option value="Restructuring / Turnaround" className="bg-white text-[#1B3527]">Restructuring / Turnaround</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Primary Focus Area *
                       </label>
                       <select
                         value={formData.advisoryFocus}
                         onChange={(e) => setFormData({ ...formData, advisoryFocus: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Farm Monetization & Strategy" className="bg-[#18181B] text-white">Farm Monetization &amp; Strategy</option>
-                        <option value="Financial Modeling & Unit Economics" className="bg-[#18181B] text-white">Financial Modeling &amp; Unit Economics</option>
-                        <option value="Value Addition & Agro-Processing" className="bg-[#18181B] text-white">Value Addition &amp; Agro-Processing</option>
-                        <option value="Market Access & Off-Take Partnerships" className="bg-[#18181B] text-white">Market Access &amp; Off-Take Partnerships</option>
-                        <option value="Business Plan / Investor Readiness" className="bg-[#18181B] text-white">Business Plan / Investor Readiness</option>
-                        <option value="Full Business Advisory" className="bg-[#18181B] text-white">Full Business Advisory</option>
+                        <option value="Farm Monetization & Strategy" className="bg-white text-[#1B3527]">Farm Monetization &amp; Strategy</option>
+                        <option value="Financial Modeling & Unit Economics" className="bg-white text-[#1B3527]">Financial Modeling &amp; Unit Economics</option>
+                        <option value="Value Addition & Agro-Processing" className="bg-white text-[#1B3527]">Value Addition &amp; Agro-Processing</option>
+                        <option value="Market Access & Off-Take Partnerships" className="bg-white text-[#1B3527]">Market Access &amp; Off-Take Partnerships</option>
+                        <option value="Business Plan / Investor Readiness" className="bg-white text-[#1B3527]">Business Plan / Investor Readiness</option>
+                        <option value="Full Business Advisory" className="bg-white text-[#1B3527]">Full Business Advisory</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Core Products / Value Chain *
                       </label>
                       <input
@@ -725,11 +725,11 @@ export default function WorkWithPeace() {
                         value={formData.coreProducts}
                         onChange={(e) => setFormData({ ...formData, coreProducts: e.target.value })}
                         placeholder="e.g. Fresh Greenhouse Vegetables, Agro-Processed Foods"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Preferred Format &amp; Timeline
                       </label>
                       <input
@@ -737,13 +737,13 @@ export default function WorkWithPeace() {
                         value={formData.advisoryTimeline}
                         onChange={(e) => setFormData({ ...formData, advisoryTimeline: e.target.value })}
                         placeholder="e.g. Next 30–60 days · Virtual & On-Site"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Current Bottlenecks, Revenue Goals &amp; Objectives *
                     </label>
                     <textarea
@@ -752,42 +752,42 @@ export default function WorkWithPeace() {
                       value={formData.businessObjectives}
                       onChange={(e) => setFormData({ ...formData, businessObjectives: e.target.value })}
                       placeholder="Outline your key operational or sales bottlenecks, post-harvest loss concerns, current market channels, and the results you want from this advisory..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : isKalonePartnership ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       Kaloné Food Partnership Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Share your distribution, retail, supply, or collaboration details so the Kaloné Food team can follow up with tailored terms.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Partnership Type *
                       </label>
                       <select
                         value={formData.kalonePartnershipType}
                         onChange={(e) => setFormData({ ...formData, kalonePartnershipType: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Distribution / Wholesale" className="bg-[#18181B] text-white">Distribution / Wholesale</option>
-                        <option value="Supermarket / Retail Stocking" className="bg-[#18181B] text-white">Supermarket / Retail Stocking</option>
-                        <option value="Institutional / Bulk Supply" className="bg-[#18181B] text-white">Institutional / Bulk Supply</option>
-                        <option value="Export Partnership" className="bg-[#18181B] text-white">Export Partnership</option>
-                        <option value="Agro-Processing Collaboration" className="bg-[#18181B] text-white">Agro-Processing Collaboration</option>
-                        <option value="Co-Branding / Private Label" className="bg-[#18181B] text-white">Co-Branding / Private Label</option>
-                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                        <option value="Distribution / Wholesale" className="bg-white text-[#1B3527]">Distribution / Wholesale</option>
+                        <option value="Supermarket / Retail Stocking" className="bg-white text-[#1B3527]">Supermarket / Retail Stocking</option>
+                        <option value="Institutional / Bulk Supply" className="bg-white text-[#1B3527]">Institutional / Bulk Supply</option>
+                        <option value="Export Partnership" className="bg-white text-[#1B3527]">Export Partnership</option>
+                        <option value="Agro-Processing Collaboration" className="bg-white text-[#1B3527]">Agro-Processing Collaboration</option>
+                        <option value="Co-Branding / Private Label" className="bg-white text-[#1B3527]">Co-Branding / Private Label</option>
+                        <option value="Other" className="bg-white text-[#1B3527]">Other</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Product(s) of Interest *
                       </label>
                       <input
@@ -796,14 +796,14 @@ export default function WorkWithPeace() {
                         value={formData.kaloneProducts}
                         onChange={(e) => setFormData({ ...formData, kaloneProducts: e.target.value })}
                         placeholder="e.g. Kaloné Pap Powder, Custom Agro-Processed Foods"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Estimated Order Volume / Frequency
                       </label>
                       <input
@@ -811,11 +811,11 @@ export default function WorkWithPeace() {
                         value={formData.kaloneVolume}
                         onChange={(e) => setFormData({ ...formData, kaloneVolume: e.target.value })}
                         placeholder="e.g. 500 packs/month or trial order"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Delivery Location / Target Market *
                       </label>
                       <input
@@ -824,13 +824,13 @@ export default function WorkWithPeace() {
                         value={formData.kaloneMarket}
                         onChange={(e) => setFormData({ ...formData, kaloneMarket: e.target.value })}
                         placeholder="e.g. Abia, Imo, Nationwide, or Diaspora Export"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Partnership Proposal, Logistics &amp; Timeline *
                     </label>
                     <textarea
@@ -839,58 +839,58 @@ export default function WorkWithPeace() {
                       value={formData.kaloneProposal}
                       onChange={(e) => setFormData({ ...formData, kaloneProposal: e.target.value })}
                       placeholder="Describe your retail/distribution channels, packaging or labeling requirements, logistics expectations, and desired start timeline..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : isMentorship ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       Mentorship &amp; Coaching Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Share what area you want clarity on so Peace can prepare a focused, high-impact session for you.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Coaching / Mentorship Focus *
                       </label>
                       <select
                         value={formData.mentorshipFocus}
                         onChange={(e) => setFormData({ ...formData, mentorshipFocus: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Purpose Discovery & Clarity" className="bg-[#18181B] text-white">Purpose Discovery &amp; Clarity</option>
-                        <option value="Career Direction & Growth" className="bg-[#18181B] text-white">Career Direction &amp; Growth</option>
-                        <option value="Agronomy / Agribusiness Mentorship" className="bg-[#18181B] text-white">Agronomy / Agribusiness Mentorship</option>
-                        <option value="Entrepreneurship & Leadership" className="bg-[#18181B] text-white">Entrepreneurship &amp; Leadership</option>
-                        <option value="Personal Development" className="bg-[#18181B] text-white">Personal Development</option>
-                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                        <option value="Purpose Discovery & Clarity" className="bg-white text-[#1B3527]">Purpose Discovery &amp; Clarity</option>
+                        <option value="Career Direction & Growth" className="bg-white text-[#1B3527]">Career Direction &amp; Growth</option>
+                        <option value="Agronomy / Agribusiness Mentorship" className="bg-white text-[#1B3527]">Agronomy / Agribusiness Mentorship</option>
+                        <option value="Entrepreneurship & Leadership" className="bg-white text-[#1B3527]">Entrepreneurship &amp; Leadership</option>
+                        <option value="Personal Development" className="bg-white text-[#1B3527]">Personal Development</option>
+                        <option value="Other" className="bg-white text-[#1B3527]">Other</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Preferred Session Format *
                       </label>
                       <select
                         value={formData.mentorshipFormat}
                         onChange={(e) => setFormData({ ...formData, mentorshipFormat: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="1-on-1 Virtual Session" className="bg-[#18181B] text-white">1-on-1 Virtual Session</option>
-                        <option value="1-on-1 In-Person Session" className="bg-[#18181B] text-white">1-on-1 In-Person Session</option>
-                        <option value="Multi-Week Coaching Track" className="bg-[#18181B] text-white">Multi-Week Coaching Track</option>
-                        <option value="Group / Cohort Mentorship" className="bg-[#18181B] text-white">Group / Cohort Mentorship</option>
+                        <option value="1-on-1 Virtual Session" className="bg-white text-[#1B3527]">1-on-1 Virtual Session</option>
+                        <option value="1-on-1 In-Person Session" className="bg-white text-[#1B3527]">1-on-1 In-Person Session</option>
+                        <option value="Multi-Week Coaching Track" className="bg-white text-[#1B3527]">Multi-Week Coaching Track</option>
+                        <option value="Group / Cohort Mentorship" className="bg-white text-[#1B3527]">Group / Cohort Mentorship</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Preferred Days / Availability
                     </label>
                     <input
@@ -898,12 +898,12 @@ export default function WorkWithPeace() {
                       value={formData.mentorshipSchedule}
                       onChange={(e) => setFormData({ ...formData, mentorshipSchedule: e.target.value })}
                       placeholder="e.g. Weekday evenings (WAT) or Saturday mornings"
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Current Stage, Challenges &amp; Coaching Goals *
                     </label>
                     <textarea
@@ -912,24 +912,24 @@ export default function WorkWithPeace() {
                       value={formData.mentorshipGoals}
                       onChange={(e) => setFormData({ ...formData, mentorshipGoals: e.target.value })}
                       placeholder="Tell us where you are currently, the challenges or questions you are navigating, and the specific clarity or outcome you hope to achieve..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : isTraining ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       Programme &amp; Training Edition Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Let us know which edition or training you are interested in so our team can share upcoming dates or help host a cohort for your group.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Programme / Edition of Interest *
                       </label>
                       <input
@@ -938,44 +938,44 @@ export default function WorkWithPeace() {
                         value={formData.trainingProgramme}
                         onChange={(e) => setFormData({ ...formData, trainingProgramme: e.target.value })}
                         placeholder="e.g. Find Purpose Before Love Finds You"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Enquiry Type *
                       </label>
                       <select
                         value={formData.trainingParticipation}
                         onChange={(e) => setFormData({ ...formData, trainingParticipation: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Individual Attendee / Future Cohort Waitlist" className="bg-[#18181B] text-white">Individual Attendee / Future Cohort Waitlist</option>
-                        <option value="Group / Organization Booking" className="bg-[#18181B] text-white">Group / Organization Booking</option>
-                        <option value="Church / Community Cohort" className="bg-[#18181B] text-white">Church / Community Cohort</option>
-                        <option value="School / Campus Edition" className="bg-[#18181B] text-white">School / Campus Edition</option>
-                        <option value="Custom Training / Masterclass" className="bg-[#18181B] text-white">Custom Training / Masterclass</option>
+                        <option value="Individual Attendee / Future Cohort Waitlist" className="bg-white text-[#1B3527]">Individual Attendee / Future Cohort Waitlist</option>
+                        <option value="Group / Organization Booking" className="bg-white text-[#1B3527]">Group / Organization Booking</option>
+                        <option value="Church / Community Cohort" className="bg-white text-[#1B3527]">Church / Community Cohort</option>
+                        <option value="School / Campus Edition" className="bg-white text-[#1B3527]">School / Campus Edition</option>
+                        <option value="Custom Training / Masterclass" className="bg-white text-[#1B3527]">Custom Training / Masterclass</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Preferred Format *
                       </label>
                       <select
                         value={formData.trainingFormat}
                         onChange={(e) => setFormData({ ...formData, trainingFormat: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Virtual" className="bg-[#18181B] text-white">Virtual</option>
-                        <option value="In-Person" className="bg-[#18181B] text-white">In-Person</option>
-                        <option value="Hybrid" className="bg-[#18181B] text-white">Hybrid</option>
+                        <option value="Virtual" className="bg-white text-[#1B3527]">Virtual</option>
+                        <option value="In-Person" className="bg-white text-[#1B3527]">In-Person</option>
+                        <option value="Hybrid" className="bg-white text-[#1B3527]">Hybrid</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Expected Group Size / Target Timeline
                       </label>
                       <input
@@ -983,13 +983,13 @@ export default function WorkWithPeace() {
                         value={formData.trainingTimeline}
                         onChange={(e) => setFormData({ ...formData, trainingTimeline: e.target.value })}
                         placeholder="e.g. Just me, or 30 participants · Next quarter"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Questions, Learning Goals &amp; Cohort Details *
                     </label>
                     <textarea
@@ -998,42 +998,42 @@ export default function WorkWithPeace() {
                       value={formData.trainingDetails}
                       onChange={(e) => setFormData({ ...formData, trainingDetails: e.target.value })}
                       placeholder="Share whether you'd like to be notified about the next open edition or host a private cohort, along with any questions or specific topics you'd like covered..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : isBankPartnership ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       B.A.N.K. of A Woman Partnership &amp; Sponsorship Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Tell us which initiative or upcoming edition you would like to support and how you would like to collaborate.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Partnership / Sponsorship Type *
                       </label>
                       <select
                         value={formData.bankPartnershipType}
                         onChange={(e) => setFormData({ ...formData, bankPartnershipType: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Event / Edition Sponsorship" className="bg-[#18181B] text-white">Event / Edition Sponsorship</option>
-                        <option value="Corporate / Brand Partnership" className="bg-[#18181B] text-white">Corporate / Brand Partnership</option>
-                        <option value="School Outreach Support" className="bg-[#18181B] text-white">School Outreach Support</option>
-                        <option value="Grants & Donations" className="bg-[#18181B] text-white">Grants &amp; Donations</option>
-                        <option value="Venue / Logistics Hosting" className="bg-[#18181B] text-white">Venue / Logistics Hosting</option>
-                        <option value="Volunteer / Speaker Collaboration" className="bg-[#18181B] text-white">Volunteer / Speaker Collaboration</option>
-                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                        <option value="Event / Edition Sponsorship" className="bg-white text-[#1B3527]">Event / Edition Sponsorship</option>
+                        <option value="Corporate / Brand Partnership" className="bg-white text-[#1B3527]">Corporate / Brand Partnership</option>
+                        <option value="School Outreach Support" className="bg-white text-[#1B3527]">School Outreach Support</option>
+                        <option value="Grants & Donations" className="bg-white text-[#1B3527]">Grants &amp; Donations</option>
+                        <option value="Venue / Logistics Hosting" className="bg-white text-[#1B3527]">Venue / Logistics Hosting</option>
+                        <option value="Volunteer / Speaker Collaboration" className="bg-white text-[#1B3527]">Volunteer / Speaker Collaboration</option>
+                        <option value="Other" className="bg-white text-[#1B3527]">Other</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Initiative / Edition of Interest *
                       </label>
                       <input
@@ -1042,30 +1042,30 @@ export default function WorkWithPeace() {
                         value={formData.bankProgramme}
                         onChange={(e) => setFormData({ ...formData, bankProgramme: e.target.value })}
                         placeholder="e.g. KALON Conference, School Tour, or General Initiative"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Contribution / Support Type *
                       </label>
                       <select
                         value={formData.bankSupportType}
                         onChange={(e) => setFormData({ ...formData, bankSupportType: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Financial Sponsorship" className="bg-[#18181B] text-white">Financial Sponsorship</option>
-                        <option value="In-Kind / Materials / Venue" className="bg-[#18181B] text-white">In-Kind / Materials / Venue</option>
-                        <option value="Media & Publicity" className="bg-[#18181B] text-white">Media &amp; Publicity</option>
-                        <option value="Mentorship / Facilitators" className="bg-[#18181B] text-white">Mentorship / Facilitators</option>
-                        <option value="To Be Discussed" className="bg-[#18181B] text-white">To Be Discussed</option>
+                        <option value="Financial Sponsorship" className="bg-white text-[#1B3527]">Financial Sponsorship</option>
+                        <option value="In-Kind / Materials / Venue" className="bg-white text-[#1B3527]">In-Kind / Materials / Venue</option>
+                        <option value="Media & Publicity" className="bg-white text-[#1B3527]">Media &amp; Publicity</option>
+                        <option value="Mentorship / Facilitators" className="bg-white text-[#1B3527]">Mentorship / Facilitators</option>
+                        <option value="To Be Discussed" className="bg-white text-[#1B3527]">To Be Discussed</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Target Timeline / Upcoming Edition
                       </label>
                       <input
@@ -1073,13 +1073,13 @@ export default function WorkWithPeace() {
                         value={formData.bankTimeline}
                         onChange={(e) => setFormData({ ...formData, bankTimeline: e.target.value })}
                         placeholder="e.g. Next edition or Q3 outreach"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Partnership Proposal, Impact Goals &amp; Collaboration Details *
                     </label>
                     <textarea
@@ -1088,42 +1088,42 @@ export default function WorkWithPeace() {
                       value={formData.bankProposal}
                       onChange={(e) => setFormData({ ...formData, bankProposal: e.target.value })}
                       placeholder="Share how you or your organization would like to partner, any sponsorship expectations or visibility needs, and the impact you hope to support..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : isMediaCollab ? (
-                <div className="space-y-6 pt-2 border-t border-white/10">
+                <div className="space-y-6 pt-2 border-t border-[#1B3527]/10">
                   <div className="space-y-1">
-                    <h4 className="font-serif text-lg font-bold text-[#D4AF37]">
+                    <h4 className="font-serif text-lg font-bold text-[#7A5E25]">
                       Media &amp; Brand Collaboration Details
                     </h4>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-zinc-600">
                       Share your platform, concept, and timeline so Peace’s team can respond with availability and next steps.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Collaboration Type *
                       </label>
                       <select
                         value={formData.mediaCollabType}
                         onChange={(e) => setFormData({ ...formData, mediaCollabType: e.target.value })}
-                        className="w-full bg-[#121212] text-white px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       >
-                        <option value="Media Interview / Broadcast Feature" className="bg-[#18181B] text-white">Media Interview / Broadcast Feature</option>
-                        <option value="Podcast / Video Guest" className="bg-[#18181B] text-white">Podcast / Video Guest</option>
-                        <option value="Press / Editorial Contribution" className="bg-[#18181B] text-white">Press / Editorial Contribution</option>
-                        <option value="Brand Ambassadorship / Campaign" className="bg-[#18181B] text-white">Brand Ambassadorship / Campaign</option>
-                        <option value="Sponsored Content / Product Feature" className="bg-[#18181B] text-white">Sponsored Content / Product Feature</option>
-                        <option value="Co-Branded Initiative" className="bg-[#18181B] text-white">Co-Branded Initiative</option>
-                        <option value="Other" className="bg-[#18181B] text-white">Other</option>
+                        <option value="Media Interview / Broadcast Feature" className="bg-white text-[#1B3527]">Media Interview / Broadcast Feature</option>
+                        <option value="Podcast / Video Guest" className="bg-white text-[#1B3527]">Podcast / Video Guest</option>
+                        <option value="Press / Editorial Contribution" className="bg-white text-[#1B3527]">Press / Editorial Contribution</option>
+                        <option value="Brand Ambassadorship / Campaign" className="bg-white text-[#1B3527]">Brand Ambassadorship / Campaign</option>
+                        <option value="Sponsored Content / Product Feature" className="bg-white text-[#1B3527]">Sponsored Content / Product Feature</option>
+                        <option value="Co-Branded Initiative" className="bg-white text-[#1B3527]">Co-Branded Initiative</option>
+                        <option value="Other" className="bg-white text-[#1B3527]">Other</option>
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Publication, Platform or Brand Name *
                       </label>
                       <input
@@ -1132,14 +1132,14 @@ export default function WorkWithPeace() {
                         value={formData.mediaOutlet}
                         onChange={(e) => setFormData({ ...formData, mediaOutlet: e.target.value })}
                         placeholder="e.g. AgriAfrica Podcast, Channels TV, or Brand Name"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Target Audience / Distribution Channels
                       </label>
                       <input
@@ -1147,11 +1147,11 @@ export default function WorkWithPeace() {
                         value={formData.mediaChannels}
                         onChange={(e) => setFormData({ ...formData, mediaChannels: e.target.value })}
                         placeholder="e.g. LinkedIn, YouTube, TV, Print, Newsletter"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                         Proposed Publish Date / Campaign Timeline
                       </label>
                       <input
@@ -1159,13 +1159,13 @@ export default function WorkWithPeace() {
                         value={formData.mediaTimeline}
                         onChange={(e) => setFormData({ ...formData, mediaTimeline: e.target.value })}
                         placeholder="e.g. Recording in May, launch in June"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">
                       Topic / Campaign Brief, Deliverables &amp; Terms *
                     </label>
                     <textarea
@@ -1174,20 +1174,20 @@ export default function WorkWithPeace() {
                       value={formData.mediaDetails}
                       onChange={(e) => setFormData({ ...formData, mediaDetails: e.target.value })}
                       placeholder="Outline the interview topic or campaign concept, expected deliverables, format (live/recorded/written), and any budget or partnership terms..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                     ></textarea>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Project Details & Objectives *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Project Details & Objectives *</label>
                   <textarea 
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Describe your project, goals, timeline, or event details..."
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F8F7F0] text-[#1B3527] placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-[#1B3527]/15 focus:outline-none focus:border-[#7A5E25]"
                   ></textarea>
                 </div>
               )}
@@ -1195,7 +1195,7 @@ export default function WorkWithPeace() {
               <button 
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] py-4 rounded-xl font-bold text-sm shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-[#1B3527] hover:bg-[#244634] disabled:opacity-60 text-[#F8F7F0] py-4 rounded-xl font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {submitting ? (
                   <>

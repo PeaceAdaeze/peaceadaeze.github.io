@@ -4,33 +4,32 @@ import { KALONE_PRODUCTS } from '../data/content';
 
 export default function KaloneFood() {
   return (
-    <div className="space-y-24 pb-20 bg-[#121212] text-zinc-100">
+    <div className="space-y-24 pb-20 bg-[#F8F7F0] text-[#252A25]">
       
       {/* Brand Hero */}
-      <section className="bg-gradient-to-b from-[#18181B] via-[#121212] to-[#121212] text-white py-20 relative overflow-hidden border-b border-[#D4AF37]/30">
-        <div className="absolute right-0 bottom-0 w-96 h-96 bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none"></div>
+      <section className="bg-gradient-to-b from-[#EEF1E8] to-[#F8F7F0] text-[#1B3527] py-16 relative overflow-hidden border-b border-[#1B3527]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#121212] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#7A5E25]">
               <Building2 className="w-4 h-4" /> Kaloné Food Division
-            </div>
-            <h1 className="font-serif text-4xl sm:text-6xl font-bold tracking-tight">
+            </span>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1B3527]">
               Kaloné Food — Purity, Processing & Excellence
             </h1>
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#4A554C] leading-relaxed">
               Founded and led by Peace Adaeze Anyaeriuba, Kaloné Food is an independent agricultural value-addition and food processing brand transforming raw harvests into hygienic, export-grade consumer foods.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
                 onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all cursor-pointer"
+                className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] px-8 py-3.5 rounded-xl text-sm font-bold shadow-lg transition-all cursor-pointer"
               >
                 Explore Products
               </button>
               <Link 
                 to="/work-with-peace?pathway=Kalon%C3%A9+Food+Partnerships#enquiry-form" 
-                className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
+                className="bg-white hover:bg-[#EEF1E8] text-[#1B3527] border border-[#1B3527]/20 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
               >
                 Business Partnerships
               </Link>
@@ -42,7 +41,7 @@ export default function KaloneFood() {
       {/* About Kaloné Foods */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-10">
-          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[3/2] bg-[#18181B]">
+          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[3/2] bg-white">
             <img 
               src={`${import.meta.env.BASE_URL}assets/aistudio/IMG-20260909-WA0019_deaae601.jpg`} 
               alt="Kaloné Foods" 
@@ -51,10 +50,10 @@ export default function KaloneFood() {
             />
           </div>
           <div className="space-y-5">
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
               About Kaloné Foods
             </h2>
-            <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed text-justify">
+            <div className="space-y-4 text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
               <p>
                 Kaloné Foods is an African food-processing and value-addition company focused on transforming agricultural produce into convenient, market-ready food products that connect traditional food culture with modern consumer needs.
               </p>
@@ -76,43 +75,43 @@ export default function KaloneFood() {
       </section>
 
       {/* Product Showcase */}
-      <section id="products" className="bg-[#18181B] py-20 border-y border-white/10 scroll-mt-28">
+      <section id="products" className="bg-[#EEF1E8] py-20 border-y border-[#1B3527]/10 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
-            <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Our Product Portfolio</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Our Product Portfolio</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
               Wholesome Agro-Processing & Products
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400">
+            <p className="text-sm sm:text-base text-zinc-600">
               Discover our flagship consumer goods crafted with uncompromising quality and nutritional integrity.
             </p>
           </div>
 
           <div className={`grid gap-8 ${KALONE_PRODUCTS.length === 1 ? 'grid-cols-1 max-w-lg mx-auto' : 'grid-cols-1 md:grid-cols-3'}`}>
             {KALONE_PRODUCTS.map((prod) => (
-              <div key={prod.id} className="bg-[#121212] rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col group">
+              <div key={prod.id} className="bg-white rounded-2xl overflow-hidden shadow-xl border border-[#1B3527]/10 flex flex-col group">
                 <div className={`relative h-60 overflow-hidden ${prod.imageFit === 'contain' ? 'bg-[#fdf3d7] flex items-center justify-center' : ''}`}>
                   <img 
                     src={prod.image} 
                     alt={prod.name} 
                     referrerPolicy="no-referrer"
-                    className={`w-full h-full ${prod.imageFit === 'contain' ? 'object-contain object-center' : 'object-cover opacity-90'} group-hover:scale-105 transition-transform duration-500`}
+                    className={`w-full h-full ${prod.imageFit === 'contain' ? 'object-contain object-center' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="bg-[#18181B] text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                    <span className="bg-[#1B3527] text-[#B69A5A] text-xs font-bold px-3 py-1 rounded-full border border-[#B69A5A]/40">
                       {prod.category}
                     </span>
                   </div>
                 </div>
                 <div className="p-8 space-y-4 flex-grow flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="font-serif text-xl font-bold text-white">{prod.name}</h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed">{prod.description}</p>
+                    <h3 className="font-serif text-xl font-bold text-[#1B3527]">{prod.name}</h3>
+                    <p className="text-xs text-zinc-600 leading-relaxed">{prod.description}</p>
                   </div>
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#D4AF37]">Export & Retail Ready</span>
-                    <Link to="/work-with-peace?pathway=Kalon%C3%A9+Food+Partnerships#enquiry-form" className="text-xs font-semibold text-white hover:text-[#D4AF37] flex items-center gap-1">
-                      Order / Stock Inquiry <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#7A5E25]">Export & Retail Ready</span>
+                    <Link to="/work-with-peace?pathway=Kalon%C3%A9+Food+Partnerships#enquiry-form" className="text-xs font-semibold text-[#1B3527] hover:text-[#7A5E25] flex items-center gap-1 transition-colors">
+                      Order / Stock Inquiry <ArrowRight className="w-3.5 h-3.5 text-[#7A5E25]" />
                     </Link>
                   </div>
                 </div>
@@ -124,18 +123,18 @@ export default function KaloneFood() {
 
       {/* Partnerships CTA */}
       <section id="partnerships" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#18181B] text-white rounded-3xl p-12 text-center space-y-6 shadow-2xl border border-[#D4AF37]/30">
-          <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Distribution & Collaboration</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+        <div className="bg-[#EEF1E8] text-[#1B3527] rounded-3xl p-12 text-center space-y-6 shadow-xl border border-[#1B3527]/12">
+          <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Distribution & Collaboration</span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
             Partner With Kaloné Food
           </h2>
-          <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#4A554C] max-w-2xl mx-auto leading-relaxed">
             We welcome distributors, supermarket chains, and institutional buyers interested in stocking premium, certified agro-processed foods.
           </p>
           <div className="pt-2">
             <Link 
               to="/work-with-peace?pathway=Kalon%C3%A9+Food+Partnerships#enquiry-form" 
-              className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all inline-flex items-center gap-2"
+              className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] px-8 py-3.5 rounded-xl text-sm font-bold shadow-lg transition-all inline-flex items-center gap-2"
             >
               Contact Kaloné Food Team <ArrowRight className="w-4 h-4" />
             </Link>

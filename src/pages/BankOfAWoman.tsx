@@ -141,20 +141,20 @@ export default function BankOfAWoman() {
   }, [activeFlyer]);
 
   return (
-    <div className="space-y-24 pb-20 bg-[#121212] text-zinc-100">
+    <div className="space-y-24 pb-20 bg-[#F8F7F0] text-[#252A25]">
       
       {/* Hero */}
-      <section className="bg-gradient-to-b from-[#18181B] via-[#121212] to-[#121212] text-white py-20 relative overflow-hidden border-b border-[#D4AF37]/30">
+      <section className="bg-gradient-to-b from-[#EEF1E8] to-[#F8F7F0] text-[#1B3527] py-16 relative overflow-hidden border-b border-[#1B3527]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#121212] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#7A5E25]">
                 <Users className="w-4 h-4" /> Global Social Impact Initiative
-              </div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+              </span>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1B3527]">
                 B.A.N.K. of A Woman — Empowering Females & Youth
               </h1>
-              <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#4A554C] leading-relaxed">
                 Founded by Peace Adaeze Anyaeriuba, B.A.N.K. of a Woman Global Initiative (Becoming A Noble Kalon) raises purposeful, confident, and value-driven women and young people through leadership development, school outreaches, prayer communities, and purpose-driven gatherings.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -163,28 +163,28 @@ export default function BankOfAWoman() {
                   onClick={() =>
                     document.getElementById('programmes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }
-                  className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all cursor-pointer"
+                  className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] px-8 py-3.5 rounded-xl text-sm font-bold shadow-lg transition-all cursor-pointer"
                 >
                   Our Programmes
                 </button>
                 <Link 
                   to="/work-with-peace?pathway=B.A.N.K.+of+A+Woman+Partnerships#enquiry-form" 
-                  className="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
+                  className="bg-white hover:bg-[#EEF1E8] text-[#1B3527] border border-[#1B3527]/20 px-8 py-3.5 rounded-xl text-sm font-semibold transition-all"
                 >
                   Partner & Sponsor
                 </Link>
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-white p-6 flex items-center justify-center relative group">
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-white p-6 flex items-center justify-center relative group">
                 <img 
                   src={`${import.meta.env.BASE_URL}assets/aistudio/IMG-20261210-WA0063_2edae5af.jpg`} 
                   alt="B.A.N.K. of A Woman Logo" 
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-center">
-                  <span className="text-xs font-semibold text-[#D4AF37] uppercase tracking-wider block">Official Initiative Brand & Crest</span>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1B3527]/85 via-[#1B3527]/45 to-transparent p-4 text-center">
+                  <span className="text-xs font-semibold text-[#F8F7F0] uppercase tracking-wider block">Official Initiative Brand & Crest</span>
                 </div>
               </div>
             </div>
@@ -194,18 +194,18 @@ export default function BankOfAWoman() {
 
       {/* About the Initiative */}
       <section id="vision" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
-        <div className="bg-[#18181B] border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl space-y-10">
+        <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-8 sm:p-12 shadow-2xl space-y-10">
           {/* Intro */}
           <div className="space-y-4 text-center max-w-3xl mx-auto">
-            <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">
+            <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">
               B.A.N.K. – Becoming A Noble Kalon
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
               B.A.N.K. of a Woman Global Initiative
             </h2>
           </div>
 
-          <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed text-justify">
+          <div className="space-y-4 text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
             <p>
               B.A.N.K. of a Woman Global Initiative is a platform committed to raising purposeful, confident, influential and value-driven women who understand their worth and are intentional about the impact they make.
             </p>
@@ -218,38 +218,38 @@ export default function BankOfAWoman() {
           </div>
 
           {/* Our Programmes and Initiatives */}
-          <div id="programmes" className="space-y-6 pt-8 border-t border-white/10 scroll-mt-28">
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+          <div id="programmes" className="space-y-6 pt-8 border-t border-[#1B3527]/10 scroll-mt-28">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1B3527]">
               Our Programmes and Initiatives
             </h3>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
-                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Kalon Conference</h4>
-                <p className="text-sm text-zinc-300 leading-relaxed">
+              <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Kalon Conference</h4>
+                <p className="text-sm text-zinc-700 leading-relaxed">
                   A platform for learning, purpose fulfillment, personal development, greatness, empowerment and conversations that inspire women to grow into their potential.
                 </p>
               </li>
-              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
-                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Congress of Elect Ladies</h4>
-                <p className="text-sm text-zinc-300 leading-relaxed">
+              <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Congress of Elect Ladies</h4>
+                <p className="text-sm text-zinc-700 leading-relaxed">
                   A gathering and development platform for women in leadership and politics, focused on leadership growth, influence, responsibility and impact.
                 </p>
               </li>
-              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
-                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Female Secondary School Tour</h4>
-                <p className="text-sm text-zinc-300 leading-relaxed">
+              <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Female Secondary School Tour</h4>
+                <p className="text-sm text-zinc-700 leading-relaxed">
                   An outreach initiative that takes empowerment, mentorship and inspiring conversations to girls in secondary schools, encouraging them to believe in themselves and become intentional about their future.
                 </p>
               </li>
-              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
-                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Warrior Priestesses Network</h4>
-                <p className="text-sm text-zinc-300 leading-relaxed">
+              <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Warrior Priestesses Network</h4>
+                <p className="text-sm text-zinc-700 leading-relaxed">
                   A prayer-focused community where women come together to pray, grow spiritually and strengthen their relationship with God.
                 </p>
               </li>
-              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2 md:col-span-2">
-                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Saving Stars Summit</h4>
-                <p className="text-sm text-zinc-300 leading-relaxed">
+              <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2 md:col-span-2">
+                <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Saving Stars Summit</h4>
+                <p className="text-sm text-zinc-700 leading-relaxed">
                   A platform created for students who struggle academically, particularly those who often find themselves at the bottom of their class. It encourages them to see beyond their current academic performance, recognise their abilities, rebuild their confidence and discover that their present position does not determine their future.
                 </p>
               </li>
@@ -257,11 +257,11 @@ export default function BankOfAWoman() {
           </div>
 
           {/* Our Impact */}
-          <div className="space-y-4 pt-8 border-t border-white/10">
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+          <div className="space-y-4 pt-8 border-t border-[#1B3527]/10">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1B3527]">
               Our Impact
             </h3>
-            <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed text-justify">
+            <div className="space-y-4 text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
               <p>
                 Through these initiatives, B.A.N.K. is creating spaces where women and young people are encouraged to think differently about themselves and what they can become.
               </p>
@@ -272,7 +272,7 @@ export default function BankOfAWoman() {
                 At B.A.N.K., we believe that a woman’s background, present circumstances or current limitations should not define the height she can reach.
               </p>
             </div>
-            <blockquote className="mt-4 border-l-4 border-[#D4AF37] bg-[#121212] rounded-r-2xl px-6 py-4 text-sm sm:text-base font-medium text-white italic leading-relaxed">
+            <blockquote className="mt-4 border border-[#B69A5A]/45 bg-[#F8F7F0] rounded-2xl px-6 py-4 text-sm sm:text-base font-medium text-[#1B3527] italic leading-relaxed">
               We are not just inspiring women; we are creating platforms that help them grow, lead, serve and become a force for positive change.
             </blockquote>
           </div>
@@ -283,13 +283,13 @@ export default function BankOfAWoman() {
       <section id="conferences" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <div className="space-y-12">
           <div className="max-w-3xl mx-auto text-center space-y-3">
-            <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">
+            <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">
               Conference Archive
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
               Past Conferences & Gatherings
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
               Moments where vision met community — live gatherings hosted under B.A.N.K. of A Woman to inspire purpose, leadership, and lasting impact.
             </p>
           </div>
@@ -298,24 +298,24 @@ export default function BankOfAWoman() {
             {PAST_CONFERENCES.map((conf) => (
               <article
                 key={conf.id}
-                className="bg-[#18181B] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
+                className="bg-white border border-[#1B3527]/10 rounded-3xl overflow-hidden shadow-2xl"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
                   {/* Uncropped Flyer Column */}
-                  <div className="lg:col-span-5 p-6 sm:p-8 bg-[#141417] lg:border-r border-b lg:border-b-0 border-white/10">
+                  <div className="lg:col-span-5 p-6 sm:p-8 bg-[#EEF1E8] lg:border-r border-b lg:border-b-0 border-[#1B3527]/10">
                     <button
                       type="button"
                       onClick={() => setActiveFlyer(conf)}
-                      className="group relative block w-full rounded-2xl overflow-hidden border border-white/15 hover:border-[#D4AF37]/60 transition-colors focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60 cursor-pointer"
+                      className="group relative block w-full rounded-2xl overflow-hidden border border-[#1B3527]/15 hover:border-[#7A5E25] transition-colors focus:outline-none focus:ring-2 focus:ring-[#B69A5A]/60 cursor-pointer"
                       aria-label={`View full-size flyer for ${conf.title}`}
                     >
                       <img
                         src={conf.flyerSrc}
                         alt={conf.flyerAlt}
                         referrerPolicy="no-referrer"
-                        className="w-full h-auto object-contain bg-[#18181B] transition-transform duration-300 group-hover:scale-[1.015]"
+                        className="w-full h-auto object-contain bg-white transition-transform duration-300 group-hover:scale-[1.015]"
                       />
-                      <span className="absolute inset-x-3 bottom-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#121212]/85 backdrop-blur-sm border border-white/15 px-3 py-2 text-xs font-medium text-white opacity-95 group-hover:border-[#D4AF37]/60 group-hover:text-[#D4AF37] transition-colors">
+                      <span className="absolute inset-x-3 bottom-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B3527]/85 backdrop-blur-sm border border-[#B69A5A]/40 px-3 py-2 text-xs font-medium text-[#F8F7F0] opacity-95 group-hover:text-[#B69A5A] transition-colors">
                         <Maximize2 className="w-3.5 h-3.5" />
                         View Full Flyer
                       </span>
@@ -326,18 +326,18 @@ export default function BankOfAWoman() {
                   <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-6">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <span className="bg-[#D4AF37]/15 text-[#D4AF37] text-xs font-semibold px-3 py-1 rounded-full border border-[#D4AF37]/30 uppercase tracking-wider">
+                        <span className="bg-[#B69A5A]/15 text-[#7A5E25] text-xs font-semibold px-3 py-1 rounded-full border border-[#B69A5A]/35 uppercase tracking-wider">
                           {conf.editionLabel}
                         </span>
-                        <span className="text-xs font-medium uppercase tracking-widest text-zinc-400">
+                        <span className="text-xs font-medium uppercase tracking-widest text-zinc-600">
                           {conf.organizer}
                         </span>
                       </div>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1B3527] leading-tight">
                         {conf.title}
                       </h3>
                       {conf.theme && (
-                        <p className="text-sm font-semibold text-[#D4AF37] tracking-wide">
+                        <p className="text-sm font-semibold text-[#7A5E25] tracking-wide">
                           Theme: {conf.theme}
                         </p>
                       )}
@@ -345,7 +345,7 @@ export default function BankOfAWoman() {
                         {conf.summary.map((paragraph, index) => (
                           <p
                             key={`${conf.id}-summary-${index}`}
-                            className="text-sm sm:text-base text-zinc-300 leading-relaxed"
+                            className="text-sm sm:text-base text-[#252A25] leading-relaxed"
                           >
                             {paragraph}
                           </p>
@@ -354,48 +354,48 @@ export default function BankOfAWoman() {
                     </div>
 
                     {/* Key Event Details */}
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-white/10 text-sm">
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-[#1B3527]/10 text-sm">
                       <div className="flex items-start gap-3">
-                        <Calendar className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                        <Calendar className="w-4 h-4 text-[#7A5E25] shrink-0 mt-0.5" />
                         <div>
                           <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Date & Time</dt>
-                          <dd className="text-zinc-200 font-medium">{conf.dateAndTime}</dd>
+                          <dd className="text-[#1B3527] font-medium">{conf.dateAndTime}</dd>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
-                        <UserCheck className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                        <UserCheck className="w-4 h-4 text-[#7A5E25] shrink-0 mt-0.5" />
                         <div>
                           <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Convener</dt>
-                          <dd className="text-zinc-200 font-medium">{conf.convener}</dd>
+                          <dd className="text-[#1B3527] font-medium">{conf.convener}</dd>
                         </div>
                       </div>
                       <div className="flex items-start gap-3 sm:col-span-2">
-                        <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                        <MapPin className="w-4 h-4 text-[#7A5E25] shrink-0 mt-0.5" />
                         <div>
                           <dt className="text-[11px] uppercase tracking-wider text-zinc-500">
                             {conf.venueLabel ?? 'Venue'}
                           </dt>
-                          <dd className="text-zinc-200 font-medium">{conf.venue}</dd>
+                          <dd className="text-[#1B3527] font-medium">{conf.venue}</dd>
                         </div>
                       </div>
                       {conf.admission && (
                         <div className="flex items-start gap-3 sm:col-span-2">
-                          <Ticket className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                          <Ticket className="w-4 h-4 text-[#7A5E25] shrink-0 mt-0.5" />
                           <div>
                             <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Admission</dt>
-                            <dd className="text-zinc-200 font-medium">{conf.admission}</dd>
+                            <dd className="text-[#1B3527] font-medium">{conf.admission}</dd>
                           </div>
                         </div>
                       )}
                       {conf.contactPhone && (
                         <div className="flex items-start gap-3 sm:col-span-2">
-                          <Phone className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                          <Phone className="w-4 h-4 text-[#7A5E25] shrink-0 mt-0.5" />
                           <div>
                             <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Sponsorship & Enquiries</dt>
                             <dd>
                               <a
                                 href={conf.contactHref}
-                                className="text-zinc-200 hover:text-[#D4AF37] font-medium transition-colors"
+                                className="text-[#1B3527] hover:text-[#7A5E25] font-medium transition-colors"
                               >
                                 {conf.contactPhone}
                               </a>
@@ -412,17 +412,17 @@ export default function BankOfAWoman() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         {conf.speakers && conf.speakers.length > 0 && (
                           <div className="space-y-2.5">
-                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
-                              <Mic2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B3527]">
+                              <Mic2 className="w-3.5 h-3.5 text-[#7A5E25]" />
                               {conf.speakersLabel ?? 'Speakers'} ({conf.speakers.length})
                             </div>
                             <ul className="space-y-1.5">
                               {conf.speakers.map((speaker) => (
                                 <li
                                   key={`${conf.id}-speaker-${speaker}`}
-                                  className="text-sm text-zinc-300 flex items-center gap-2"
+                                  className="text-sm text-zinc-700 flex items-center gap-2"
                                 >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#7A5E25] shrink-0" />
                                   {speaker}
                                 </li>
                               ))}
@@ -431,17 +431,17 @@ export default function BankOfAWoman() {
                         )}
                         {conf.panelists && conf.panelists.length > 0 && (
                           <div className="space-y-2.5">
-                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
-                              <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B3527]">
+                              <Users className="w-3.5 h-3.5 text-[#7A5E25]" />
                               Panelists ({conf.panelists.length})
                             </div>
                             <ul className="space-y-1.5">
                               {conf.panelists.map((panelist) => (
                                 <li
                                   key={`${conf.id}-panelist-${panelist}`}
-                                  className="text-sm text-zinc-300 flex items-center gap-2"
+                                  className="text-sm text-zinc-700 flex items-center gap-2"
                                 >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/70 shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#B69A5A] shrink-0" />
                                   {panelist}
                                 </li>
                               ))}
@@ -450,17 +450,17 @@ export default function BankOfAWoman() {
                         )}
                         {conf.featuredTopics && conf.featuredTopics.length > 0 && (
                           <div className="space-y-2.5">
-                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
-                              <BookOpen className="w-3.5 h-3.5 text-[#D4AF37]" />
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1B3527]">
+                              <BookOpen className="w-3.5 h-3.5 text-[#7A5E25]" />
                               Featured Topics ({conf.featuredTopics.length})
                             </div>
                             <ul className="space-y-1.5">
                               {conf.featuredTopics.map((topic) => (
                                 <li
                                   key={`${conf.id}-topic-${topic}`}
-                                  className="text-sm text-zinc-300 flex items-center gap-2"
+                                  className="text-sm text-zinc-700 flex items-center gap-2"
                                 >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/70 shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#B69A5A] shrink-0" />
                                   {topic}
                                 </li>
                               ))}
@@ -470,18 +470,18 @@ export default function BankOfAWoman() {
                       </div>
                     )}
 
-                    {/* Actions */}
+                      {/* Actions */}
                     <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Link
                         to={`/work-with-peace?pathway=B.A.N.K.+of+A+Woman+Partnerships&programme=${encodeURIComponent(conf.title)}#enquiry-form`}
-                        className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-sm font-bold transition-colors inline-flex items-center gap-2"
+                        className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] px-6 py-3 rounded-xl text-sm font-bold transition-colors inline-flex items-center gap-2 shadow-md"
                       >
                         Partner for Future Editions <ArrowRight className="w-4 h-4" />
                       </Link>
                       <button
                         type="button"
                         onClick={() => setActiveFlyer(conf)}
-                        className="border border-white/15 hover:border-[#D4AF37]/60 text-zinc-200 hover:text-white px-5 py-3 rounded-xl text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                        className="border border-[#1B3527]/20 hover:border-[#7A5E25] text-[#1B3527] hover:bg-[#EEF1E8] px-5 py-3 rounded-xl text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
                       >
                         <Maximize2 className="w-4 h-4" />
                         View Flyer
@@ -493,9 +493,9 @@ export default function BankOfAWoman() {
             ))}
           </div>
 
-          <p className="text-center text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto">
+          <p className="text-center text-xs sm:text-sm text-zinc-600 max-w-2xl mx-auto">
             More past conferences and editions hosted by B.A.N.K. of A Woman will be added here. Want to sponsor or host the next edition?{' '}
-            <Link to="/work-with-peace" className="text-[#D4AF37] hover:underline font-medium">
+            <Link to="/work-with-peace" className="text-[#7A5E25] hover:underline font-semibold">
               Get in touch
             </Link>
             .
@@ -505,18 +505,18 @@ export default function BankOfAWoman() {
 
       {/* Sponsorship CTA */}
       <section id="partnerships" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
-        <div className="bg-[#18181B] text-white rounded-3xl p-12 text-center space-y-6 shadow-2xl border border-[#D4AF37]/30">
-          <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Sponsorship & Collaboration</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+        <div className="bg-[#EEF1E8] text-[#1B3527] rounded-3xl p-12 text-center space-y-6 shadow-xl border border-[#1B3527]/12">
+          <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Sponsorship & Collaboration</span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
             Partner With B.A.N.K. of A Woman
           </h2>
-          <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#4A554C] max-w-2xl mx-auto leading-relaxed">
             Join hands with us to scale our impact across grassroots communities, fund micro-grants, and train thousands more women.
           </p>
           <div className="pt-2">
             <Link 
               to="/work-with-peace" 
-              className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-8 py-3.5 rounded-xl text-sm font-bold shadow-xl transition-all inline-flex items-center gap-2"
+              className="bg-[#1B3527] hover:bg-[#244634] text-[#F8F7F0] px-8 py-3.5 rounded-xl text-sm font-bold shadow-lg transition-all inline-flex items-center gap-2"
             >
               Get Involved Today <ArrowRight className="w-4 h-4" />
             </Link>
@@ -530,25 +530,25 @@ export default function BankOfAWoman() {
           role="dialog"
           aria-modal="true"
           aria-label={`${activeFlyer.title} flyer`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B3527]/85 backdrop-blur-sm p-4 sm:p-6"
           onClick={() => setActiveFlyer(null)}
         >
           <div
             className="relative max-w-3xl w-full max-h-[90vh] flex flex-col items-center gap-3"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="w-full flex items-center justify-between gap-4 text-white">
+            <div className="w-full flex items-center justify-between gap-4 text-[#F8F7F0]">
               <span className="text-sm font-medium truncate">{activeFlyer.title}</span>
               <button
                 type="button"
                 onClick={() => setActiveFlyer(null)}
                 aria-label="Close flyer preview"
-                className="shrink-0 w-9 h-9 rounded-full bg-[#18181B] border border-white/20 hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center transition-colors cursor-pointer"
+                className="shrink-0 w-9 h-9 rounded-full bg-[#1B3527] border border-[#B69A5A]/40 hover:border-[#B69A5A] hover:text-[#B69A5A] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="w-full max-h-[80vh] overflow-auto rounded-2xl border border-white/15 bg-[#18181B]">
+            <div className="w-full max-h-[80vh] overflow-auto rounded-2xl border border-[#B69A5A]/30 bg-white">
               <img
                 src={activeFlyer.flyerSrc}
                 alt={activeFlyer.flyerAlt}
