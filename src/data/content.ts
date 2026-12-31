@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     id: 'greenhouse-expansion-abia',
     title: 'High-Tech Greenhouse Vegetable Expansion',
     category: 'Greenhouse Projects',
-    location: 'Abia State, Nigeria',
+    location: 'Uyo, Nigeria',
     overview: 'Designed and superintended a multi-span greenhouse complex optimized for high-yield bell pepper and tomato production under controlled microclimates.',
     challenge: 'High incidence of soil-borne pathogens and unpredictable rainfall patterns causing heavy post-harvest losses and depressed yields during wet seasons.',
     technicalApproach: 'Implemented automated drip fertigation systems, coco-coir soilless substrates, and strict Integrated Pest Management (IPM) protocols combined with climate-smart shading.',
@@ -142,26 +142,6 @@ export const PROJECTS: Project[] = [
     ],
     image: `${import.meta.env.BASE_URL}assets/aistudio/p10_b9459363.jfif`,
     imagePosition: 'object-[center_40%]'
-  },
-  {
-    id: 'bank-of-a-woman-initiative',
-    title: 'B.A.N.K. of A Woman Financial Literacy & Empowerment',
-    category: 'Impact Projects',
-    location: 'Community Grassroots, Nigeria',
-    overview: 'Empowering grassroots women and female micro-entrepreneurs with financial literacy, cooperative savings models, and agricultural value-addition skills.',
-    challenge: 'Financial exclusion and limited access to capital for rural women leading to perpetual subsistence poverty.',
-    technicalApproach: 'Establishing community-based financial literacy circles, micro-enterprise bookkeeping training, and value addition workshops (cassava, plantain, and vegetable processing).',
-    workUndertaken: [
-      'Trained 1,000+ women in foundational money management and credit utilization.',
-      'Facilitated cooperative clusters for bulk input purchase and collective marketing.',
-      'Provided direct mentorship on home-based agro-processing businesses.'
-    ],
-    results: [
-      'Over 1,000 females successfully graduated from empowerment tracks.',
-      'Facilitated N20M+ in cooperative savings and micro-credit disbursements.',
-      'Sparked 140+ sustainable community micro-enterprises.'
-    ],
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1000'
   }
 ];
 

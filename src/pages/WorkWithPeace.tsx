@@ -8,6 +8,9 @@ export default function WorkWithPeace() {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
+    whatsapp: '',
+    city: '',
+    country: '',
     organization: '',
     engagementType: 'Agronomic Consulting',
     message: '',
@@ -150,6 +153,42 @@ export default function WorkWithPeace() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="e.g. amina@company.com"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">WhatsApp Contact *</label>
+                  <input 
+                    type="tel"
+                    required
+                    value={formData.whatsapp}
+                    onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                    placeholder="e.g. +234 800 000 0000"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">City *</label>
+                  <input 
+                    type="text"
+                    required
+                    value={formData.city}
+                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                    placeholder="e.g. Uyo"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Country *</label>
+                  <input 
+                    type="text"
+                    required
+                    value={formData.country}
+                    onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                    placeholder="e.g. Nigeria"
                     className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
                   />
                 </div>

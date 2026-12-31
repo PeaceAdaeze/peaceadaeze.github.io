@@ -279,7 +279,7 @@ export default function Home() {
               <div className="p-6 space-y-4">
                 <h3 className="font-serif text-xl font-bold text-[#1E201E]">B.A.N.K. of A Woman</h3>
                 <p className="text-xs text-zinc-600">
-                  Empowering over 1,000+ women and girls through financial literacy, leadership development, cooperative savings models, and agro-processing micro-grants.
+                  Raising purposeful, confident, and value-driven women and young people through leadership development, school outreaches, prayer communities, and purpose-focused conferences.
                 </p>
                 <Link to="/bank-of-a-woman" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E201E] hover:text-[#B69A5A] transition-colors pt-2">
                   Discover B.A.N.K. Initiative <ArrowRight className="w-4 h-4" />

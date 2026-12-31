@@ -6,17 +6,18 @@ import { PROJECTS, Project } from '../data/content';
 export default function Portfolio() {
   const [searchParams] = useSearchParams();
   const initialCategory = searchParams.get('cat') || 'All';
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
-
   const categories = [
     'All',
     'Greenhouse Projects',
     'Agricultural Projects',
     'Agribusiness Consulting',
-    'Training & Mentorship',
-    'Impact Projects'
+    'Training & Mentorship'
   ];
+
+  const [selectedCategory, setSelectedCategory] = useState(
+    categories.includes(initialCategory) ? initialCategory : 'All'
+  );
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const filteredProjects = selectedCategory === 'All' 
     ? PROJECTS 
@@ -36,7 +37,7 @@ export default function Portfolio() {
               Verified Agricultural & Consulting Portfolio
             </h1>
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-              Explore successful greenhouse developments, commercial farm restructurings, agripreneurship bootcamps, and grassroots women's empowerment initiatives.
+              Explore successful greenhouse developments, commercial farm restructurings, and agripreneurship bootcamps.
             </p>
           </div>
         </div>

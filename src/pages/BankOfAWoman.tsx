@@ -8,25 +8,30 @@ import {
   Ticket,
   UserCheck,
   Mic2,
+  BookOpen,
+  Phone,
   Maximize2,
   X,
 } from 'lucide-react';
-import { BANK_PROGRAMMES } from '../data/content';
-import AnimatedCounter from '../components/AnimatedCounter';
 
 interface BankConference {
   id: string;
   title: string;
   organizer: string;
   editionLabel: string;
-  theme: string;
+  theme?: string;
   dateAndTime: string;
+  venueLabel?: string;
   venue: string;
   convener: string;
-  admission: string;
+  admission?: string;
   summary: string[];
-  speakers: string[];
-  panelists: string[];
+  speakersLabel?: string;
+  speakers?: string[];
+  panelists?: string[];
+  featuredTopics?: string[];
+  contactPhone?: string;
+  contactHref?: string;
   flyerSrc: string;
   flyerAlt: string;
 }
@@ -62,6 +67,54 @@ const PAST_CONFERENCES: BankConference[] = [
     ],
     flyerSrc: `${import.meta.env.BASE_URL}assets/aistudio/FB_IMG_1798663169854_ed4cbfa2.jpg`,
     flyerAlt: 'KALON Conference flyer — Attaining Greatness Through Purpose, 10th August 2024 at Alvan Ikoku Federal University of Education, Owerri',
+  },
+  {
+    id: 'her-business-experience-summit-2024',
+    title: 'HER Business Experience Summit 1.0',
+    organizer: 'B.A.N.K. of A Woman (Becoming A Noble Kalon)',
+    editionLabel: 'Past Edition · June 2024',
+    dateAndTime: '15th (Sat) – 16th (Sun.) June 2024 · 8PM Daily',
+    venueLabel: 'Platform',
+    venue: '@B.A.N.K. of A Woman WhatsApp Community',
+    convener: 'Miss. Anyaeriuba Peace Adaeze',
+    summary: [
+      'Hosted across two evening sessions on June 15–16, 2024, HER Business Experience Summit 1.0 brought aspiring and growing women entrepreneurs together inside the B.A.N.K. of A Woman WhatsApp Community.',
+      'With three guest speakers sharing hands-on insight, the summit walked participants through the building blocks of launching and managing a sustainable business—from generating and discovering business ideas to finance, record keeping, etiquette, marketing, and content creation.',
+    ],
+    speakersLabel: 'Guest Speakers',
+    speakers: [
+      'Miss. Jane Chukwu',
+      'Miss. Chisom Anayo',
+      'Miss. Sarah Ezekwem',
+    ],
+    featuredTopics: [
+      'Generating Business Ideas',
+      'Discovery of Business Ideas',
+      'Business Management and Etiquettes',
+      'Business Finance and Record Keeping',
+      'Business Marketing and Content Creation',
+    ],
+    flyerSrc: `${import.meta.env.BASE_URL}assets/aistudio/bankofwonam1_afba26bf.jpg`,
+    flyerAlt: 'HER Business Experience Summit 1.0 flyer — 15th to 16th June 2024, 8PM daily on @B.A.N.K. of A Woman WhatsApp Community',
+  },
+  {
+    id: 'owerri-female-secondary-school-tour',
+    title: 'Owerri Female Secondary School Tour',
+    organizer: 'Powered by B.A.N.K. of A Woman',
+    editionLabel: 'School Outreach Tour',
+    theme: 'A purposeful visit to 14 Secondary Schools in Owerri',
+    dateAndTime: '17th Sept. – 20th Oct.',
+    venueLabel: 'Location & Reach',
+    venue: '14 Secondary Schools in Owerri',
+    convener: 'Miss Anyaeriuba Peace A.',
+    contactPhone: '08140437356',
+    contactHref: 'tel:+2348140437356',
+    summary: [
+      'A purposeful outreach tour taking empowerment, mentorship, and inspiring conversations directly to young girls across 14 secondary schools in Owerri.',
+      'Running from 17th September to 20th October and powered by B.A.N.K. of A Woman, the tour encourages secondary school girls to believe in themselves, recognize their worth, and become intentional about the futures they build.',
+    ],
+    flyerSrc: `${import.meta.env.BASE_URL}assets/aistudio/schoolvisit1_da65e9c1.jpg`,
+    flyerAlt: 'Owerri Female Secondary School Tour flyer — A purposeful visit to 14 Secondary Schools in Owerri, 17th Sept. to 20th Oct., powered by B.A.N.K. of A Woman',
   },
 ];
 
@@ -102,7 +155,7 @@ export default function BankOfAWoman() {
                 B.A.N.K. of A Woman — Empowering Females & Youth
               </h1>
               <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-                Founded by Peace Adaeze Anyaeriuba, B.A.N.K. of A Woman has successfully empowered over 1,000+ women and girls through financial literacy, leadership training, and agro-processing cooperative models.
+                Founded by Peace Adaeze Anyaeriuba, B.A.N.K. of a Woman Global Initiative (Becoming A Noble Kalon) raises purposeful, confident, and value-driven women and young people through leadership development, school outreaches, prayer communities, and purpose-driven gatherings.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
@@ -139,61 +192,90 @@ export default function BankOfAWoman() {
         </div>
       </section>
 
-      {/* Impact Stats Banner */}
-      <section className="bg-[#18181B] py-12 border-y border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="bg-[#121212] p-6 rounded-2xl shadow-2xl border border-white/10 space-y-1">
-              <span className="font-serif text-3xl font-bold text-[#D4AF37]">
-                <AnimatedCounter value="1,000+" />
-              </span>
-              <span className="text-xs text-zinc-400 uppercase tracking-wider block">Women & Youth Mentored</span>
-            </div>
-            <div className="bg-[#121212] p-6 rounded-2xl shadow-2xl border border-white/10 space-y-1">
-              <span className="font-serif text-3xl font-bold text-[#D4AF37]">
-                <AnimatedCounter value="12+" />
-              </span>
-              <span className="text-xs text-zinc-400 uppercase tracking-wider block">Agro-Processing Cooperatives</span>
-            </div>
-            <div className="bg-[#121212] p-6 rounded-2xl shadow-2xl border border-white/10 space-y-1">
-              <span className="font-serif text-3xl font-bold text-[#D4AF37]">
-                <AnimatedCounter value="N20M+" />
-              </span>
-              <span className="text-xs text-zinc-400 uppercase tracking-wider block">Cooperative Savings & Grants</span>
-            </div>
+      {/* About the Initiative */}
+      <section id="vision" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
+        <div className="bg-[#18181B] border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl space-y-10">
+          {/* Intro */}
+          <div className="space-y-4 text-center max-w-3xl mx-auto">
+            <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">
+              B.A.N.K. – Becoming A Noble Kalon
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+              B.A.N.K. of a Woman Global Initiative
+            </h2>
           </div>
-        </div>
-      </section>
 
-      {/* Programmes */}
-      <section id="programmes" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
-          <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Capacity Building</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-            Our Empowerment Programmes
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-400">
-            Equipping women with financial literacy, STEM in agriculture, and micro-enterprise resources.
-          </p>
-        </div>
+          <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed text-justify">
+            <p>
+              B.A.N.K. of a Woman Global Initiative is a platform committed to raising purposeful, confident, influential and value-driven women who understand their worth and are intentional about the impact they make.
+            </p>
+            <p>
+              We believe every woman has something valuable to offer, but sometimes all she needs is the right environment, guidance, encouragement and opportunity to become the woman she is capable of being.
+            </p>
+            <p>
+              Through our different programmes and initiatives, we create opportunities for women and young people to discover their potential, develop leadership skills, strengthen their spiritual lives, pursue excellence and become positive influences in their communities.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {BANK_PROGRAMMES.map((prog, idx) => (
-            <div key={idx} className="bg-[#18181B] rounded-2xl p-8 shadow-2xl border border-white/10 space-y-4 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="inline-block bg-[#121212] text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-full border border-[#D4AF37]/30">
-                  {prog.reach}
-                </div>
-                <h3 className="font-serif text-xl font-bold text-white">{prog.title}</h3>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{prog.description}</p>
-              </div>
-              <div className="pt-4 border-t border-white/10">
-                <Link to="/work-with-peace" className="text-xs font-semibold text-[#D4AF37] hover:underline flex items-center gap-1">
-                  Support This Initiative <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+          {/* Our Programmes and Initiatives */}
+          <div id="programmes" className="space-y-6 pt-8 border-t border-white/10 scroll-mt-28">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Our Programmes and Initiatives
+            </h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Kalon Conference</h4>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  A platform for learning, purpose fulfillment, personal development, greatness, empowerment and conversations that inspire women to grow into their potential.
+                </p>
+              </li>
+              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Congress of Elect Ladies</h4>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  A gathering and development platform for women in leadership and politics, focused on leadership growth, influence, responsibility and impact.
+                </p>
+              </li>
+              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Female Secondary School Tour</h4>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  An outreach initiative that takes empowerment, mentorship and inspiring conversations to girls in secondary schools, encouraging them to believe in themselves and become intentional about their future.
+                </p>
+              </li>
+              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2">
+                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Warrior Priestesses Network</h4>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  A prayer-focused community where women come together to pray, grow spiritually and strengthen their relationship with God.
+                </p>
+              </li>
+              <li className="bg-[#121212] border border-white/10 rounded-2xl p-6 space-y-2 md:col-span-2">
+                <h4 className="font-serif text-lg font-bold text-[#D4AF37]">Saving Stars Summit</h4>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  A platform created for students who struggle academically, particularly those who often find themselves at the bottom of their class. It encourages them to see beyond their current academic performance, recognise their abilities, rebuild their confidence and discover that their present position does not determine their future.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          {/* Our Impact */}
+          <div className="space-y-4 pt-8 border-t border-white/10">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Our Impact
+            </h3>
+            <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed text-justify">
+              <p>
+                Through these initiatives, B.A.N.K. is creating spaces where women and young people are encouraged to think differently about themselves and what they can become.
+              </p>
+              <p>
+                We are helping women find their voices, embrace leadership, strengthen their faith and become more intentional about their lives. We are also reaching young girls and students who may not always receive the encouragement or support they need to recognise their potential.
+              </p>
+              <p>
+                At B.A.N.K., we believe that a woman’s background, present circumstances or current limitations should not define the height she can reach.
+              </p>
             </div>
-          ))}
+            <blockquote className="mt-4 border-l-4 border-[#D4AF37] bg-[#121212] rounded-r-2xl px-6 py-4 text-sm sm:text-base font-medium text-white italic leading-relaxed">
+              We are not just inspiring women; we are creating platforms that help them grow, lead, serve and become a force for positive change.
+            </blockquote>
+          </div>
         </div>
       </section>
 
@@ -254,9 +336,11 @@ export default function BankOfAWoman() {
                       <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
                         {conf.title}
                       </h3>
-                      <p className="text-sm font-semibold text-[#D4AF37] tracking-wide">
-                        Theme: {conf.theme}
-                      </p>
+                      {conf.theme && (
+                        <p className="text-sm font-semibold text-[#D4AF37] tracking-wide">
+                          Theme: {conf.theme}
+                        </p>
+                      )}
                       <div className="space-y-3 pt-1">
                         {conf.summary.map((paragraph, index) => (
                           <p
@@ -288,56 +372,103 @@ export default function BankOfAWoman() {
                       <div className="flex items-start gap-3 sm:col-span-2">
                         <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                         <div>
-                          <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Venue</dt>
+                          <dt className="text-[11px] uppercase tracking-wider text-zinc-500">
+                            {conf.venueLabel ?? 'Venue'}
+                          </dt>
                           <dd className="text-zinc-200 font-medium">{conf.venue}</dd>
                         </div>
                       </div>
-                      <div className="flex items-start gap-3 sm:col-span-2">
-                        <Ticket className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-                        <div>
-                          <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Admission</dt>
-                          <dd className="text-zinc-200 font-medium">{conf.admission}</dd>
+                      {conf.admission && (
+                        <div className="flex items-start gap-3 sm:col-span-2">
+                          <Ticket className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                          <div>
+                            <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Admission</dt>
+                            <dd className="text-zinc-200 font-medium">{conf.admission}</dd>
+                          </div>
                         </div>
-                      </div>
+                      )}
+                      {conf.contactPhone && (
+                        <div className="flex items-start gap-3 sm:col-span-2">
+                          <Phone className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                          <div>
+                            <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Sponsorship & Enquiries</dt>
+                            <dd>
+                              <a
+                                href={conf.contactHref}
+                                className="text-zinc-200 hover:text-[#D4AF37] font-medium transition-colors"
+                              >
+                                {conf.contactPhone}
+                              </a>
+                            </dd>
+                          </div>
+                        </div>
+                      )}
                     </dl>
 
-                    {/* Speakers & Panelists Lineup */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <div className="space-y-2.5">
-                        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
-                          <Mic2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                          Speakers ({conf.speakers.length})
-                        </div>
-                        <ul className="space-y-1.5">
-                          {conf.speakers.map((speaker) => (
-                            <li
-                              key={`${conf.id}-speaker-${speaker}`}
-                              className="text-sm text-zinc-300 flex items-center gap-2"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
-                              {speaker}
-                            </li>
-                          ))}
-                        </ul>
+                    {/* Speakers, Panelists & Featured Topics */}
+                    {((conf.speakers && conf.speakers.length > 0) ||
+                      (conf.panelists && conf.panelists.length > 0) ||
+                      (conf.featuredTopics && conf.featuredTopics.length > 0)) && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        {conf.speakers && conf.speakers.length > 0 && (
+                          <div className="space-y-2.5">
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
+                              <Mic2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+                              {conf.speakersLabel ?? 'Speakers'} ({conf.speakers.length})
+                            </div>
+                            <ul className="space-y-1.5">
+                              {conf.speakers.map((speaker) => (
+                                <li
+                                  key={`${conf.id}-speaker-${speaker}`}
+                                  className="text-sm text-zinc-300 flex items-center gap-2"
+                                >
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
+                                  {speaker}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {conf.panelists && conf.panelists.length > 0 && (
+                          <div className="space-y-2.5">
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
+                              <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
+                              Panelists ({conf.panelists.length})
+                            </div>
+                            <ul className="space-y-1.5">
+                              {conf.panelists.map((panelist) => (
+                                <li
+                                  key={`${conf.id}-panelist-${panelist}`}
+                                  className="text-sm text-zinc-300 flex items-center gap-2"
+                                >
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/70 shrink-0" />
+                                  {panelist}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {conf.featuredTopics && conf.featuredTopics.length > 0 && (
+                          <div className="space-y-2.5">
+                            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
+                              <BookOpen className="w-3.5 h-3.5 text-[#D4AF37]" />
+                              Featured Topics ({conf.featuredTopics.length})
+                            </div>
+                            <ul className="space-y-1.5">
+                              {conf.featuredTopics.map((topic) => (
+                                <li
+                                  key={`${conf.id}-topic-${topic}`}
+                                  className="text-sm text-zinc-300 flex items-center gap-2"
+                                >
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/70 shrink-0" />
+                                  {topic}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </div>
-                      <div className="space-y-2.5">
-                        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
-                          <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
-                          Panelists ({conf.panelists.length})
-                        </div>
-                        <ul className="space-y-1.5">
-                          {conf.panelists.map((panelist) => (
-                            <li
-                              key={`${conf.id}-panelist-${panelist}`}
-                              className="text-sm text-zinc-300 flex items-center gap-2"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/70 shrink-0" />
-                              {panelist}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
+                    )}
 
                     {/* Actions */}
                     <div className="pt-2 flex flex-wrap items-center gap-3">

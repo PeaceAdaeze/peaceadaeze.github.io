@@ -139,7 +139,7 @@ export default function Footer() {
               <li><Link to="/work-with-peace" className="hover:text-white transition-colors font-semibold text-[#B69A5A]">Work With Peace</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">General Enquiries</Link></li>
               <li className="pt-2 text-[11px] text-zinc-500">
-                Lagos, Nigeria & Global Availability (Virtual & In-Person)
+                Nigeria & Global Availability (Virtual & In-Person)
               </li>
             </ul>
           </div>

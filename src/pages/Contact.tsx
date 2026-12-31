@@ -2,7 +2,15 @@ import { useState } from 'react';
 import { Mail, MapPin, Phone, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    whatsapp: '',
+    city: '',
+    country: '',
+    subject: '',
+    message: '',
+  });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -38,7 +46,7 @@ export default function Contact() {
             <div className="bg-[#18181B] text-white p-8 sm:p-10 rounded-3xl shadow-2xl space-y-6 border border-white/15">
               <h3 className="font-serif text-2xl font-bold text-[#D4AF37]">Office Information</h3>
               <p className="text-xs text-zinc-300 leading-relaxed">
-                Operating globally from Lagos, Nigeria with virtual and in-person consulting availability across Africa and international markets.
+                Operating globally from Nigeria with virtual and in-person consulting availability across Africa and international markets.
               </p>
 
               <div className="space-y-4 pt-4 border-t border-white/15">
@@ -46,7 +54,7 @@ export default function Contact() {
                   <MapPin className="w-5 h-5 text-[#D4AF37] shrink-0 mt-1" />
                   <div>
                     <strong className="block text-xs uppercase tracking-wider text-[#D4AF37]">Location</strong>
-                    <span className="text-xs text-white">Lagos State, Nigeria (Global Availability)</span>
+                    <span className="text-xs text-white">Nigeria (Global Availability)</span>
                   </div>
                 </div>
 
@@ -101,16 +109,54 @@ export default function Contact() {
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Email Address *</label>
-                    <input 
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. samuel@example.com"
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Email Address *</label>
+                      <input 
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="e.g. samuel@example.com"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">WhatsApp Contact *</label>
+                      <input 
+                        type="tel"
+                        required
+                        value={formData.whatsapp}
+                        onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                        placeholder="e.g. +234 800 000 0000"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">City *</label>
+                      <input 
+                        type="text"
+                        required
+                        value={formData.city}
+                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                        placeholder="e.g. Uyo"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Country *</label>
+                      <input 
+                        type="text"
+                        required
+                        value={formData.country}
+                        onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                        placeholder="e.g. Nigeria"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
                   </div>
 
                   <div className="space-y-2">
