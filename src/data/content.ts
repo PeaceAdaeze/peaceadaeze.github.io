@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
     results: [
       'Trained and mentored over 500+ farmers and agricultural students.',
       'Launched 24 viable youth-led agribusiness startups across West Africa.',
-      'Awarded $15,000 in aggregate micro-grants to outstanding trainees.'
+      'Awarded globally recognised certificates to trainees.'
     ],
     image: `${import.meta.env.BASE_URL}assets/aistudio/p10_b9459363.jfif`,
     imagePosition: 'object-[center_40%]'

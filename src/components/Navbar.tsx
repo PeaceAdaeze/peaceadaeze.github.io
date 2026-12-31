@@ -38,7 +38,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           
           {/* Brand Logo */}
-          <Link to="/" className="group">
+          <Link to="/" className="group shrink-0">
             <div>
               <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#1E201E] block">
                 PEACE ADAEZE
@@ -160,19 +160,19 @@ export default function Navbar() {
               Contact
             </Link>
 
-            {/* Standalone Download CV */}
+            {/* Standalone Download Executive CV */}
             <a
               href={cvUrl}
               download="Peace_Adaeze_Anyaeriuba_Executive_CV.pdf"
-              className="px-2 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-[#B69A5A] hover:text-[#1E201E] hover:bg-[#B69A5A]/10 transition-colors inline-flex items-center gap-1"
+              className="px-2 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 text-[#B69A5A] hover:text-[#1E201E] hover:bg-[#B69A5A]/10 transition-colors inline-flex items-center gap-1"
             >
-              <Download className="w-3.5 h-3.5 shrink-0" /> Download CV
+              <Download className="w-3.5 h-3.5 shrink-0" /> Download Executive CV
             </a>
 
           </nav>
 
           {/* Right CTA */}
-          <div className="hidden xl:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3 shrink-0">
             <Link 
               to="/work-with-peace" 
               className="bg-[#1E201E] text-[#F8F7F0] px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap shadow-lg hover:bg-[#1E201E]/90 transition-all transform hover:-translate-y-0.5 flex items-center gap-2 border border-[#B69A5A]/50"
@@ -274,7 +274,7 @@ export default function Navbar() {
               download="Peace_Adaeze_Anyaeriuba_Executive_CV.pdf"
               className="flex items-center gap-2 font-serif text-lg font-bold text-[#B69A5A] py-2 border-b border-[#1E201E]/10"
             >
-              <Download className="w-4 h-4" /> Download CV
+              <Download className="w-4 h-4" /> Download Executive CV
             </a>
 
             <div className="pt-2">
