@@ -438,6 +438,87 @@ async function startServer() {
     }
   });
 
+  app.post('/api/reply-enquiry', async (req: Request, res: Response) => {
+    const cleanField = (val: unknown, maxLen: number) =>
+      typeof val === 'string' ? val.trim().slice(0, maxLen) : '';
+
+    const recipientEmail = cleanField(req.body?.recipientEmail, 254).toLowerCase();
+    const recipientName = cleanField(req.body?.recipientName, 120).replace(/[\r\n]+/g, ' ');
+    const subject = cleanField(req.body?.subject, 200).replace(/[\r\n]+/g, ' ');
+    const message = cleanField(req.body?.message, 5000);
+
+    if (
+      !recipientEmail ||
+      !recipientName ||
+      !subject ||
+      !message ||
+      recipientEmail.length < 5 ||
+      !EMAIL_REGEX.test(recipientEmail)
+    ) {
+      res.status(400).json({ sent: false, error: 'Please provide valid recipient details and message.' });
+      return;
+    }
+
+    const apiKey = process.env.BREVO_API_KEY?.trim();
+    if (!apiKey) {
+      res.status(200).json({ sent: false, reason: 'not_configured', error: 'Email service (Brevo) API key not configured on server.' });
+      return;
+    }
+
+    const notifyTo = (process.env.NEWSLETTER_NOTIFY_EMAIL || DEFAULT_NOTIFY_EMAIL).trim();
+    const senderEmail = (process.env.BREVO_SENDER_EMAIL || notifyTo).trim();
+    const safeRecipientName = escapeHtml(recipientName);
+    const safeSubject = escapeHtml(subject);
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br />');
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+
+    try {
+      const brevoResponse = await fetch(BREVO_SMTP_URL, {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'content-type': 'application/json',
+          'api-key': apiKey,
+        },
+        body: JSON.stringify({
+          sender: { name: 'Peace Adaeze Office', email: senderEmail },
+          to: [{ email: recipientEmail, name: recipientName }],
+          replyTo: { email: notifyTo, name: 'Peace Adaeze' },
+          subject: subject,
+          textContent: `Dear ${recipientName},\n\n${message}\n\nWarm regards,\nPeace Adaeze\n(Senior Agronomist & Agribusiness Strategist)`,
+          htmlContent: `<div style="font-family:sans-serif;line-height:1.6;color:#18181b;">
+  <p style="margin:0 0 12px;">Dear ${safeRecipientName},</p>
+  <div style="padding:16px;background:#f8f7f0;border-left:4px solid #1b3527;border-radius:4px;margin-bottom:16px;">
+    ${safeMessage}
+  </div>
+  <p style="margin:0 0 4px;">Warm regards,</p>
+  <p style="margin:0;font-weight:bold;color:#1b3527;">Peace Adaeze</p>
+  <p style="margin:0;font-size:12px;color:#71717a;">Senior Agronomist &amp; Agribusiness Strategist</p>
+</div>`,
+        }),
+        signal: controller.signal,
+      });
+
+      if (!brevoResponse.ok) {
+        let errorMessage = '';
+        try {
+          const parsed = (await brevoResponse.json()) as { message?: unknown };
+          errorMessage = typeof parsed.message === 'string' ? parsed.message : '';
+        } catch {}
+        res.status(502).json({ sent: false, reason: 'provider_error', error: errorMessage || 'Failed to deliver email via Brevo.' });
+        return;
+      }
+
+      res.status(200).json({ sent: true });
+    } catch {
+      res.status(502).json({ sent: false, reason: 'network_error', error: 'Request timed out or failed.' });
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+
   if (!isProd) {
     const vite = await createViteServer({
       server: { middlewareMode: true },

@@ -152,6 +152,17 @@ export interface EngagementRequestItem {
   createdAtMs: number;
 }
 
+export interface EnquiryReplyItem {
+  id: string;
+  enquiryId: string;
+  recipientEmail: string;
+  recipientName: string;
+  subject: string;
+  message: string;
+  sentBy: string;
+  sentAtMs: number;
+}
+
 export type NewEngagementRequestInput = {
   fullName: string;
   email: string;
@@ -203,6 +214,8 @@ interface ContentContextValue {
   contactMessagesLoading: boolean;
   engagementRequests: EngagementRequestItem[];
   engagementRequestsLoading: boolean;
+  enquiryReplies: EnquiryReplyItem[];
+  enquiryRepliesLoading: boolean;
   liveProgrammes: UpcomingProgrammeItem[];
   liveProgrammesLoaded: boolean;
   adminProgrammes: UpcomingProgrammeItem[];
@@ -233,6 +246,15 @@ interface ContentContextValue {
   submitEngagementRequest: (input: NewEngagementRequestInput) => Promise<void>;
   fetchEngagementRequests: () => Promise<EngagementRequestItem[]>;
   deleteEngagementRequest: (requestId: string) => Promise<void>;
+  fetchEnquiryReplies: () => Promise<EnquiryReplyItem[]>;
+  saveEnquiryReply: (reply: {
+    enquiryId: string;
+    recipientEmail: string;
+    recipientName: string;
+    subject: string;
+    message: string;
+  }) => Promise<string>;
+  deleteEnquiryReply: (replyId: string) => Promise<void>;
   fetchAdminProgrammes: () => Promise<UpcomingProgrammeItem[]>;
   addUpcomingProgramme: (input: NewUpcomingProgrammeInput) => Promise<void>;
   updateUpcomingProgramme: (programmeId: string, input: NewUpcomingProgrammeInput) => Promise<void>;
@@ -332,6 +354,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [contactMessagesLoading, setContactMessagesLoading] = useState(false);
   const [engagementRequests, setEngagementRequests] = useState<EngagementRequestItem[]>([]);
   const [engagementRequestsLoading, setEngagementRequestsLoading] = useState(false);
+  const [enquiryReplies, setEnquiryReplies] = useState<EnquiryReplyItem[]>([]);
+  const [enquiryRepliesLoading, setEnquiryRepliesLoading] = useState(false);
   const [liveProgrammes, setLiveProgrammes] = useState<UpcomingProgrammeItem[]>([]);
   const [liveProgrammesLoaded, setLiveProgrammesLoaded] = useState(false);
   const [adminProgrammes, setAdminProgrammes] = useState<UpcomingProgrammeItem[]>([]);
@@ -356,6 +380,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
           setSubscribers([]);
           setContactMessages([]);
           setEngagementRequests([]);
+          setEnquiryReplies([]);
           setAdminProgrammes([]);
         }
       } else {
@@ -363,6 +388,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         setSubscribers([]);
         setContactMessages([]);
         setEngagementRequests([]);
+        setEnquiryReplies([]);
         setAdminProgrammes([]);
       }
       setAdminChecked(true);
@@ -1109,6 +1135,108 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const fetchEnquiryReplies = useCallback(async (): Promise<EnquiryReplyItem[]> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser || !currentUser.emailVerified) {
+      setEnquiryReplies([]);
+      return [];
+    }
+
+    setEnquiryRepliesLoading(true);
+    try {
+      const q = query(
+        collection(db, 'enquiry_replies'),
+        orderBy('sentAt', 'desc'),
+        limit(500),
+      );
+      const snapshot = await getDocs(q);
+      const loaded: EnquiryReplyItem[] = snapshot.docs.map((docSnap) => {
+        const data = docSnap.data();
+        const sentAtRaw = data.sentAt as { toMillis?: () => number } | number | string | undefined;
+        let sentAtMs = Date.now();
+        if (sentAtRaw && typeof sentAtRaw === 'object' && typeof sentAtRaw.toMillis === 'function') {
+          sentAtMs = sentAtRaw.toMillis();
+        } else if (typeof sentAtRaw === 'number' && Number.isFinite(sentAtRaw)) {
+          sentAtMs = sentAtRaw;
+        } else if (typeof sentAtRaw === 'string' && !Number.isNaN(Date.parse(sentAtRaw))) {
+          sentAtMs = Date.parse(sentAtRaw);
+        }
+        return {
+          id: docSnap.id,
+          enquiryId: String(data.enquiryId || ''),
+          recipientEmail: String(data.recipientEmail || '').trim().toLowerCase(),
+          recipientName: String(data.recipientName || ''),
+          subject: String(data.subject || ''),
+          message: String(data.message || ''),
+          sentBy: String(data.sentBy || ''),
+          sentAtMs,
+        };
+      });
+      setEnquiryReplies(loaded);
+      return loaded;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'enquiry_replies');
+    } finally {
+      setEnquiryRepliesLoading(false);
+    }
+  }, []);
+
+  const saveEnquiryReply = useCallback(
+    async (reply: {
+      enquiryId: string;
+      recipientEmail: string;
+      recipientName: string;
+      subject: string;
+      message: string;
+    }): Promise<string> => {
+      const currentUser = auth.currentUser;
+      if (!currentUser || !currentUser.emailVerified) {
+        throw new Error('Please sign in as the website owner first.');
+      }
+      const replyId = `rep_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const docPath = `enquiry_replies/${replyId}`;
+      try {
+        await setDoc(doc(db, 'enquiry_replies', replyId), {
+          enquiryId: reply.enquiryId.trim().slice(0, 128),
+          recipientEmail: reply.recipientEmail.trim().toLowerCase().slice(0, 254),
+          recipientName: reply.recipientName.trim().slice(0, 120),
+          subject: reply.subject.trim().slice(0, 200),
+          message: reply.message.trim().slice(0, 5000),
+          sentBy: currentUser.uid,
+          sentAt: serverTimestamp(),
+        });
+        const newItem: EnquiryReplyItem = {
+          id: replyId,
+          enquiryId: reply.enquiryId.trim(),
+          recipientEmail: reply.recipientEmail.trim().toLowerCase(),
+          recipientName: reply.recipientName.trim(),
+          subject: reply.subject.trim(),
+          message: reply.message.trim(),
+          sentBy: currentUser.uid,
+          sentAtMs: Date.now(),
+        };
+        setEnquiryReplies((prev) => [newItem, ...prev]);
+        return replyId;
+      } catch (err) {
+        handleFirestoreError(err, OperationType.CREATE, docPath);
+      }
+    },
+    [],
+  );
+
+  const deleteEnquiryReply = useCallback(async (replyId: string) => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) throw new Error('Please sign in as the website owner first.');
+
+    const path = `enquiry_replies/${replyId}`;
+    try {
+      await deleteDoc(doc(db, 'enquiry_replies', replyId));
+      setEnquiryReplies((prev) => prev.filter((r) => r.id !== replyId));
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, path);
+    }
+  }, []);
+
   const normalizeRegistrationUrl = (rawUrl?: string): string => {
     const trimmed = clampString(rawUrl || '', 500);
     if (!trimmed) return '';
@@ -1306,6 +1434,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         contactMessagesLoading,
         engagementRequests,
         engagementRequestsLoading,
+        enquiryReplies,
+        enquiryRepliesLoading,
         liveProgrammes,
         liveProgrammesLoaded,
         adminProgrammes,
@@ -1336,6 +1466,9 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         submitEngagementRequest,
         fetchEngagementRequests,
         deleteEngagementRequest,
+        fetchEnquiryReplies,
+        saveEnquiryReply,
+        deleteEnquiryReply,
         fetchAdminProgrammes,
         addUpcomingProgramme,
         updateUpcomingProgramme,

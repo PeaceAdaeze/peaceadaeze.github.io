@@ -30,11 +30,16 @@ import {
   Calendar,
   Radio,
   EyeOff,
+  Send,
+  CornerDownRight,
+  History,
 } from 'lucide-react';
 import {
   useContent,
   NewsletterSubscriberItem,
   UpcomingProgrammeItem,
+  EngagementRequestItem,
+  EnquiryReplyItem,
 } from '../context/ContentContext';
 import { Article, Book } from '../data/content';
 import { OWNER_EMAILS } from '../lib/firebase';
@@ -84,6 +89,8 @@ export default function Admin() {
     contactMessagesLoading,
     engagementRequests,
     engagementRequestsLoading,
+    enquiryReplies,
+    enquiryRepliesLoading,
     adminProgrammes,
     adminProgrammesLoading,
     loading,
@@ -106,6 +113,9 @@ export default function Admin() {
     deleteContactMessage,
     fetchEngagementRequests,
     deleteEngagementRequest,
+    fetchEnquiryReplies,
+    saveEnquiryReply,
+    deleteEnquiryReply,
     fetchAdminProgrammes,
     addUpcomingProgramme,
     updateUpcomingProgramme,
@@ -176,6 +186,93 @@ export default function Admin() {
   const [confirmDeleteEnquiryId, setConfirmDeleteEnquiryId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  // Reply modal state
+  const [replyingEnquiry, setReplyingEnquiry] = useState<EngagementRequestItem | null>(null);
+  const [replySubject, setReplySubject] = useState('');
+  const [replyMessage, setReplyMessage] = useState('');
+  const [replySubmitting, setReplySubmitting] = useState(false);
+
+  const openReplyModal = (req: EngagementRequestItem) => {
+    setReplyingEnquiry(req);
+    setReplySubject(`Re: ${req.engagementType} Enquiry — Peace Adaeze Office`);
+    setReplyMessage(`Dear ${req.fullName},\n\nThank you for reaching out regarding your ${req.engagementType} enquiry. We have reviewed your request and would love to connect further.\n\nWarm regards,\nPeace Adaeze Office`);
+    setStatusMessage(null);
+  };
+
+  const handleSendReply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!replyingEnquiry || replySubmitting) return;
+
+    setReplySubmitting(true);
+    setStatusMessage(null);
+    try {
+      const response = await fetch('/api/reply-enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recipientEmail: replyingEnquiry.email,
+          recipientName: replyingEnquiry.fullName,
+          subject: replySubject,
+          message: replyMessage,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.sent) {
+        throw new Error(data.error || 'Failed to send email reply.');
+      }
+
+      // Persist sent reply record to Firestore
+      try {
+        await saveEnquiryReply({
+          enquiryId: replyingEnquiry.id,
+          recipientEmail: replyingEnquiry.email,
+          recipientName: replyingEnquiry.fullName,
+          subject: replySubject,
+          message: replyMessage,
+        });
+      } catch (saveErr) {
+        console.warn('Reply sent via email but failed to save record in Firestore:', saveErr);
+      }
+
+      setStatusMessage({
+        type: 'success',
+        text: `Reply successfully delivered to ${replyingEnquiry.email} and saved to your response history!`,
+      });
+      setReplyingEnquiry(null);
+      setReplyMessage('');
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Could not send reply. Please try again.',
+      });
+    } finally {
+      setReplySubmitting(false);
+    }
+  };
+
+  const [confirmDeleteReplyId, setConfirmDeleteReplyId] = useState<string | null>(null);
+
+  const handleDeleteReply = async (replyId: string) => {
+    setDeletingId(replyId);
+    setStatusMessage(null);
+    try {
+      await deleteEnquiryReply(replyId);
+      setStatusMessage({
+        type: 'success',
+        text: 'Sent reply log removed.',
+      });
+      setConfirmDeleteReplyId(null);
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Could not remove reply record.',
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const resetBookForm = () => {
     setEditingBookId(null);
@@ -304,6 +401,9 @@ export default function Admin() {
     fetchEngagementRequests().catch((err) => {
       console.warn('Unable to load engagement requests:', err);
     });
+    fetchEnquiryReplies().catch((err) => {
+      console.warn('Unable to load enquiry replies:', err);
+    });
     fetchAdminProgrammes().catch((err) => {
       console.warn('Unable to load upcoming programmes:', err);
     });
@@ -314,6 +414,7 @@ export default function Admin() {
     fetchSubscribers,
     fetchContactMessages,
     fetchEngagementRequests,
+    fetchEnquiryReplies,
     fetchAdminProgrammes,
   ]);
 
@@ -625,7 +726,7 @@ export default function Admin() {
   const handleRefreshEnquiries = async () => {
     setStatusMessage(null);
     try {
-      await fetchEngagementRequests();
+      await Promise.all([fetchEngagementRequests(), fetchEnquiryReplies()]);
     } catch (err) {
       setStatusMessage({
         type: 'error',
@@ -1969,91 +2070,169 @@ export default function Admin() {
               </div>
             ) : (
               <div className="space-y-4">
-                {engagementRequests.map((req) => (
-                  <div
-                    key={req.id}
-                    className="bg-white border border-[#1B3527]/10 rounded-2xl p-6 space-y-4 shadow-xl"
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                      <div className="space-y-1.5 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-600">
-                          <span className="bg-[#B69A5A] text-[#1B3527] font-bold px-2.5 py-0.5 rounded-md">
-                            {req.engagementType}
-                          </span>
-                          <span>•</span>
-                          <span>{formatCommentDate(req.createdAtMs)}</span>
-                          {req.organization && (
-                            <>
-                              <span>•</span>
-                              <span className="inline-flex items-center gap-1 text-[#1B3527] font-medium">
-                                <Building2 className="w-3 h-3 text-[#7A5E25]" />
-                                {req.organization}
+                {engagementRequests.map((req) => {
+                  const reqReplies = enquiryReplies.filter((r) => r.enquiryId === req.id);
+                  return (
+                    <div
+                      key={req.id}
+                      className="bg-white border border-[#1B3527]/10 rounded-2xl p-6 space-y-4 shadow-xl"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div className="space-y-1.5 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-600">
+                            <span className="bg-[#B69A5A] text-[#1B3527] font-bold px-2.5 py-0.5 rounded-md">
+                              {req.engagementType}
+                            </span>
+                            {reqReplies.length > 0 ? (
+                              <span className="bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold px-2 py-0.5 rounded-md text-[11px] inline-flex items-center gap-1">
+                                <CheckCircle2 className="w-3 h-3 text-emerald-700" />
+                                Replied ({reqReplies.length})
                               </span>
-                            </>
-                          )}
+                            ) : (
+                              <span className="bg-amber-50 text-amber-800 border border-amber-200 font-medium px-2 py-0.5 rounded-md text-[11px]">
+                                Awaiting Reply
+                              </span>
+                            )}
+                            <span>•</span>
+                            <span>{formatCommentDate(req.createdAtMs)}</span>
+                            {req.organization && (
+                              <>
+                                <span>•</span>
+                                <span className="inline-flex items-center gap-1 text-[#1B3527] font-medium">
+                                  <Building2 className="w-3 h-3 text-[#7A5E25]" />
+                                  {req.organization}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                          <h3 className="font-serif text-lg font-bold text-[#1B3527]">{req.fullName}</h3>
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-700 pt-1">
+                            <a
+                              href={`mailto:${req.email}`}
+                              className="inline-flex items-center gap-1.5 text-[#7A5E25] hover:underline break-all"
+                            >
+                              <Mail className="w-3.5 h-3.5 shrink-0" />
+                              {req.email}
+                            </a>
+                            <span className="inline-flex items-center gap-1.5 text-zinc-700">
+                              <Phone className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
+                              {req.whatsapp}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-zinc-700">
+                              <MapPin className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
+                              {req.city}, {req.country}
+                            </span>
+                          </div>
                         </div>
-                        <h3 className="font-serif text-lg font-bold text-[#1B3527]">{req.fullName}</h3>
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-700 pt-1">
-                          <a
-                            href={`mailto:${req.email}`}
-                            className="inline-flex items-center gap-1.5 text-[#7A5E25] hover:underline break-all"
-                          >
-                            <Mail className="w-3.5 h-3.5 shrink-0" />
-                            {req.email}
-                          </a>
-                          <span className="inline-flex items-center gap-1.5 text-zinc-700">
-                            <Phone className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
-                            {req.whatsapp}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 text-zinc-700">
-                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#7A5E25]" />
-                            {req.city}, {req.country}
-                          </span>
-                        </div>
-                      </div>
 
-                      <div className="flex items-center gap-2 shrink-0 self-end sm:self-start">
-                        <a
-                          href={`mailto:${req.email}?subject=${encodeURIComponent(`Re: ${req.engagementType} Enquiry`)}`}
-                          className="bg-[#B69A5A]/15 hover:bg-[#B69A5A]/25 text-[#7A5E25] border border-[#B69A5A]/40 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
-                        >
-                          <Mail className="w-3.5 h-3.5" /> Reply
-                        </a>
-                        {confirmDeleteEnquiryId === req.id ? (
-                          <>
-                            <button
-                              type="button"
-                              disabled={deletingId === req.id}
-                              onClick={() => handleDeleteEnquiry(req.id)}
-                              className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
-                            >
-                              {deletingId === req.id ? 'Removing...' : 'Confirm'}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteEnquiryId(null)}
-                              className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
-                            >
-                              Cancel
-                            </button>
-                          </>
-                        ) : (
+                        <div className="flex items-center gap-2 shrink-0 self-end sm:self-start">
                           <button
                             type="button"
-                            onClick={() => setConfirmDeleteEnquiryId(req.id)}
-                            className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            onClick={() => openReplyModal(req)}
+                            className="bg-[#B69A5A]/15 hover:bg-[#B69A5A]/25 text-[#7A5E25] border border-[#B69A5A]/40 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           >
-                            <Trash2 className="w-3.5 h-3.5" /> Remove
+                            <Mail className="w-3.5 h-3.5" /> {reqReplies.length > 0 ? 'Reply Again' : 'Reply'}
                           </button>
-                        )}
+                          {confirmDeleteEnquiryId === req.id ? (
+                            <>
+                              <button
+                                type="button"
+                                disabled={deletingId === req.id}
+                                onClick={() => handleDeleteEnquiry(req.id)}
+                                className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+                              >
+                                {deletingId === req.id ? 'Removing...' : 'Confirm'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteEnquiryId(null)}
+                                className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] border border-[#1B3527]/15 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteEnquiryId(req.id)}
+                              className="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" /> Remove
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-xl p-4 text-sm text-[#252A25] leading-relaxed whitespace-pre-line break-words">
-                      {req.details}
+                      <div className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-xl p-4 text-sm text-[#252A25] leading-relaxed whitespace-pre-line break-words">
+                        {req.details}
+                      </div>
+
+                      {/* Display Responses to Sent Mail */}
+                      {reqReplies.length > 0 && (
+                        <div className="pt-3 border-t border-[#1B3527]/10 space-y-3">
+                          <div className="flex items-center gap-2 text-xs font-bold text-[#1B3527]">
+                            <CornerDownRight className="w-4 h-4 text-[#7A5E25]" />
+                            <span>Your Sent Responses ({reqReplies.length})</span>
+                          </div>
+                          <div className="space-y-3 pl-2 sm:pl-4 border-l-2 border-[#B69A5A]/50">
+                            {reqReplies.map((reply) => (
+                              <div
+                                key={reply.id}
+                                className="bg-[#EEF1E8]/70 border border-[#1B3527]/12 rounded-xl p-4 space-y-2 text-xs"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-zinc-600 border-b border-[#1B3527]/10 pb-2">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="font-bold text-[#1B3527]">
+                                      To: {reply.recipientName} ({reply.recipientEmail})
+                                    </span>
+                                    <span>•</span>
+                                    <span className="text-zinc-500">{formatCommentDate(reply.sentAtMs)}</span>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    {confirmDeleteReplyId === reply.id ? (
+                                      <>
+                                        <button
+                                          type="button"
+                                          disabled={deletingId === reply.id}
+                                          onClick={() => handleDeleteReply(reply.id)}
+                                          className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-[11px] font-bold px-2 py-1 rounded-lg transition-colors cursor-pointer"
+                                        >
+                                          {deletingId === reply.id ? 'Removing...' : 'Confirm'}
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => setConfirmDeleteReplyId(null)}
+                                          className="bg-[#F8F7F0] hover:bg-[#1B3527]/10 text-[#1B3527] text-[11px] font-medium px-2 py-1 rounded-lg transition-colors cursor-pointer"
+                                        >
+                                          Cancel
+                                        </button>
+                                      </>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        onClick={() => setConfirmDeleteReplyId(reply.id)}
+                                        className="text-red-600 hover:text-red-700 hover:underline text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                                        title="Remove this response record"
+                                      >
+                                        <Trash2 className="w-3 h-3" /> Remove Log
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+                                <div className="font-semibold text-[#1B3527]">
+                                  Subject: <span className="font-normal text-zinc-800">{reply.subject}</span>
+                                </div>
+                                <div className="text-[#252A25] whitespace-pre-line leading-relaxed bg-white/80 p-3 rounded-lg border border-[#1B3527]/10">
+                                  {reply.message}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -2422,6 +2601,108 @@ export default function Admin() {
           </div>
         )}
       </div>
+
+      {/* Reply Modal */}
+      {replyingEnquiry && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border border-[#1B3527]/15 space-y-6 text-[#252A25]">
+            <div className="space-y-1">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#7A5E25]">Direct Email Reply</span>
+              <h3 className="font-serif text-2xl font-bold text-[#1B3527]">Reply to {replyingEnquiry.fullName}</h3>
+              <p className="text-xs text-zinc-600">
+                This reply will be delivered directly to <strong className="text-[#1B3527]">{replyingEnquiry.email}</strong> via Peace’s official office mail service.
+              </p>
+            </div>
+
+            {/* Previous Responses for this Enquiry */}
+            {(() => {
+              const previous = enquiryReplies.filter((r) => r.enquiryId === replyingEnquiry.id);
+              if (previous.length === 0) return null;
+              return (
+                <div className="bg-[#EEF1E8] border border-[#1B3527]/15 rounded-xl p-3.5 space-y-2 text-xs">
+                  <div className="flex items-center gap-1.5 font-bold text-[#1B3527]">
+                    <History className="w-3.5 h-3.5 text-[#7A5E25]" />
+                    <span>Past Responses Sent ({previous.length})</span>
+                  </div>
+                  <div className="max-h-36 overflow-y-auto space-y-2 pr-1">
+                    {previous.map((r) => (
+                      <div key={r.id} className="bg-white p-2.5 rounded-lg border border-[#1B3527]/10 text-[11px] space-y-1">
+                        <div className="flex items-center justify-between text-zinc-500 text-[10px]">
+                          <span>{formatCommentDate(r.sentAtMs)}</span>
+                          <span className="font-semibold text-[#1B3527] truncate max-w-[200px]">{r.subject}</span>
+                        </div>
+                        <div className="text-zinc-700 whitespace-pre-line line-clamp-3">
+                          {r.message}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
+            <form onSubmit={handleSendReply} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Recipient Email</label>
+                <input 
+                  type="email" 
+                  disabled 
+                  value={replyingEnquiry.email}
+                  className="w-full bg-zinc-100 text-zinc-700 px-4 py-2.5 rounded-xl text-xs font-medium border border-zinc-200"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Subject *</label>
+                <input 
+                  type="text" 
+                  required 
+                  value={replySubject}
+                  onChange={(e) => setReplySubject(e.target.value)}
+                  className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-2.5 rounded-xl text-xs border border-[#1B3527]/20 focus:outline-none focus:border-[#7A5E25]"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1B3527]/80">Message *</label>
+                <textarea 
+                  required 
+                  rows={6}
+                  value={replyMessage}
+                  onChange={(e) => setReplyMessage(e.target.value)}
+                  className="w-full bg-[#F8F7F0] text-[#1B3527] px-4 py-3 rounded-xl text-xs border border-[#1B3527]/20 focus:outline-none focus:border-[#7A5E25] leading-relaxed"
+                ></textarea>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  disabled={replySubmitting}
+                  onClick={() => setReplyingEnquiry(null)}
+                  className="bg-[#F8F7F0] hover:bg-zinc-200 text-[#1B3527] px-5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={replySubmitting}
+                  className="bg-[#1B3527] hover:bg-[#244634] disabled:opacity-60 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-2 shadow-lg cursor-pointer"
+                >
+                  {replySubmitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Sending Reply...
+                    </>
+                  ) : (
+                    <>
+                      Send Reply <ArrowRight className="w-3.5 h-3.5 text-[#B69A5A]" />
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

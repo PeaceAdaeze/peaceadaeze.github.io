@@ -516,6 +516,58 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "EnquiryReply": {
+      "title": "EnquiryReply",
+      "description": "A response email sent by the website owner to an engagement enquiry sender. Strictly readable and writable only by verified website owners.",
+      "type": "object",
+      "properties": {
+        "enquiryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "ID of the associated engagement request document."
+        },
+        "recipientEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Email address of the enquiry sender who received the reply."
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name of the recipient."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Subject of the sent reply."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "description": "Body text of the sent reply."
+        },
+        "sentBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owner who sent the reply."
+        },
+        "sentAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the reply was sent."
+        }
+      },
+      "required": ["enquiryId", "recipientEmail", "recipientName", "subject", "message", "sentBy", "sentAt"]
     }
   },
   "firestore": {
@@ -546,6 +598,10 @@
     "/upcoming_programmes/{programmeId}": {
       "schema": { "$ref": "#/entities/UpcomingProgramme" },
       "description": "Upcoming programme announcements and fliers; only live programmes are publicly readable, all management restricted to verified owners."
+    },
+    "/enquiry_replies/{replyId}": {
+      "schema": { "$ref": "#/entities/EnquiryReply" },
+      "description": "Log of email replies sent to engagement enquiries; readable, creatable, and deletable only by verified owners."
     },
     "/site_meta/{metaId}": {
       "schema": { "$ref": "#/entities/CatalogMeta" },

@@ -188,6 +188,24 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidEnquiryReply(data) {
+      return data.keys().hasAll([
+          'enquiryId', 'recipientEmail', 'recipientName', 'subject', 'message', 'sentBy', 'sentAt'
+        ])
+        && data.keys().hasOnly([
+          'enquiryId', 'recipientEmail', 'recipientName', 'subject', 'message', 'sentBy', 'sentAt'
+        ])
+        && data.enquiryId is string && data.enquiryId.size() >= 1 && data.enquiryId.size() <= 128
+        && data.recipientEmail is string && data.recipientEmail.size() >= 5 && data.recipientEmail.size() <= 254
+        && data.recipientEmail.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 120
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 5000
+        && data.sentBy is string && data.sentBy.size() >= 1 && data.sentBy.size() <= 128
+        && data.sentBy.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.sentAt is timestamp;
+    }
+
     // Books Collection (Publicly readable portfolio catalog; Admin-only writes)
     match /books/{bookId} {
       allow get: if isValidId(bookId);
@@ -326,6 +344,25 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isVerifiedAuth()
         && isValidId(requestId)
+        && hasAdminAccess();
+    }
+
+    // Enquiry Replies Collection (Owner-only sent response audit log)
+    match /enquiry_replies/{replyId} {
+      allow get: if isVerifiedAuth()
+        && isValidId(replyId)
+        && hasAdminAccess();
+      allow list: if isVerifiedAuth()
+        && hasAdminAccess();
+      allow create: if isVerifiedAuth()
+        && isValidId(replyId)
+        && isValidEnquiryReply(incoming())
+        && incoming().sentBy == request.auth.uid
+        && incoming().sentAt == request.time
+        && hasAdminAccess();
+      allow update: if false;
+      allow delete: if isVerifiedAuth()
+        && isValidId(replyId)
         && hasAdminAccess();
     }
 
