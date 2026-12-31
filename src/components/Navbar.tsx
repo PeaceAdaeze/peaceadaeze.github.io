@@ -34,8 +34,8 @@ export default function Navbar() {
         ? 'bg-[#F8F7F0]/95 backdrop-blur-md shadow-md py-4 md:py-3.5 border-b border-[#B69A5A]/20' 
         : 'bg-[#F8F7F0] py-4 border-b border-[#B69A5A]/15'
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 xl:px-6 2xl:px-10">
+        <div className="flex items-center justify-between gap-4 xl:gap-8 2xl:gap-12">
           
           {/* Brand Logo */}
           <Link to="/" className="group shrink-0">
@@ -50,7 +50,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center space-x-0.5">
+          <nav className="hidden xl:flex items-center justify-center space-x-0.5 2xl:space-x-1.5">
             
             {/* Home */}
             <Link 
