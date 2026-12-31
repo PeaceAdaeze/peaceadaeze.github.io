@@ -27,10 +27,10 @@ export default function Home() {
       
       {/* 1. HERO SECTION - MUTED GOLD THEME */}
       <section className="relative pt-0 pb-0 px-[20px]">
-        <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] px-6 pt-6 pb-[20px] sm:p-12 lg:p-16 xl:p-20 min-h-[clamp(490px,132vw,660px)] sm:min-h-[500px] lg:min-h-[560px] flex items-end sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
+        <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] p-0 sm:p-12 lg:p-16 xl:p-20 sm:min-h-[500px] lg:min-h-[560px] flex flex-col sm:flex-row sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
           
-          {/* Responsive Background Media Behind Text (Still Image on Mobile/Small Tablet, Video on Desktop) */}
-          <div className="absolute inset-0 md:-translate-x-[10px] z-0 overflow-hidden pointer-events-none">
+          {/* Responsive Media: Top Focal Portrait (<640px), Right-Aligned Portrait (640px-767px), Video (768px+) */}
+          <div className="relative w-full aspect-[10/11] max-h-[430px] sm:max-h-none sm:aspect-auto sm:absolute sm:inset-0 md:-translate-x-[10px] z-0 overflow-hidden pointer-events-none shrink-0">
             <div className="w-full h-full flex items-start justify-center sm:justify-end scale-100 origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
               {isDesktop ? (
                 <video 
@@ -48,15 +48,13 @@ export default function Home() {
                   loading="eager"
                   decoding="sync"
                   fetchPriority="high"
-                  className="w-full h-full sm:w-auto sm:h-full object-cover sm:object-contain object-[center_22%] sm:object-top sm:[mask-image:linear-gradient(to_right,transparent_0%,black_24%,black_96%,transparent_100%)] sm:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_24%,black_96%,transparent_100%)]"
+                  className="w-full h-full sm:w-auto sm:h-full object-cover sm:object-contain object-[center_26%] sm:object-top [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_24%,black_96%,transparent_100%)] sm:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_24%,black_96%,transparent_100%)]"
                 />
               )}
             </div>
-            {/* Subtle lower scrim on narrow mobile screens for crisp text legibility without altering upper portrait */}
-            <div className="sm:hidden absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#3b2113]/90 via-[#4e2e1c]/45 to-transparent" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 w-full -mt-7 px-6 pb-6 sm:mt-0 sm:px-0 sm:pb-0">
             
             {/* Left Content (Text & Buttons) */}
             <div className="md:col-span-12 lg:col-span-9 space-y-[20px] sm:space-y-6 text-left">
@@ -337,7 +335,7 @@ export default function Home() {
                     📍 {project.location}
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-[#1E201E]">{project.title}</h3>
-                  <p className="text-sm text-zinc-600 leading-relaxed">{project.overview}</p>
+                  <p className="text-sm text-zinc-600 leading-relaxed whitespace-pre-line">{project.overview}</p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                   <span className="text-xs font-medium text-[#1E201E]">Verified Outcome Achieved</span>

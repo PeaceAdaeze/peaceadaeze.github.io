@@ -15,6 +15,7 @@ export interface Project {
   challenge: string;
   technicalApproach: string;
   workUndertaken: string[];
+  resultsIntro?: string;
   results: string[];
   image: string;
   imagePosition?: string;
@@ -60,22 +61,36 @@ export const STATS = [
 export const PROJECTS: Project[] = [
   {
     id: 'greenhouse-expansion-abia',
-    title: 'High-Tech Greenhouse Vegetable Expansion',
+    title: 'Commercial Greenhouse Bell Pepper Production',
     category: 'Greenhouse Projects',
     location: 'Uyo, Nigeria',
-    overview: 'Designed and superintended a multi-span greenhouse complex optimized for high-yield bell pepper and tomato production under controlled microclimates.',
-    challenge: 'High incidence of soil-borne pathogens and unpredictable rainfall patterns causing heavy post-harvest losses and depressed yields during wet seasons.',
-    technicalApproach: 'Implemented automated drip fertigation systems, coco-coir soilless substrates, and strict Integrated Pest Management (IPM) protocols combined with climate-smart shading.',
+    overview:
+      'Establishment and management of a commercial greenhouse bell pepper farm designed to support consistent, high-quality pepper production under controlled growing conditions.\n\nThe project focused on improving crop performance, managing environmental conditions, optimising water and nutrient delivery, and reducing some of the production challenges commonly associated with open-field pepper farming in Nigeria.',
+    challenge:
+      'Bell pepper production in Nigeria can be affected by unpredictable rainfall, excessive heat, pest and disease pressure, poor soil conditions and inconsistent water availability.\n\nThese challenges can affect flowering, fruit development, crop health, yield and the quality of harvested produce. Open-field production also exposes crops to environmental conditions that are difficult to control.',
+    technicalApproach:
+      'The greenhouse production system was designed around controlled irrigation, appropriate crop nutrition, environmental management and integrated pest and disease management.\n\nDrip irrigation and fertigation were used to deliver water and nutrients directly to the crop root zone, while suitable growing media supported root development and drainage.\n\nCrop management practices included proper spacing, trellising, pruning, routine pest scouting, sanitation and monitoring of greenhouse temperature and humidity.',
     workUndertaken: [
-      'Site topography assessment and structural engineering supervision.',
-      'Formulation of custom hydroponic and fertigation nutrient schedules.',
-      'Training of local farm supervisors on microclimate regulation and pest scouting.',
-      'Establishment of rigorous quality control protocols from nursery seeding to harvest.'
+      'Greenhouse site assessment and production planning.',
+      'Preparation of growing media and installation of the crop production system.',
+      'Nursery establishment, seedling management and transplanting.',
+      'Development and implementation of irrigation and fertigation schedules.',
+      'Crop nutrition and routine monitoring of plant development.',
+      'Trellising, pruning and general crop maintenance.',
+      'Pest and disease scouting, prevention and management.',
+      'Monitoring of greenhouse temperature, humidity and ventilation.',
+      'Flowering, fruit development and harvesting management.',
+      'Farm personnel training and supervision.',
+      'Harvest handling, sorting and quality management.',
     ],
+    resultsIntro: 'The greenhouse production approach supports:',
     results: [
-      'Achieved a verified 1,800 kg per 10 by 30 meters greenhouse benchmark yield per production cycle.',
-      'Reduced water and fertilizer wastage by 45% via precision fertigation.',
-      'Eliminated 90% of soil-borne disease incidence through soilless substrate transition.'
+      'More controlled and consistent crop-growing conditions.',
+      'Improved management of water and nutrient application.',
+      'Better crop monitoring and timely intervention against pests and diseases.',
+      'Improved plant structure and fruit development through proper crop management.',
+      'Reduced exposure to some weather-related production risks.',
+      'Potential for improved fruit quality, marketable yield and production consistency.',
     ],
     image: greenhouseExpansionImg
   },
@@ -83,7 +98,7 @@ export const PROJECTS: Project[] = [
     id: 'nursery-production-management',
     title: 'Nursery Production & Management',
     category: 'Agricultural Projects',
-    location: 'Abia State, Nigeria',
+    location: 'Uyo, Umuahia, Abeokuta, Nigeria',
     overview: 'Established and managed a high-precision protected vegetable nursery system producing uniform, vigorous, disease-free bell pepper and tomato seedlings for commercial greenhouse and open-field transplantation.',
     challenge: 'High seedling mortality, damping-off fungal infections, uneven germination rates, and transplant shock caused by unsterilized nursery soils and inconsistent moisture control.',
     technicalApproach: 'Transitioned propagation entirely to multi-cell seedling trays filled with sterile coco-coir and peat-based media on raised nursery benches under insect-proof netting, paired with staged fertigation and hardening-off schedules.',

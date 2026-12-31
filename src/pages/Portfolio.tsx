@@ -93,7 +93,7 @@ export default function Portfolio() {
                   <h3 className="font-serif text-2xl font-bold text-white group-hover:text-[#D4AF37] transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{project.overview}</p>
+                  <p className="text-sm text-zinc-400 leading-relaxed whitespace-pre-line">{project.overview}</p>
                 </div>
 
                 <div className="pt-4 border-t border-white/10 flex items-center justify-between">
@@ -147,17 +147,17 @@ export default function Portfolio() {
               
               <div className="space-y-2">
                 <h4 className="font-serif font-bold text-lg text-[#D4AF37]">Project Overview</h4>
-                <p className="text-sm text-zinc-300 leading-relaxed">{activeProject.overview}</p>
+                <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">{activeProject.overview}</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-[#121212] p-5 rounded-2xl space-y-2 border border-white/10">
                   <h4 className="font-serif font-bold text-sm text-[#D4AF37] uppercase">The Challenge</h4>
-                  <p className="text-xs text-zinc-300 leading-relaxed">{activeProject.challenge}</p>
+                  <p className="text-xs text-zinc-300 leading-relaxed whitespace-pre-line">{activeProject.challenge}</p>
                 </div>
                 <div className="bg-[#121212] p-5 rounded-2xl space-y-2 border border-white/10">
                   <h4 className="font-serif font-bold text-sm text-[#D4AF37] uppercase">Technical Approach</h4>
-                  <p className="text-xs text-zinc-300 leading-relaxed">{activeProject.technicalApproach}</p>
+                  <p className="text-xs text-zinc-300 leading-relaxed whitespace-pre-line">{activeProject.technicalApproach}</p>
                 </div>
               </div>
 
@@ -174,7 +174,12 @@ export default function Portfolio() {
               </div>
 
               <div className="space-y-3 bg-[#121212] text-white p-6 rounded-2xl shadow-inner border border-[#D4AF37]/30">
-                <h4 className="font-serif font-bold text-lg text-[#D4AF37]">Results & Outcomes Achieved</h4>
+                <h4 className="font-serif font-bold text-lg text-[#D4AF37]">Results &amp; Outcomes</h4>
+                {activeProject.resultsIntro && (
+                  <p className="text-xs sm:text-sm text-zinc-200 font-medium">
+                    {activeProject.resultsIntro}
+                  </p>
+                )}
                 <ul className="space-y-2">
                   {activeProject.results.map((res, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
