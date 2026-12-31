@@ -110,6 +110,84 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'name', 'email', 'whatsapp', 'city', 'country', 'subject', 'message', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'email', 'whatsapp', 'city', 'country', 'subject', 'message', 'createdAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 254
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.whatsapp is string && data.whatsapp.size() >= 3 && data.whatsapp.size() <= 40
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 100
+        && data.country is string && data.country.size() >= 1 && data.country.size() <= 100
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 5000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEngagementRequest(data) {
+      return data.keys().hasAll([
+          'fullName', 'email', 'whatsapp', 'city', 'country', 'organization',
+          'engagementType', 'details', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'email', 'whatsapp', 'city', 'country', 'organization',
+          'engagementType', 'details', 'createdAt'
+        ])
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 254
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.whatsapp is string && data.whatsapp.size() >= 3 && data.whatsapp.size() <= 40
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 100
+        && data.country is string && data.country.size() >= 1 && data.country.size() <= 100
+        && data.organization is string && data.organization.size() <= 150
+        && data.engagementType in [
+          'Agronomic Consulting',
+          'Agribusiness Consulting',
+          'Speaking Engagements',
+          'Training & Masterclasses',
+          'Mentorship',
+          'Kaloné Food Partnerships',
+          'B.A.N.K. of A Woman Partnerships',
+          'Media & Brand Collaborations',
+          'General Enquiries'
+        ]
+        && data.details is string && data.details.size() >= 1 && data.details.size() <= 8000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUpcomingProgramme(data) {
+      return data.keys().hasAll([
+          'title', 'subtitle', 'schedule', 'location', 'details',
+          'registrationUrl', 'registrationLabel', 'additionalInfo',
+          'flyerImage', 'isLive', 'sortOrder', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'subtitle', 'schedule', 'location', 'details',
+          'registrationUrl', 'registrationLabel', 'additionalInfo',
+          'flyerImage', 'isLive', 'sortOrder', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.subtitle is string && data.subtitle.size() <= 300
+        && data.schedule is string && data.schedule.size() <= 120
+        && data.location is string && data.location.size() <= 120
+        && data.details is string && data.details.size() >= 1 && data.details.size() <= 4000
+        && data.registrationUrl is string && data.registrationUrl.size() <= 500
+        && (data.registrationUrl == '' || data.registrationUrl.matches('^(https?://|/).*'))
+        && data.registrationLabel is string && data.registrationLabel.size() <= 60
+        && data.additionalInfo is string && data.additionalInfo.size() <= 500
+        && data.flyerImage is string && data.flyerImage.size() >= 1 && data.flyerImage.size() <= 250000
+        && data.isLive is bool
+        && data.sortOrder is number
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // Books Collection (Publicly readable portfolio catalog; Admin-only writes)
     match /books/{bookId} {
       allow get: if isValidId(bookId);
@@ -161,6 +239,35 @@ service cloud.firestore {
         && hasAdminAccess();
     }
 
+    // Upcoming Programmes Collection (Only live announcements are publicly readable; Admin-only writes)
+    match /upcoming_programmes/{programmeId} {
+      allow get: if isValidId(programmeId)
+        && (existing().isLive == true || (isVerifiedAuth() && hasAdminAccess()));
+      allow list: if existing().isLive == true || (isVerifiedAuth() && hasAdminAccess());
+      allow create: if isVerifiedAuth()
+        && isValidId(programmeId)
+        && isValidUpcomingProgramme(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && hasAdminAccess();
+      allow update: if isVerifiedAuth()
+        && isValidId(programmeId)
+        && isValidUpcomingProgramme(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'subtitle', 'schedule', 'location', 'details',
+          'registrationUrl', 'registrationLabel', 'additionalInfo',
+          'flyerImage', 'isLive', 'sortOrder', 'updatedAt'
+        ])
+        && hasAdminAccess();
+      allow delete: if isVerifiedAuth()
+        && isValidId(programmeId)
+        && hasAdminAccess();
+    }
+
     // Public Comments Collection (Readable by all; validated create; Owner-only delete)
     match /comments/{commentId} {
       allow get: if isValidId(commentId);
@@ -187,6 +294,38 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isVerifiedAuth()
         && isValidId(subscriberId)
+        && hasAdminAccess();
+    }
+
+    // Contact Messages Collection (PII: publicly submittable with validation; Owner-only read/list/delete)
+    match /contact_messages/{messageId} {
+      allow get: if isVerifiedAuth()
+        && isValidId(messageId)
+        && hasAdminAccess();
+      allow list: if isVerifiedAuth()
+        && hasAdminAccess();
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedAuth()
+        && isValidId(messageId)
+        && hasAdminAccess();
+    }
+
+    // Engagement Requests Collection (PII: publicly submittable with validation; Owner-only read/list/delete)
+    match /engagement_requests/{requestId} {
+      allow get: if isVerifiedAuth()
+        && isValidId(requestId)
+        && hasAdminAccess();
+      allow list: if isVerifiedAuth()
+        && hasAdminAccess();
+      allow create: if isValidId(requestId)
+        && isValidEngagementRequest(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedAuth()
+        && isValidId(requestId)
         && hasAdminAccess();
     }
 

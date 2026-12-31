@@ -275,6 +275,247 @@
         }
       },
       "required": ["email", "source", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "A Get in Touch enquiry submitted on the Contact page. Strictly readable only by verified website owners.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Full name of the person reaching out."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Normalized email address of the sender."
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "description": "WhatsApp phone number or contact handle."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Sender's city."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Sender's country."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Subject of the enquiry."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "description": "Message body submitted via the Get in Touch form."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the contact message was submitted."
+        }
+      },
+      "required": ["name", "email", "whatsapp", "city", "country", "subject", "message", "createdAt"]
+    },
+    "EngagementRequest": {
+      "title": "EngagementRequest",
+      "description": "An engagement enquiry submitted via the Work With Peace form. Strictly readable only by verified website owners.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Full name of the enquirer."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Normalized email address of the enquirer."
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "description": "WhatsApp contact number."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Enquirer's city."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Enquirer's country."
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150,
+          "description": "Optional organization or farm name."
+        },
+        "engagementType": {
+          "type": "string",
+          "enum": [
+            "Agronomic Consulting",
+            "Agribusiness Consulting",
+            "Speaking Engagements",
+            "Training & Masterclasses",
+            "Mentorship",
+            "Kaloné Food Partnerships",
+            "B.A.N.K. of A Woman Partnerships",
+            "Media & Brand Collaborations",
+            "General Enquiries"
+          ],
+          "description": "Selected engagement pathway."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "description": "Structured plain-text summary of pathway-specific enquiry responses."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the engagement request was submitted."
+        }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "whatsapp",
+        "city",
+        "country",
+        "organization",
+        "engagementType",
+        "details",
+        "createdAt"
+      ]
+    },
+    "UpcomingProgramme": {
+      "title": "UpcomingProgramme",
+      "description": "An upcoming programme announcement with flier, details, and registration link managed by the website owner. Only live programmes are publicly readable.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Programme title shown in the popup and Owner Portal."
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Optional short tagline or cohort label."
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional date and time schedule."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional venue or mode of training (e.g. Virtual / Zoom)."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Programme overview, highlights, and key information."
+        },
+        "registrationUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional registration URL (http/https or relative site route)."
+        },
+        "registrationLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Optional button label for registration CTA."
+        },
+        "additionalInfo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional extra notes such as fee, contact info, or deadline."
+        },
+        "flyerImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000,
+          "description": "Uploaded compressed data URL or public image URL for the programme flier."
+        },
+        "isLive": {
+          "type": "boolean",
+          "description": "Whether this programme pops up automatically for first-time site visitors."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric sort position."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the website owner who created the programme."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "schedule",
+        "location",
+        "details",
+        "registrationUrl",
+        "registrationLabel",
+        "additionalInfo",
+        "flyerImage",
+        "isLive",
+        "sortOrder",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -293,6 +534,18 @@
     "/newsletter_subscribers/{subscriberId}": {
       "schema": { "$ref": "#/entities/NewsletterSubscriber" },
       "description": "Newsletter subscriber email list; publicly submittable with validation, readable/exportable and deletable only by verified owners."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Get in Touch messages; publicly submittable with validation, readable and deletable only by verified owners."
+    },
+    "/engagement_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/EngagementRequest" },
+      "description": "Work With Peace engagement enquiries; publicly submittable with validation, readable and deletable only by verified owners."
+    },
+    "/upcoming_programmes/{programmeId}": {
+      "schema": { "$ref": "#/entities/UpcomingProgramme" },
+      "description": "Upcoming programme announcements and fliers; only live programmes are publicly readable, all management restricted to verified owners."
     },
     "/site_meta/{metaId}": {
       "schema": { "$ref": "#/entities/CatalogMeta" },

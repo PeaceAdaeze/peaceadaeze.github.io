@@ -105,12 +105,108 @@ export interface NewsletterSubscriberItem {
   createdAtMs: number;
 }
 
+export interface ContactMessageItem {
+  id: string;
+  name: string;
+  email: string;
+  whatsapp: string;
+  city: string;
+  country: string;
+  subject: string;
+  message: string;
+  createdAtMs: number;
+}
+
+export type NewContactMessageInput = {
+  name: string;
+  email: string;
+  whatsapp: string;
+  city: string;
+  country: string;
+  subject: string;
+  message: string;
+};
+
+export const ENGAGEMENT_PATHWAY_TYPES = [
+  'Agronomic Consulting',
+  'Agribusiness Consulting',
+  'Speaking Engagements',
+  'Training & Masterclasses',
+  'Mentorship',
+  'Kaloné Food Partnerships',
+  'B.A.N.K. of A Woman Partnerships',
+  'Media & Brand Collaborations',
+  'General Enquiries',
+] as const;
+
+export interface EngagementRequestItem {
+  id: string;
+  fullName: string;
+  email: string;
+  whatsapp: string;
+  city: string;
+  country: string;
+  organization: string;
+  engagementType: string;
+  details: string;
+  createdAtMs: number;
+}
+
+export type NewEngagementRequestInput = {
+  fullName: string;
+  email: string;
+  whatsapp: string;
+  city: string;
+  country: string;
+  organization?: string;
+  engagementType: string;
+  details: string;
+};
+
+export interface UpcomingProgrammeItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  schedule: string;
+  location: string;
+  details: string;
+  registrationUrl: string;
+  registrationLabel: string;
+  additionalInfo: string;
+  flyerImage: string;
+  isLive: boolean;
+  sortOrder: number;
+  createdAtMs: number;
+  updatedAtMs: number;
+}
+
+export type NewUpcomingProgrammeInput = {
+  title: string;
+  subtitle?: string;
+  schedule?: string;
+  location?: string;
+  details: string;
+  registrationUrl?: string;
+  registrationLabel?: string;
+  additionalInfo?: string;
+  flyerImage: string;
+  isLive?: boolean;
+};
+
 interface ContentContextValue {
   books: Book[];
   articles: Article[];
   comments: CommentItem[];
   subscribers: NewsletterSubscriberItem[];
   subscribersLoading: boolean;
+  contactMessages: ContactMessageItem[];
+  contactMessagesLoading: boolean;
+  engagementRequests: EngagementRequestItem[];
+  engagementRequestsLoading: boolean;
+  liveProgrammes: UpcomingProgrammeItem[];
+  liveProgrammesLoaded: boolean;
+  adminProgrammes: UpcomingProgrammeItem[];
+  adminProgrammesLoading: boolean;
   loading: boolean;
   isSeeded: boolean;
   user: User | null;
@@ -131,6 +227,17 @@ interface ContentContextValue {
   subscribeNewsletter: (email: string) => Promise<void>;
   fetchSubscribers: () => Promise<NewsletterSubscriberItem[]>;
   deleteSubscriber: (subscriberId: string) => Promise<void>;
+  submitContactMessage: (input: NewContactMessageInput) => Promise<void>;
+  fetchContactMessages: () => Promise<ContactMessageItem[]>;
+  deleteContactMessage: (messageId: string) => Promise<void>;
+  submitEngagementRequest: (input: NewEngagementRequestInput) => Promise<void>;
+  fetchEngagementRequests: () => Promise<EngagementRequestItem[]>;
+  deleteEngagementRequest: (requestId: string) => Promise<void>;
+  fetchAdminProgrammes: () => Promise<UpcomingProgrammeItem[]>;
+  addUpcomingProgramme: (input: NewUpcomingProgrammeInput) => Promise<void>;
+  updateUpcomingProgramme: (programmeId: string, input: NewUpcomingProgrammeInput) => Promise<void>;
+  setProgrammeLiveStatus: (programmeId: string, isLive: boolean) => Promise<void>;
+  deleteUpcomingProgramme: (programmeId: string) => Promise<void>;
 }
 
 const ContentContext = createContext<ContentContextValue | null>(null);
@@ -221,6 +328,14 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [subscribers, setSubscribers] = useState<NewsletterSubscriberItem[]>([]);
   const [subscribersLoading, setSubscribersLoading] = useState(false);
+  const [contactMessages, setContactMessages] = useState<ContactMessageItem[]>([]);
+  const [contactMessagesLoading, setContactMessagesLoading] = useState(false);
+  const [engagementRequests, setEngagementRequests] = useState<EngagementRequestItem[]>([]);
+  const [engagementRequestsLoading, setEngagementRequestsLoading] = useState(false);
+  const [liveProgrammes, setLiveProgrammes] = useState<UpcomingProgrammeItem[]>([]);
+  const [liveProgrammesLoaded, setLiveProgrammesLoaded] = useState(false);
+  const [adminProgrammes, setAdminProgrammes] = useState<UpcomingProgrammeItem[]>([]);
+  const [adminProgrammesLoading, setAdminProgrammesLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isSeeded, setIsSeeded] = useState(false);
 
@@ -239,10 +354,16 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         setIsAdmin(adminStatus);
         if (!adminStatus) {
           setSubscribers([]);
+          setContactMessages([]);
+          setEngagementRequests([]);
+          setAdminProgrammes([]);
         }
       } else {
         setIsAdmin(false);
         setSubscribers([]);
+        setContactMessages([]);
+        setEngagementRequests([]);
+        setAdminProgrammes([]);
       }
       setAdminChecked(true);
     });
@@ -252,14 +373,51 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const refreshContent = useCallback(async () => {
     setLoading(true);
     try {
-      const [commentDocs, metaResult] = await Promise.all([
+      const [commentDocs, metaResult, liveProgDocs] = await Promise.all([
         runPublicQuery('comments', {
           orderByField: 'createdAt',
           direction: 'DESCENDING',
           limit: 200,
         }),
         getPublicDoc('site_meta', 'catalog'),
+        runPublicQuery('upcoming_programmes', {
+          whereBoolean: { fieldPath: 'isLive', value: true },
+          limit: 20,
+        }),
       ]);
+
+      if (liveProgDocs) {
+        const parsedLive: UpcomingProgrammeItem[] = liveProgDocs
+          .map(({ id, data }) => {
+            const parseTs = (val: unknown) => {
+              if (typeof val === 'number' && Number.isFinite(val)) return val;
+              if (typeof val === 'string' && !Number.isNaN(Date.parse(val))) return Date.parse(val);
+              return Date.now();
+            };
+            return {
+              id,
+              title: String(data.title || ''),
+              subtitle: String(data.subtitle || ''),
+              schedule: String(data.schedule || ''),
+              location: String(data.location || ''),
+              details: String(data.details || ''),
+              registrationUrl: String(data.registrationUrl || ''),
+              registrationLabel: String(data.registrationLabel || ''),
+              additionalInfo: String(data.additionalInfo || ''),
+              flyerImage: resolveAssetUrl(String(data.flyerImage || '')),
+              isLive: Boolean(data.isLive),
+              sortOrder: typeof data.sortOrder === 'number' ? data.sortOrder : 0,
+              createdAtMs: parseTs(data.createdAt),
+              updatedAtMs: parseTs(data.updatedAt),
+            };
+          })
+          .filter((item) => item.isLive && item.title && item.flyerImage)
+          .sort((a, b) => a.sortOrder - b.sortOrder || b.updatedAtMs - a.updatedAtMs);
+        setLiveProgrammes(parsedLive);
+        setLiveProgrammesLoaded(true);
+      } else {
+        setLiveProgrammesLoaded(true);
+      }
 
       if (!commentDocs || !metaResult) {
         setLoading(false);
@@ -736,6 +894,401 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const submitContactMessage = useCallback(async (input: NewContactMessageInput) => {
+    const cleanName = clampString(input.name, 120);
+    const cleanEmail = input.email.trim().toLowerCase().slice(0, 254);
+    const cleanWhatsapp = clampString(input.whatsapp, 40);
+    const cleanCity = clampString(input.city, 100);
+    const cleanCountry = clampString(input.country, 100);
+    const cleanSubject = clampString(input.subject, 200);
+    const cleanMessage = clampString(input.message, 5000);
+
+    if (
+      cleanEmail.length < 5 ||
+      cleanEmail.length > 254 ||
+      !NEWSLETTER_EMAIL_REGEX.test(cleanEmail)
+    ) {
+      throw new Error('Please enter a valid email address.');
+    }
+    if (cleanWhatsapp.length < 3) {
+      throw new Error('Please enter a valid WhatsApp contact number.');
+    }
+    if (!cleanName || !cleanCity || !cleanCountry || !cleanSubject || !cleanMessage) {
+      throw new Error('Please fill in all required fields.');
+    }
+
+    const id = makeSlugId('msg', 'm');
+    const path = `contact_messages/${id}`;
+    try {
+      await setDoc(doc(db, 'contact_messages', id), {
+        name: cleanName,
+        email: cleanEmail,
+        whatsapp: cleanWhatsapp,
+        city: cleanCity,
+        country: cleanCountry,
+        subject: cleanSubject,
+        message: cleanMessage,
+        createdAt: serverTimestamp(),
+      });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, path);
+    }
+  }, []);
+
+  const fetchContactMessages = useCallback(async (): Promise<ContactMessageItem[]> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser || !currentUser.emailVerified) {
+      setContactMessages([]);
+      return [];
+    }
+
+    setContactMessagesLoading(true);
+    try {
+      const q = query(
+        collection(db, 'contact_messages'),
+        orderBy('createdAt', 'desc'),
+        limit(500),
+      );
+      const snapshot = await getDocs(q);
+      const loaded: ContactMessageItem[] = snapshot.docs.map((docSnap) => {
+        const data = docSnap.data();
+        const createdAtRaw = data.createdAt as { toMillis?: () => number } | number | string | undefined;
+        let createdAtMs = Date.now();
+        if (createdAtRaw && typeof createdAtRaw === 'object' && typeof createdAtRaw.toMillis === 'function') {
+          createdAtMs = createdAtRaw.toMillis();
+        } else if (typeof createdAtRaw === 'number' && Number.isFinite(createdAtRaw)) {
+          createdAtMs = createdAtRaw;
+        } else if (typeof createdAtRaw === 'string' && !Number.isNaN(Date.parse(createdAtRaw))) {
+          createdAtMs = Date.parse(createdAtRaw);
+        }
+        return {
+          id: docSnap.id,
+          name: String(data.name || ''),
+          email: String(data.email || '').trim().toLowerCase(),
+          whatsapp: String(data.whatsapp || ''),
+          city: String(data.city || ''),
+          country: String(data.country || ''),
+          subject: String(data.subject || ''),
+          message: String(data.message || ''),
+          createdAtMs,
+        };
+      });
+      setContactMessages(loaded);
+      return loaded;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'contact_messages');
+    } finally {
+      setContactMessagesLoading(false);
+    }
+  }, []);
+
+  const deleteContactMessage = useCallback(async (messageId: string) => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) throw new Error('Please sign in as the website owner first.');
+
+    const path = `contact_messages/${messageId}`;
+    try {
+      await deleteDoc(doc(db, 'contact_messages', messageId));
+      setContactMessages((prev) => prev.filter((item) => item.id !== messageId));
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, path);
+    }
+  }, []);
+
+  const submitEngagementRequest = useCallback(async (input: NewEngagementRequestInput) => {
+    const cleanFullName = clampString(input.fullName, 120);
+    const cleanEmail = input.email.trim().toLowerCase().slice(0, 254);
+    const cleanWhatsapp = clampString(input.whatsapp, 40);
+    const cleanCity = clampString(input.city, 100);
+    const cleanCountry = clampString(input.country, 100);
+    const cleanOrganization = clampString(input.organization || '', 150);
+    const cleanEngagementType = clampString(input.engagementType, 100);
+    const cleanDetails = clampString(input.details, 8000);
+
+    if (
+      cleanEmail.length < 5 ||
+      cleanEmail.length > 254 ||
+      !NEWSLETTER_EMAIL_REGEX.test(cleanEmail)
+    ) {
+      throw new Error('Please enter a valid email address.');
+    }
+    if (cleanWhatsapp.length < 3) {
+      throw new Error('Please enter a valid WhatsApp contact number.');
+    }
+    if (
+      !(ENGAGEMENT_PATHWAY_TYPES as readonly string[]).includes(cleanEngagementType)
+    ) {
+      throw new Error('Please select a valid engagement pathway.');
+    }
+    if (!cleanFullName || !cleanCity || !cleanCountry || !cleanDetails) {
+      throw new Error('Please fill in all required engagement details.');
+    }
+
+    const id = makeSlugId('enq', 'e');
+    const path = `engagement_requests/${id}`;
+    try {
+      await setDoc(doc(db, 'engagement_requests', id), {
+        fullName: cleanFullName,
+        email: cleanEmail,
+        whatsapp: cleanWhatsapp,
+        city: cleanCity,
+        country: cleanCountry,
+        organization: cleanOrganization,
+        engagementType: cleanEngagementType,
+        details: cleanDetails,
+        createdAt: serverTimestamp(),
+      });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, path);
+    }
+  }, []);
+
+  const fetchEngagementRequests = useCallback(async (): Promise<EngagementRequestItem[]> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser || !currentUser.emailVerified) {
+      setEngagementRequests([]);
+      return [];
+    }
+
+    setEngagementRequestsLoading(true);
+    try {
+      const q = query(
+        collection(db, 'engagement_requests'),
+        orderBy('createdAt', 'desc'),
+        limit(500),
+      );
+      const snapshot = await getDocs(q);
+      const loaded: EngagementRequestItem[] = snapshot.docs.map((docSnap) => {
+        const data = docSnap.data();
+        const createdAtRaw = data.createdAt as { toMillis?: () => number } | number | string | undefined;
+        let createdAtMs = Date.now();
+        if (createdAtRaw && typeof createdAtRaw === 'object' && typeof createdAtRaw.toMillis === 'function') {
+          createdAtMs = createdAtRaw.toMillis();
+        } else if (typeof createdAtRaw === 'number' && Number.isFinite(createdAtRaw)) {
+          createdAtMs = createdAtRaw;
+        } else if (typeof createdAtRaw === 'string' && !Number.isNaN(Date.parse(createdAtRaw))) {
+          createdAtMs = Date.parse(createdAtRaw);
+        }
+        return {
+          id: docSnap.id,
+          fullName: String(data.fullName || ''),
+          email: String(data.email || '').trim().toLowerCase(),
+          whatsapp: String(data.whatsapp || ''),
+          city: String(data.city || ''),
+          country: String(data.country || ''),
+          organization: String(data.organization || ''),
+          engagementType: String(data.engagementType || ''),
+          details: String(data.details || ''),
+          createdAtMs,
+        };
+      });
+      setEngagementRequests(loaded);
+      return loaded;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'engagement_requests');
+    } finally {
+      setEngagementRequestsLoading(false);
+    }
+  }, []);
+
+  const deleteEngagementRequest = useCallback(async (requestId: string) => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) throw new Error('Please sign in as the website owner first.');
+
+    const path = `engagement_requests/${requestId}`;
+    try {
+      await deleteDoc(doc(db, 'engagement_requests', requestId));
+      setEngagementRequests((prev) => prev.filter((item) => item.id !== requestId));
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, path);
+    }
+  }, []);
+
+  const normalizeRegistrationUrl = (rawUrl?: string): string => {
+    const trimmed = clampString(rawUrl || '', 500);
+    if (!trimmed) return '';
+    if (trimmed.startsWith('/')) return trimmed;
+    const withProtocol = /^www\./i.test(trimmed) ? `https://${trimmed}` : trimmed;
+    if (!/^https?:\/\//i.test(withProtocol)) {
+      throw new Error('Registration link must start with https://, http://, or /.');
+    }
+    return withProtocol.slice(0, 500);
+  };
+
+  const fetchAdminProgrammes = useCallback(async (): Promise<UpcomingProgrammeItem[]> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser || !currentUser.emailVerified) {
+      setAdminProgrammes([]);
+      return [];
+    }
+
+    setAdminProgrammesLoading(true);
+    try {
+      const q = query(
+        collection(db, 'upcoming_programmes'),
+        orderBy('sortOrder', 'asc'),
+        limit(50),
+      );
+      const snapshot = await getDocs(q);
+      const parseTs = (raw: unknown) => {
+        const obj = raw as { toMillis?: () => number } | number | string | undefined;
+        if (obj && typeof obj === 'object' && typeof obj.toMillis === 'function') {
+          return obj.toMillis();
+        }
+        if (typeof obj === 'number' && Number.isFinite(obj)) return obj;
+        if (typeof obj === 'string' && !Number.isNaN(Date.parse(obj))) return Date.parse(obj);
+        return Date.now();
+      };
+      const loaded: UpcomingProgrammeItem[] = snapshot.docs.map((docSnap) => {
+        const data = docSnap.data();
+        return {
+          id: docSnap.id,
+          title: String(data.title || ''),
+          subtitle: String(data.subtitle || ''),
+          schedule: String(data.schedule || ''),
+          location: String(data.location || ''),
+          details: String(data.details || ''),
+          registrationUrl: String(data.registrationUrl || ''),
+          registrationLabel: String(data.registrationLabel || ''),
+          additionalInfo: String(data.additionalInfo || ''),
+          flyerImage: resolveAssetUrl(String(data.flyerImage || '')),
+          isLive: Boolean(data.isLive),
+          sortOrder: typeof data.sortOrder === 'number' ? data.sortOrder : 0,
+          createdAtMs: parseTs(data.createdAt),
+          updatedAtMs: parseTs(data.updatedAt),
+        };
+      });
+      setAdminProgrammes(loaded);
+      return loaded;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'upcoming_programmes');
+    } finally {
+      setAdminProgrammesLoading(false);
+    }
+  }, []);
+
+  const addUpcomingProgramme = useCallback(
+    async (input: NewUpcomingProgrammeInput) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      const cleanTitle = clampString(input.title, 200);
+      const cleanDetails = clampString(input.details, 4000);
+      const cleanFlyer = clampString(normalizeStoredAssetUrl(input.flyerImage), 250000);
+      const cleanRegUrl = normalizeRegistrationUrl(input.registrationUrl);
+
+      if (!cleanTitle || !cleanDetails || !cleanFlyer) {
+        throw new Error('Please provide a programme title, details, and flier image.');
+      }
+
+      const id = makeSlugId(cleanTitle, 'prog');
+      const path = `upcoming_programmes/${id}`;
+      try {
+        await setDoc(doc(db, 'upcoming_programmes', id), {
+          title: cleanTitle,
+          subtitle: clampString(input.subtitle || '', 300),
+          schedule: clampString(input.schedule || '', 120),
+          location: clampString(input.location || '', 120),
+          details: cleanDetails,
+          registrationUrl: cleanRegUrl,
+          registrationLabel: clampString(input.registrationLabel || '', 60),
+          additionalInfo: clampString(input.additionalInfo || '', 500),
+          flyerImage: cleanFlyer,
+          isLive: Boolean(input.isLive),
+          sortOrder: -Date.now(),
+          ownerId: uid,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      } catch (err) {
+        handleFirestoreError(err, OperationType.CREATE, path);
+      }
+
+      await Promise.all([fetchAdminProgrammes(), refreshContent()]);
+    },
+    [fetchAdminProgrammes, refreshContent],
+  );
+
+  const updateUpcomingProgramme = useCallback(
+    async (programmeId: string, input: NewUpcomingProgrammeInput) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      const cleanTitle = clampString(input.title, 200);
+      const cleanDetails = clampString(input.details, 4000);
+      const cleanFlyer = clampString(normalizeStoredAssetUrl(input.flyerImage), 250000);
+      const cleanRegUrl = normalizeRegistrationUrl(input.registrationUrl);
+
+      if (!cleanTitle || !cleanDetails || !cleanFlyer) {
+        throw new Error('Please provide a programme title, details, and flier image.');
+      }
+
+      const updates: Record<string, unknown> = {
+        title: cleanTitle,
+        subtitle: clampString(input.subtitle || '', 300),
+        schedule: clampString(input.schedule || '', 120),
+        location: clampString(input.location || '', 120),
+        details: cleanDetails,
+        registrationUrl: cleanRegUrl,
+        registrationLabel: clampString(input.registrationLabel || '', 60),
+        additionalInfo: clampString(input.additionalInfo || '', 500),
+        flyerImage: cleanFlyer,
+        updatedAt: serverTimestamp(),
+      };
+      if (typeof input.isLive === 'boolean') {
+        updates.isLive = input.isLive;
+      }
+
+      const path = `upcoming_programmes/${programmeId}`;
+      try {
+        await updateDoc(doc(db, 'upcoming_programmes', programmeId), updates);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.UPDATE, path);
+      }
+
+      await Promise.all([fetchAdminProgrammes(), refreshContent()]);
+    },
+    [fetchAdminProgrammes, refreshContent],
+  );
+
+  const setProgrammeLiveStatus = useCallback(
+    async (programmeId: string, isLive: boolean) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      const path = `upcoming_programmes/${programmeId}`;
+      try {
+        await updateDoc(doc(db, 'upcoming_programmes', programmeId), {
+          isLive,
+          updatedAt: serverTimestamp(),
+        });
+      } catch (err) {
+        handleFirestoreError(err, OperationType.UPDATE, path);
+      }
+
+      await Promise.all([fetchAdminProgrammes(), refreshContent()]);
+    },
+    [fetchAdminProgrammes, refreshContent],
+  );
+
+  const deleteUpcomingProgramme = useCallback(
+    async (programmeId: string) => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) throw new Error('Please sign in as the website owner first.');
+
+      const path = `upcoming_programmes/${programmeId}`;
+      try {
+        await deleteDoc(doc(db, 'upcoming_programmes', programmeId));
+        setAdminProgrammes((prev) => prev.filter((item) => item.id !== programmeId));
+      } catch (err) {
+        handleFirestoreError(err, OperationType.DELETE, path);
+      }
+
+      await refreshContent();
+    },
+    [refreshContent],
+  );
+
   return (
     <ContentContext.Provider
       value={{
@@ -744,6 +1297,14 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         comments,
         subscribers,
         subscribersLoading,
+        contactMessages,
+        contactMessagesLoading,
+        engagementRequests,
+        engagementRequestsLoading,
+        liveProgrammes,
+        liveProgrammesLoaded,
+        adminProgrammes,
+        adminProgrammesLoading,
         loading,
         isSeeded,
         user,
@@ -764,6 +1325,17 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         subscribeNewsletter,
         fetchSubscribers,
         deleteSubscriber,
+        submitContactMessage,
+        fetchContactMessages,
+        deleteContactMessage,
+        submitEngagementRequest,
+        fetchEngagementRequests,
+        deleteEngagementRequest,
+        fetchAdminProgrammes,
+        addUpcomingProgramme,
+        updateUpcomingProgramme,
+        setProgrammeLiveStatus,
+        deleteUpcomingProgramme,
       }}
     >
       {children}

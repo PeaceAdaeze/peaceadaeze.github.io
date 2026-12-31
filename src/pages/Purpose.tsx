@@ -14,6 +14,11 @@ import {
   BookOpen,
 } from 'lucide-react';
 
+interface ProgrammeModule {
+  title: string;
+  description: string;
+}
+
 interface PurposeProgramme {
   id: string;
   title: string;
@@ -22,44 +27,83 @@ interface PurposeProgramme {
   startDate: string;
   duration: string;
   format: string;
-  summary: string;
+  overviewParagraphs: string[];
+  closingNote: string;
+  coreMessage: string;
   flyerSrc: string;
   flyerAlt: string;
   contactPhone: string;
   contactHref: string;
-  modules: string[];
+  modules: ProgrammeModule[];
 }
 
-const PAST_PROGRAMMES: PurposeProgramme[] = [
+const PURPOSE_PROGRAMMES: PurposeProgramme[] = [
   {
-    id: 'find-purpose-before-love-2024',
+    id: 'find-purpose-before-love',
     title: 'Find Purpose Before Love Finds You',
-    audience: 'Coaching Programme for Singles',
-    editionLabel: 'Past Edition · Oct 2024',
-    startDate: 'Began 14th Oct, 2024',
-    duration: '3 Weeks Coaching Programme',
+    audience: 'A Three-Week Coaching Programme for Singles',
+    editionLabel: 'Recurring Programme',
+    startDate: 'Ongoing Cohorts · Next Edition Open for Registration',
+    duration: 'Three-Week Coaching Programme',
     format: 'Virtual',
-    summary:
-      'During this training, I will equip you with essential knowledge and support to discover your purpose before marriage, guiding you every step of the way.',
-    flyerSrc: `${import.meta.env.BASE_URL}assets/aistudio/FB_IMG_1798663196309_43450007.jpg`,
-    flyerAlt: 'Find Purpose Before Love Finds You — 3 Weeks Virtual Coaching Programme flyer by Peace Adaeze Anyaeriuba',
+    overviewParagraphs: [
+      'Find Purpose Before Love Finds You is a three-week coaching programme designed to equip single men and women with the knowledge, guidance and practical strategies to discover, understand, define and fulfil their purpose before marriage.',
+      'The programme addresses common misconceptions about purpose, explores the meaning of true purpose and helps participants overcome the challenges and confusion that often come with identifying their individual calling.',
+      'Through guided coaching, participants learn how to navigate multiple talents, skills and interests, understand their identity, and apply practical methods for discovering and pursuing their purpose with clarity, passion and confidence.',
+    ],
+    closingNote:
+      'Beyond helping participants discover what they are meant to do, the programme focuses on equipping them to build, communicate, finance, sustain and positively impact others through their purpose.',
+    coreMessage:
+      'Don’t wait for marriage to give your life direction. Discover your purpose, build your identity and start living intentionally.',
+    flyerSrc: `${import.meta.env.BASE_URL}assets/aistudio/pur_88e602ed.jpeg`,
+    flyerAlt: 'Find Purpose Before Love Finds You — Coaching Programme for Singles flyer by Peace Adaeze Anyaeriuba',
     contactPhone: '08140437356',
     contactHref: 'tel:+2348140437356',
     modules: [
-      'Clarifying Misconceptions and Understanding what Purpose is and is not',
-      'An in-depth definition of True Purpose',
-      'Overcoming the Challenges of living without purpose',
-      'Identifying the Reasons Behind the Difficulty in Finding Your Purpose',
-      'Managing Multiple Talents and Navigating the Confusion of having Diverse talents, Skills and Interests',
-      'Embarking on The Journey to Understanding Your Identity',
-      'The processes, methods and strategies of Identifying True Purpose',
-      'Steps to Fulfilling Your Purpose with passion and confidence',
-      'Branding Your Purpose and Establishing a Distinct and Impactful Identity',
-      'Creating Systems and Structures for your purpose with longevity and sustainability as a goal',
-      'Securing Funding and Strategies for Financing Your Purpose',
-      'Excellence in Presentation and Packaging your Purpose with Professionalism',
-      'Mastering Authenticity by Developing and Honing Your Unique Voice',
-      'Mentoring, Guiding and Inspiring Others with a Similar Purpose as yours',
+      {
+        title: 'Understanding purpose',
+        description: 'Clarifying misconceptions and defining true purpose.',
+      },
+      {
+        title: 'Overcoming purposelessness',
+        description: 'Identifying the challenges and reasons people struggle to discover purpose.',
+      },
+      {
+        title: 'Talent and identity discovery',
+        description: 'Managing multiple talents, skills and interests while understanding personal identity.',
+      },
+      {
+        title: 'Purpose identification',
+        description: 'Exploring the processes, methods and strategies for discovering true purpose.',
+      },
+      {
+        title: 'Purpose fulfilment',
+        description: 'Taking practical steps towards fulfilling purpose with passion and confidence.',
+      },
+      {
+        title: 'Purpose branding',
+        description: 'Building a distinct, authentic and impactful identity around your purpose.',
+      },
+      {
+        title: 'Purpose sustainability',
+        description: 'Creating systems and structures that support the longevity of your purpose.',
+      },
+      {
+        title: 'Funding and financial strategy',
+        description: 'Exploring funding opportunities and strategies for financing your purpose.',
+      },
+      {
+        title: 'Professional presentation',
+        description: 'Learning how to package and present your purpose with excellence and professionalism.',
+      },
+      {
+        title: 'Authenticity and personal voice',
+        description: 'Developing your unique voice and communicating your purpose authentically.',
+      },
+      {
+        title: 'Mentorship and influence',
+        description: 'Learning to guide, inspire and mentor others with similar purpose.',
+      },
     ],
   },
 ];
@@ -148,7 +192,7 @@ export default function Purpose() {
         </div>
       </section>
 
-      {/* Past Programmes, Workshops & Seminars */}
+      {/* Programmes, Workshops & Seminars */}
       <section id="programmes" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <div className="space-y-12">
           <div className="max-w-3xl mx-auto text-center space-y-3">
@@ -156,15 +200,15 @@ export default function Purpose() {
               Conferences, Workshops & Cohorts
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              Past Programmes & Seminars
+              Signature Programmes &amp; Seminars
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-              An archive of transformational coaching cohorts, workshops, and seminars led by Peace Adaeze. Browse past editions and curricula or reach out to bring a future cohort to your community.
+              Recurring coaching cohorts, workshops, and seminars led by Peace Adaeze. Explore the curriculum below and reach out to join the next cohort or bring a session to your community.
             </p>
           </div>
 
           <div className="space-y-10">
-            {PAST_PROGRAMMES.map((programme) => {
+            {PURPOSE_PROGRAMMES.map((programme) => {
               const isExpanded = Boolean(expandedModules[programme.id]);
               const visibleModules = isExpanded ? programme.modules : programme.modules.slice(0, 4);
 
@@ -209,9 +253,11 @@ export default function Purpose() {
                         <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
                           {programme.title}
                         </h3>
-                        <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                          &ldquo;{programme.summary}&rdquo;
-                        </p>
+                        <div className="space-y-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                          {programme.overviewParagraphs.map((paragraph, idx) => (
+                            <p key={`${programme.id}-overview-${idx}`}>{paragraph}</p>
+                          ))}
+                        </div>
                       </div>
 
                       {/* Key Programme Facts */}
@@ -219,7 +265,7 @@ export default function Purpose() {
                         <div className="flex items-start gap-3">
                           <Calendar className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                           <div>
-                            <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Cohort Date</dt>
+                            <dt className="text-[11px] uppercase tracking-wider text-zinc-500">Schedule</dt>
                             <dd className="text-zinc-200 font-medium">{programme.startDate}</dd>
                           </div>
                         </div>
@@ -253,14 +299,14 @@ export default function Purpose() {
                         </div>
                       </dl>
 
-                      {/* Expandable Training Curriculum */}
+                      {/* Expandable What the Programme Covers */}
                       <div className="space-y-4">
                         <div className="flex items-center justify-between gap-4">
                           <div className="inline-flex items-center gap-2 text-white font-semibold text-sm">
                             <BookOpen className="w-4 h-4 text-[#D4AF37]" />
-                            Training Curriculum
+                            What the Programme Covers
                             <span className="text-xs font-normal text-zinc-400">
-                              ({programme.modules.length} modules)
+                              ({programme.modules.length} core areas)
                             </span>
                           </div>
                           <button
@@ -278,8 +324,8 @@ export default function Purpose() {
                           </button>
                         </div>
 
-                        <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
-                          {visibleModules.map((moduleTitle, index) => (
+                        <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5">
+                          {visibleModules.map((item, index) => (
                             <li
                               key={`${programme.id}-mod-${index + 1}`}
                               className="flex items-start gap-3 text-xs sm:text-sm text-zinc-300 leading-relaxed"
@@ -287,7 +333,10 @@ export default function Purpose() {
                               <span className="shrink-0 w-6 h-6 rounded-md bg-[#121212] border border-[#D4AF37]/30 text-[#D4AF37] text-[11px] font-bold flex items-center justify-center mt-0.5">
                                 {String(index + 1).padStart(2, '0')}
                               </span>
-                              <span>{moduleTitle}</span>
+                              <div>
+                                <span className="font-semibold text-white">{item.title}:</span>{' '}
+                                <span>{item.description}</span>
+                              </div>
                             </li>
                           ))}
                         </ol>
@@ -298,9 +347,20 @@ export default function Purpose() {
                             onClick={() => toggleModules(programme.id)}
                             className="text-xs text-zinc-400 hover:text-[#D4AF37] transition-colors cursor-pointer"
                           >
-                            + {programme.modules.length - 4} more modules in this cohort syllabus
+                            + {programme.modules.length - 4} more programme topics
                           </button>
                         )}
+                      </div>
+
+                      {/* Outcome & Core Message */}
+                      <div className="space-y-3 bg-[#141417] border border-white/10 rounded-2xl p-5">
+                        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                          {programme.closingNote}
+                        </p>
+                        <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed border-l-2 border-[#D4AF37] pl-3">
+                          <span className="font-semibold text-[#D4AF37]">The message is simple:</span>{' '}
+                          {programme.coreMessage}
+                        </p>
                       </div>
 
                       {/* Actions */}
@@ -309,7 +369,7 @@ export default function Purpose() {
                           to={`/work-with-peace?pathway=Training+%26+Masterclasses&programme=${encodeURIComponent(programme.title)}#enquiry-form`}
                           className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-sm font-bold transition-colors inline-flex items-center gap-2"
                         >
-                          Inquire About Future Editions <ArrowRight className="w-4 h-4" />
+                          Inquire About Upcoming Editions <ArrowRight className="w-4 h-4" />
                         </Link>
                         <button
                           type="button"
@@ -328,7 +388,7 @@ export default function Purpose() {
           </div>
 
           <p className="text-center text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto">
-            More past conferences, workshops, and seminar editions will be added to this archive. Interested in hosting a session or inviting Peace to speak?{' '}
+            More recurring cohorts, conferences, workshops, and seminar editions will be featured here. Interested in joining or hosting a session?{' '}
             <Link to="/work-with-peace" className="text-[#D4AF37] hover:underline font-medium">
               Get in touch
             </Link>

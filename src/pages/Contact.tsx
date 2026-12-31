@@ -1,22 +1,59 @@
 import { useState } from 'react';
-import { Mail, MapPin, Phone, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Mail, MapPin, Phone, CheckCircle2, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
+
+const INITIAL_FORM = {
+  name: '',
+  email: '',
+  whatsapp: '',
+  city: '',
+  country: '',
+  subject: '',
+  message: '',
+};
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    whatsapp: '',
-    city: '',
-    country: '',
-    subject: '',
-    message: '',
-  });
+  const { submitContactMessage } = useContent();
+  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedName, setSubmittedName] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.name && formData.email) {
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const payload = {
+        name: formData.name.trim(),
+        email: formData.email.trim().toLowerCase(),
+        whatsapp: formData.whatsapp.trim(),
+        city: formData.city.trim(),
+        country: formData.country.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+      };
+      await submitContactMessage(payload);
+      setSubmittedName(payload.name);
       setSubmitted(true);
+      setFormData(INITIAL_FORM);
+      fetch('/api/contact-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.startsWith('{')) {
+        setSubmitError('Unable to send your message right now. Please try again shortly.');
+      } else {
+        setSubmitError(msg || 'Please check your details and try again.');
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -86,26 +123,39 @@ export default function Contact() {
                   <CheckCircle2 className="w-12 h-12 text-[#D4AF37] mx-auto" />
                   <h4 className="font-serif text-2xl font-bold text-white">Message Sent Successfully!</h4>
                   <p className="text-sm text-zinc-300">
-                    Thank you, {formData.name}. We have received your message and will respond shortly.
+                    Thank you, {submittedName || 'friend'}. We have received your message and will respond shortly.
                   </p>
                   <button 
-                    onClick={() => setSubmitted(false)}
-                    className="bg-[#D4AF37] text-[#121212] px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#C5A059] transition-colors"
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setSubmitError('');
+                    }}
+                    className="bg-[#D4AF37] text-[#121212] px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#C5A059] transition-colors cursor-pointer"
                   >
                     Send Another Message
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {submitError && (
+                    <div className="bg-red-950/60 border border-red-500/40 text-red-200 text-xs rounded-xl p-3.5 flex items-start gap-2" role="alert">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
                   <div className="space-y-2">
                     <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Your Full Name *</label>
                     <input 
                       type="text"
                       required
+                      maxLength={120}
+                      disabled={submitting}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Samuel Adebayo"
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                     />
                   </div>
 
@@ -115,10 +165,12 @@ export default function Contact() {
                       <input 
                         type="email"
                         required
+                        maxLength={254}
+                        disabled={submitting}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. samuel@example.com"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                       />
                     </div>
                     <div className="space-y-2">
@@ -126,10 +178,12 @@ export default function Contact() {
                       <input 
                         type="tel"
                         required
+                        maxLength={40}
+                        disabled={submitting}
                         value={formData.whatsapp}
                         onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                         placeholder="e.g. +234 800 000 0000"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                       />
                     </div>
                   </div>
@@ -140,10 +194,12 @@ export default function Contact() {
                       <input 
                         type="text"
                         required
+                        maxLength={100}
+                        disabled={submitting}
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         placeholder="e.g. Uyo"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                       />
                     </div>
                     <div className="space-y-2">
@@ -151,10 +207,12 @@ export default function Contact() {
                       <input 
                         type="text"
                         required
+                        maxLength={100}
+                        disabled={submitting}
                         value={formData.country}
                         onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                         placeholder="e.g. Nigeria"
-                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                       />
                     </div>
                   </div>
@@ -164,10 +222,12 @@ export default function Contact() {
                     <input 
                       type="text"
                       required
+                      maxLength={200}
+                      disabled={submitting}
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="e.g. General enquiry or media feature"
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                     />
                   </div>
 
@@ -176,18 +236,29 @@ export default function Contact() {
                     <textarea 
                       required
                       rows={5}
+                      maxLength={5000}
+                      disabled={submitting}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Write your message here..."
-                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                     ></textarea>
                   </div>
 
                   <button 
                     type="submit"
-                    className="w-full bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] py-4 rounded-xl font-bold text-sm shadow-xl transition-all flex items-center justify-center gap-2"
+                    disabled={submitting}
+                    className="w-full bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] py-4 rounded-xl font-bold text-sm shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    Send Message <ArrowRight className="w-4 h-4" />
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" /> Sending Message...
+                      </>
+                    ) : (
+                      <>
+                        Send Message <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}

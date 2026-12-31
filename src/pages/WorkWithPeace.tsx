@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { 
   Sprout, TrendingUp, Award, BookOpen, Users, Building2, 
-  Heart, Sparkles, Mail, CheckCircle2, ArrowRight 
+  Heart, Sparkles, Mail, CheckCircle2, ArrowRight, Loader2, AlertCircle
 } from 'lucide-react';
+import { useContent } from '../context/ContentContext';
 
 const PATHWAYS = [
   { title: 'Agronomic Consulting', icon: Sprout, desc: 'Practical guidance on greenhouse setup, hydroponics, crop nutrition, fertigation, and yield optimization.' },
@@ -28,14 +29,16 @@ export default function WorkWithPeace() {
       ? requestedPathway
       : 'Agronomic Consulting';
 
-  const [formData, setFormData] = useState({
+  const { submitEngagementRequest } = useContent();
+
+  const createEmptyForm = (pathway: string, programme = '') => ({
     fullName: '',
     email: '',
     whatsapp: '',
     city: '',
     country: '',
     organization: '',
-    engagementType: initialPathway,
+    engagementType: pathway,
     message: '',
     eventName: '',
     eventDate: '',
@@ -65,14 +68,14 @@ export default function WorkWithPeace() {
     mentorshipSchedule: '',
     mentorshipGoals: '',
     trainingProgramme:
-      initialPathway === 'Training & Masterclasses' ? requestedProgramme : '',
+      pathway === 'Training & Masterclasses' ? programme : '',
     trainingParticipation: 'Individual Attendee / Future Cohort Waitlist',
     trainingFormat: 'Virtual',
     trainingTimeline: '',
     trainingDetails: '',
     bankPartnershipType: 'Event / Edition Sponsorship',
     bankProgramme:
-      initialPathway === 'B.A.N.K. of A Woman Partnerships' ? requestedProgramme : '',
+      pathway === 'B.A.N.K. of A Woman Partnerships' ? programme : '',
     bankSupportType: 'Financial Sponsorship',
     bankTimeline: '',
     bankProposal: '',
@@ -82,6 +85,15 @@ export default function WorkWithPeace() {
     mediaTimeline: '',
     mediaDetails: '',
   });
+
+  const [formData, setFormData] = useState(() => createEmptyForm(initialPathway, requestedProgramme));
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submittedSummary, setSubmittedSummary] = useState<{
+    fullName: string;
+    email: string;
+    engagementType: string;
+  } | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const isSpeaking = formData.engagementType === 'Speaking Engagements';
@@ -119,10 +131,112 @@ export default function WorkWithPeace() {
     }
   }, [requestedPathway, requestedProgramme, location.hash]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildEngagementDetails = (): string => {
+    const lines: string[] = [];
+    const pushLine = (label: string, val: string) => {
+      const trimmed = val.trim();
+      if (trimmed) {
+        lines.push(`${label}: ${trimmed}`);
+      }
+    };
+
+    if (isSpeaking) {
+      pushLine('Event Name & Theme', formData.eventName);
+      pushLine('Event Date & Time', formData.eventDate);
+      pushLine('Event Format', formData.eventFormat);
+      pushLine('Speaking Role', formData.speakingRole);
+      pushLine('Venue / Platform & Location', formData.eventVenue);
+      pushLine('Expected Audience Profile & Size', formData.audienceProfile);
+      pushLine('Proposed Topic & Session Duration', formData.sessionTopic);
+      pushLine('Key Takeaways, Objectives & Logistics', formData.speakingGoals);
+    } else if (isAgronomic) {
+      pushLine('Farm / Project Stage', formData.farmStage);
+      pushLine('Production System', formData.productionSystem);
+      pushLine('Primary Crops of Focus', formData.primaryCrops);
+      pushLine('Farm Size / Greenhouse Dimensions', formData.farmSize);
+      pushLine('Challenges, Technical Support Needed & Timeline', formData.agronomicNeeds);
+    } else if (isAgribusiness) {
+      pushLine('Business Stage', formData.businessStage);
+      pushLine('Primary Focus Area', formData.advisoryFocus);
+      pushLine('Core Products / Value Chain', formData.coreProducts);
+      pushLine('Preferred Format & Timeline', formData.advisoryTimeline);
+      pushLine('Current Bottlenecks, Revenue Goals & Objectives', formData.businessObjectives);
+    } else if (isKalonePartnership) {
+      pushLine('Partnership Type', formData.kalonePartnershipType);
+      pushLine('Product(s) of Interest', formData.kaloneProducts);
+      pushLine('Estimated Order Volume / Frequency', formData.kaloneVolume);
+      pushLine('Delivery Location / Target Market', formData.kaloneMarket);
+      pushLine('Partnership Proposal, Logistics & Timeline', formData.kaloneProposal);
+    } else if (isMentorship) {
+      pushLine('Coaching / Mentorship Focus', formData.mentorshipFocus);
+      pushLine('Preferred Session Format', formData.mentorshipFormat);
+      pushLine('Preferred Days / Availability', formData.mentorshipSchedule);
+      pushLine('Current Stage, Challenges & Coaching Goals', formData.mentorshipGoals);
+    } else if (isTraining) {
+      pushLine('Programme / Edition of Interest', formData.trainingProgramme);
+      pushLine('Enquiry Type', formData.trainingParticipation);
+      pushLine('Preferred Format', formData.trainingFormat);
+      pushLine('Expected Group Size / Target Timeline', formData.trainingTimeline);
+      pushLine('Questions, Learning Goals & Cohort Details', formData.trainingDetails);
+    } else if (isBankPartnership) {
+      pushLine('Partnership / Sponsorship Type', formData.bankPartnershipType);
+      pushLine('Initiative / Edition of Interest', formData.bankProgramme);
+      pushLine('Contribution / Support Type', formData.bankSupportType);
+      pushLine('Target Timeline / Upcoming Edition', formData.bankTimeline);
+      pushLine('Partnership Proposal, Impact Goals & Details', formData.bankProposal);
+    } else if (isMediaCollab) {
+      pushLine('Collaboration Type', formData.mediaCollabType);
+      pushLine('Publication, Platform or Brand Name', formData.mediaOutlet);
+      pushLine('Target Audience / Distribution Channels', formData.mediaChannels);
+      pushLine('Proposed Publish Date / Campaign Timeline', formData.mediaTimeline);
+      pushLine('Topic / Campaign Brief, Deliverables & Terms', formData.mediaDetails);
+    } else {
+      pushLine('Project Details & Objectives', formData.message);
+    }
+
+    return lines.join('\n').slice(0, 8000);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.fullName && formData.email) {
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const details = buildEngagementDetails();
+      const payload = {
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim().toLowerCase(),
+        whatsapp: formData.whatsapp.trim(),
+        city: formData.city.trim(),
+        country: formData.country.trim(),
+        organization: formData.organization.trim(),
+        engagementType: formData.engagementType,
+        details,
+      };
+      await submitEngagementRequest(payload);
+      setSubmittedSummary({
+        fullName: payload.fullName,
+        email: payload.email,
+        engagementType: payload.engagementType,
+      });
       setSubmitted(true);
+      setFormData(createEmptyForm(payload.engagementType));
+      fetch('/api/enquiry-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.startsWith('{')) {
+        setSubmitError('Unable to submit your engagement request right now. Please try again shortly.');
+      } else {
+        setSubmitError(msg || 'Please review your engagement details and try again.');
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -214,27 +328,43 @@ export default function WorkWithPeace() {
               <CheckCircle2 className="w-12 h-12 text-[#D4AF37] mx-auto" />
               <h4 className="font-serif text-2xl font-bold text-white">Enquiry Received Successfully!</h4>
               <p className="text-sm text-zinc-300 max-w-md mx-auto">
-                Thank you, {formData.fullName}. Your request for <strong className="text-white">{formData.engagementType}</strong> has been logged. Peace’s executive office will review it and reach out via {formData.email}.
+                Thank you, {submittedSummary?.fullName || 'friend'}. Your request for{' '}
+                <strong className="text-white">{submittedSummary?.engagementType || formData.engagementType}</strong>{' '}
+                has been logged. Peace’s executive office will review it and reach out via{' '}
+                {submittedSummary?.email || 'your email'}.
               </p>
               <button 
-                onClick={() => setSubmitted(false)}
-                className="bg-[#D4AF37] text-[#121212] px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#C5A059] transition-colors"
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setSubmitError('');
+                }}
+                className="bg-[#D4AF37] text-[#121212] px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-[#C5A059] transition-colors cursor-pointer"
               >
                 Submit Another Enquiry
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              {submitError && (
+                <div className="bg-red-950/60 border border-red-500/40 text-red-200 text-xs rounded-xl p-3.5 flex items-start gap-2" role="alert">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Full Name *</label>
                   <input 
                     type="text"
                     required
+                    maxLength={120}
+                    disabled={submitting}
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="e.g. Dr. Amina Bello"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
@@ -242,10 +372,12 @@ export default function WorkWithPeace() {
                   <input 
                     type="email"
                     required
+                    maxLength={254}
+                    disabled={submitting}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="e.g. amina@company.com"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -256,10 +388,12 @@ export default function WorkWithPeace() {
                   <input 
                     type="tel"
                     required
+                    maxLength={40}
+                    disabled={submitting}
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                     placeholder="e.g. +234 800 000 0000"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
@@ -267,10 +401,12 @@ export default function WorkWithPeace() {
                   <input 
                     type="text"
                     required
+                    maxLength={100}
+                    disabled={submitting}
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     placeholder="e.g. Uyo"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
@@ -278,10 +414,12 @@ export default function WorkWithPeace() {
                   <input 
                     type="text"
                     required
+                    maxLength={100}
+                    disabled={submitting}
                     value={formData.country}
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                     placeholder="e.g. Nigeria"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -291,10 +429,12 @@ export default function WorkWithPeace() {
                   <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Organization / Farm Name</label>
                   <input 
                     type="text"
+                    maxLength={150}
+                    disabled={submitting}
                     value={formData.organization}
                     onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                     placeholder="e.g. GreenFields Agro Ltd"
-                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121212] text-white placeholder-zinc-500 px-4 py-3 rounded-xl text-sm border border-white/25 focus:outline-none focus:border-[#D4AF37] disabled:opacity-60"
                   />
                 </div>
                 <div className="space-y-2">
@@ -1054,9 +1194,18 @@ export default function WorkWithPeace() {
 
               <button 
                 type="submit"
-                className="w-full bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] py-4 rounded-xl font-bold text-sm shadow-xl transition-all flex items-center justify-center gap-2"
+                disabled={submitting}
+                className="w-full bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] py-4 rounded-xl font-bold text-sm shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                Submit Engagement Request <ArrowRight className="w-4 h-4" />
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" /> Submitting Request...
+                  </>
+                ) : (
+                  <>
+                    Submit Engagement Request <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
               </button>
             </form>
           )}

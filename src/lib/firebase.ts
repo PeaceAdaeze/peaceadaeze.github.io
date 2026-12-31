@@ -130,6 +130,7 @@ export async function runPublicQuery(
     direction?: 'ASCENDING' | 'DESCENDING';
     limit?: number;
     timeoutMs?: number;
+    whereBoolean?: { fieldPath: string; value: boolean };
   },
 ): Promise<PublicFirestoreDoc[] | null> {
   if (isBrowserOffline()) {
@@ -142,6 +143,15 @@ export async function runPublicQuery(
   const structuredQuery: Record<string, unknown> = {
     from: [{ collectionId }],
   };
+  if (options?.whereBoolean) {
+    structuredQuery.where = {
+      fieldFilter: {
+        field: { fieldPath: options.whereBoolean.fieldPath },
+        op: 'EQUAL',
+        value: { booleanValue: options.whereBoolean.value },
+      },
+    };
+  }
   if (options?.orderByField) {
     structuredQuery.orderBy = [
       {

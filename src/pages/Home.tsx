@@ -30,8 +30,8 @@ export default function Home() {
         <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] px-6 pt-6 pb-[20px] sm:p-12 lg:p-16 xl:p-20 min-h-[515px] sm:min-h-[500px] lg:min-h-[560px] flex items-end sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
           
           {/* Responsive Background Media Behind Text (Still Image on Mobile, Video on Desktop/Tablet) */}
-          <div className="absolute inset-0 -translate-x-[10px] z-0 overflow-hidden pointer-events-none">
-            <div className="w-full h-full flex items-start justify-center md:justify-end scale-[1.32] origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
+          <div className="absolute inset-0 md:-translate-x-[10px] z-0 overflow-hidden pointer-events-none">
+            <div className="w-full h-full flex items-start justify-center md:justify-end scale-100 origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
               {isDesktop ? (
                 <video 
                   src={`${import.meta.env.BASE_URL}assets/aistudio/VID-20261204-WA0006_f7dc0506.mp4`} 
@@ -43,10 +43,12 @@ export default function Home() {
                 />
               ) : (
                 <img 
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/hero_mobile_still.jpg`} 
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/peac_41d4f1b0.jpeg`} 
                   alt="Peace Adaeze Anyaeriuba" 
-                  referrerPolicy="no-referrer"
-                  className="w-full h-auto min-h-[120%] object-cover object-top -translate-y-[calc(15.4%-11px)]"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-[center_72%]"
                 />
               )}
             </div>

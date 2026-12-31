@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import UpcomingProgrammeModal from './UpcomingProgrammeModal';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -28,6 +29,7 @@ export default function Layout({ children }: LayoutProps) {
         {children}
       </main>
       <Footer />
+      <UpcomingProgrammeModal />
     </div>
   );
 }

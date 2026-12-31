@@ -21,8 +21,21 @@ import {
   Mail,
   Download,
   RefreshCw,
+  Inbox,
+  MapPin,
+  Phone,
+  Briefcase,
+  Building2,
+  Megaphone,
+  Calendar,
+  Radio,
+  EyeOff,
 } from 'lucide-react';
-import { useContent, NewsletterSubscriberItem } from '../context/ContentContext';
+import {
+  useContent,
+  NewsletterSubscriberItem,
+  UpcomingProgrammeItem,
+} from '../context/ContentContext';
 import { Article, Book } from '../data/content';
 import { OWNER_EMAILS } from '../lib/firebase';
 import { compressImageToDataUrl } from '../utils/imageCompression';
@@ -67,6 +80,12 @@ export default function Admin() {
     comments,
     subscribers,
     subscribersLoading,
+    contactMessages,
+    contactMessagesLoading,
+    engagementRequests,
+    engagementRequestsLoading,
+    adminProgrammes,
+    adminProgrammesLoading,
     loading,
     user,
     authReady,
@@ -83,13 +102,25 @@ export default function Admin() {
     deleteComment,
     fetchSubscribers,
     deleteSubscriber,
+    fetchContactMessages,
+    deleteContactMessage,
+    fetchEngagementRequests,
+    deleteEngagementRequest,
+    fetchAdminProgrammes,
+    addUpcomingProgramme,
+    updateUpcomingProgramme,
+    setProgrammeLiveStatus,
+    deleteUpcomingProgramme,
   } = useContent();
 
   const [searchParams, setSearchParams] = useSearchParams();
   const bookFormRef = useRef<HTMLFormElement | null>(null);
   const articleFormRef = useRef<HTMLFormElement | null>(null);
+  const programmeFormRef = useRef<HTMLFormElement | null>(null);
 
-  const [activeTab, setActiveTab] = useState<'books' | 'articles' | 'comments' | 'subscribers'>('books');
+  const [activeTab, setActiveTab] = useState<
+    'books' | 'articles' | 'programmes' | 'comments' | 'subscribers' | 'messages' | 'enquiries'
+  >('books');
   const [authError, setAuthError] = useState('');
   const [signingIn, setSigningIn] = useState(false);
 
@@ -120,11 +151,29 @@ export default function Admin() {
   const [articleSubmitting, setArticleSubmitting] = useState(false);
   const [articleImageBusy, setArticleImageBusy] = useState(false);
 
+  // Upcoming programme form state
+  const [editingProgrammeId, setEditingProgrammeId] = useState<string | null>(null);
+  const [progTitle, setProgTitle] = useState('');
+  const [progSubtitle, setProgSubtitle] = useState('');
+  const [progSchedule, setProgSchedule] = useState('');
+  const [progLocation, setProgLocation] = useState('');
+  const [progDetails, setProgDetails] = useState('');
+  const [progRegUrl, setProgRegUrl] = useState('');
+  const [progRegLabel, setProgRegLabel] = useState('Register Now');
+  const [progAdditionalInfo, setProgAdditionalInfo] = useState('');
+  const [progFlyerImage, setProgFlyerImage] = useState('');
+  const [progSubmitting, setProgSubmitting] = useState(false);
+  const [progImageBusy, setProgImageBusy] = useState(false);
+  const [togglingLiveId, setTogglingLiveId] = useState<string | null>(null);
+
   // Delete confirmation & feedback
   const [confirmDeleteBookId, setConfirmDeleteBookId] = useState<string | null>(null);
   const [confirmDeleteArticleId, setConfirmDeleteArticleId] = useState<string | null>(null);
+  const [confirmDeleteProgrammeId, setConfirmDeleteProgrammeId] = useState<string | null>(null);
   const [confirmDeleteCommentId, setConfirmDeleteCommentId] = useState<string | null>(null);
   const [confirmDeleteSubscriberId, setConfirmDeleteSubscriberId] = useState<string | null>(null);
+  const [confirmDeleteMessageId, setConfirmDeleteMessageId] = useState<string | null>(null);
+  const [confirmDeleteEnquiryId, setConfirmDeleteEnquiryId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
@@ -151,6 +200,19 @@ export default function Admin() {
     setArticleExcerpt('');
     setArticleContent('');
     setArticleImage('');
+  };
+
+  const resetProgrammeForm = () => {
+    setEditingProgrammeId(null);
+    setProgTitle('');
+    setProgSubtitle('');
+    setProgSchedule('');
+    setProgLocation('');
+    setProgDetails('');
+    setProgRegUrl('');
+    setProgRegLabel('Register Now');
+    setProgAdditionalInfo('');
+    setProgFlyerImage('');
   };
 
   const startEditBook = (book: Book) => {
@@ -190,6 +252,25 @@ export default function Admin() {
     }, 50);
   };
 
+  const startEditProgramme = (programme: UpcomingProgrammeItem) => {
+    setActiveTab('programmes');
+    setEditingProgrammeId(programme.id);
+    setProgTitle(programme.title);
+    setProgSubtitle(programme.subtitle || '');
+    setProgSchedule(programme.schedule || '');
+    setProgLocation(programme.location || '');
+    setProgDetails(programme.details);
+    setProgRegUrl(programme.registrationUrl || '');
+    setProgRegLabel(programme.registrationLabel || 'Register Now');
+    setProgAdditionalInfo(programme.additionalInfo || '');
+    setProgFlyerImage(programme.flyerImage);
+    setConfirmDeleteProgrammeId(null);
+    setStatusMessage(null);
+    setTimeout(() => {
+      programmeFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
+
   useEffect(() => {
     const editBookParam = searchParams.get('editBook');
     const editArticleParam = searchParams.get('editArticle');
@@ -217,7 +298,24 @@ export default function Admin() {
     fetchSubscribers().catch((err) => {
       console.warn('Unable to load subscribers:', err);
     });
-  }, [authReady, isAdmin, adminChecked, fetchSubscribers]);
+    fetchContactMessages().catch((err) => {
+      console.warn('Unable to load contact messages:', err);
+    });
+    fetchEngagementRequests().catch((err) => {
+      console.warn('Unable to load engagement requests:', err);
+    });
+    fetchAdminProgrammes().catch((err) => {
+      console.warn('Unable to load upcoming programmes:', err);
+    });
+  }, [
+    authReady,
+    isAdmin,
+    adminChecked,
+    fetchSubscribers,
+    fetchContactMessages,
+    fetchEngagementRequests,
+    fetchAdminProgrammes,
+  ]);
 
   const handleSignIn = async () => {
     setAuthError('');
@@ -265,6 +363,25 @@ export default function Admin() {
       });
     } finally {
       setArticleImageBusy(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleProgrammeFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setProgImageBusy(true);
+    setStatusMessage(null);
+    try {
+      const compressed = await compressImageToDataUrl(file);
+      setProgFlyerImage(compressed);
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Could not process the selected programme flier.',
+      });
+    } finally {
+      setProgImageBusy(false);
       e.target.value = '';
     }
   };
@@ -473,6 +590,178 @@ export default function Admin() {
     }
   };
 
+  const handleRefreshMessages = async () => {
+    setStatusMessage(null);
+    try {
+      await fetchContactMessages();
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to refresh contact messages.',
+      });
+    }
+  };
+
+  const handleDeleteMessage = async (messageId: string) => {
+    setStatusMessage(null);
+    setDeletingId(messageId);
+    try {
+      await deleteContactMessage(messageId);
+      setConfirmDeleteMessageId(null);
+      setStatusMessage({
+        type: 'success',
+        text: 'Message removed from the inbox.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to remove message.',
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleRefreshEnquiries = async () => {
+    setStatusMessage(null);
+    try {
+      await fetchEngagementRequests();
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to refresh engagement requests.',
+      });
+    }
+  };
+
+  const handleDeleteEnquiry = async (requestId: string) => {
+    setStatusMessage(null);
+    setDeletingId(requestId);
+    try {
+      await deleteEngagementRequest(requestId);
+      setConfirmDeleteEnquiryId(null);
+      setStatusMessage({
+        type: 'success',
+        text: 'Engagement request removed.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to remove engagement request.',
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleSaveProgramme = async (publishLive: boolean) => {
+    setStatusMessage(null);
+
+    if (!progTitle.trim() || !progDetails.trim()) {
+      setStatusMessage({
+        type: 'error',
+        text: 'Please enter the programme title and details before saving.',
+      });
+      return;
+    }
+
+    if (!progFlyerImage.trim()) {
+      setStatusMessage({
+        type: 'error',
+        text: 'Please upload the programme flier or paste an image URL.',
+      });
+      return;
+    }
+
+    setProgSubmitting(true);
+    try {
+      const payload = {
+        title: progTitle.trim(),
+        subtitle: progSubtitle.trim(),
+        schedule: progSchedule.trim(),
+        location: progLocation.trim(),
+        details: progDetails.trim(),
+        registrationUrl: progRegUrl.trim(),
+        registrationLabel: progRegLabel.trim() || 'Register Now',
+        additionalInfo: progAdditionalInfo.trim(),
+        flyerImage: progFlyerImage.trim(),
+        isLive: publishLive,
+      };
+
+      if (editingProgrammeId) {
+        await updateUpcomingProgramme(editingProgrammeId, payload);
+        resetProgrammeForm();
+        setStatusMessage({
+          type: 'success',
+          text: publishLive
+            ? 'Programme updated and is now LIVE! Visitors will see the announcement popup when they open the website.'
+            : 'Programme updated and saved as a draft (not currently shown to visitors).',
+        });
+      } else {
+        await addUpcomingProgramme(payload);
+        resetProgrammeForm();
+        setStatusMessage({
+          type: 'success',
+          text: publishLive
+            ? 'Programme published LIVE! Its flier and details now pop up automatically for website visitors.'
+            : 'Programme saved as a draft. Click "Go Live" anytime to show the popup on the website.',
+        });
+      }
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to save upcoming programme. Please check your inputs and try again.',
+      });
+    } finally {
+      setProgSubmitting(false);
+    }
+  };
+
+  const handleToggleProgrammeLive = async (programme: UpcomingProgrammeItem) => {
+    setStatusMessage(null);
+    setTogglingLiveId(programme.id);
+    const nextLive = !programme.isLive;
+    try {
+      await setProgrammeLiveStatus(programme.id, nextLive);
+      setStatusMessage({
+        type: 'success',
+        text: nextLive
+          ? `"${programme.title}" is now LIVE! Visitors will see this flier popup when opening the site.`
+          : `"${programme.title}" has been taken offline and will no longer pop up on the site.`,
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to update live status.',
+      });
+    } finally {
+      setTogglingLiveId(null);
+    }
+  };
+
+  const handleDeleteProgramme = async (programmeId: string) => {
+    setStatusMessage(null);
+    setDeletingId(programmeId);
+    try {
+      await deleteUpcomingProgramme(programmeId);
+      setConfirmDeleteProgrammeId(null);
+      if (editingProgrammeId === programmeId) {
+        resetProgrammeForm();
+      }
+      setStatusMessage({
+        type: 'success',
+        text: 'Programme announcement deleted.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to delete programme.',
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   const uniqueSubscribers: NewsletterSubscriberItem[] = (() => {
     const seen = new Set<string>();
     const list: NewsletterSubscriberItem[] = [];
@@ -547,7 +836,7 @@ export default function Admin() {
             </span>
             <h1 className="font-serif text-3xl font-bold text-white">Owner Sign In</h1>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Sign in with the website owner Google account to manage books, articles, comments, and newsletter subscribers.
+              Sign in with the website owner Google account to manage books, articles, comments, subscribers, and contact messages.
             </p>
           </div>
 
@@ -633,7 +922,7 @@ export default function Admin() {
               <ShieldCheck className="w-3.5 h-3.5" /> Owner Content Manager
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              Manage Books, Articles, Comments &amp; Subscribers
+              Manage Books, Articles, Comments, Subscribers &amp; Messages
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400">
               Signed in as <span className="text-white font-medium">{user.email}</span>. Changes appear live across your website immediately.
@@ -712,6 +1001,21 @@ export default function Admin() {
           <button
             type="button"
             onClick={() => {
+              setActiveTab('programmes');
+              setStatusMessage(null);
+            }}
+            className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'programmes'
+                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
+                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+            }`}
+          >
+            <Megaphone className="w-4 h-4" />
+            Programmes ({adminProgrammes.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
               setActiveTab('comments');
               setStatusMessage(null);
             }}
@@ -738,6 +1042,36 @@ export default function Admin() {
           >
             <Mail className="w-4 h-4" />
             Subscribers ({uniqueSubscribers.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('messages');
+              setStatusMessage(null);
+            }}
+            className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'messages'
+                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
+                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+            }`}
+          >
+            <Inbox className="w-4 h-4" />
+            Messages ({contactMessages.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('enquiries');
+              setStatusMessage(null);
+            }}
+            className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'enquiries'
+                ? 'bg-[#D4AF37] text-[#121212] shadow-lg'
+                : 'bg-[#18181B] text-zinc-300 hover:bg-[#27272A] border border-white/10'
+            }`}
+          >
+            <Briefcase className="w-4 h-4" />
+            Enquiries ({engagementRequests.length})
           </button>
         </div>
 
@@ -1479,6 +1813,612 @@ export default function Admin() {
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* CONTACT MESSAGES */}
+        {activeTab === 'messages' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h2 className="font-serif text-xl font-bold text-white">
+                  Contact Messages ({contactMessages.length})
+                </h2>
+                <p className="text-xs text-zinc-400">
+                  Direct enquiries submitted from the Get in Touch form on the Contact page.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleRefreshMessages}
+                  disabled={contactMessagesLoading}
+                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${contactMessagesLoading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            {contactMessagesLoading && contactMessages.length === 0 ? (
+              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                <span>Loading contact messages...</span>
+              </div>
+            ) : contactMessages.length === 0 ? (
+              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+                No contact messages yet. Submissions from the Get in Touch form will appear here automatically.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {contactMessages.map((msg) => (
+                  <div
+                    key={msg.id}
+                    className="bg-[#18181B] border border-white/10 rounded-2xl p-6 space-y-4 shadow-xl"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                      <div className="space-y-1.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
+                          <span className="bg-[#D4AF37]/15 text-[#D4AF37] font-bold px-2.5 py-0.5 rounded-md border border-[#D4AF37]/30">
+                            {msg.subject}
+                          </span>
+                          <span>•</span>
+                          <span>{formatCommentDate(msg.createdAtMs)}</span>
+                        </div>
+                        <h3 className="font-serif text-lg font-bold text-white">{msg.name}</h3>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-300 pt-1">
+                          <a
+                            href={`mailto:${msg.email}`}
+                            className="inline-flex items-center gap-1.5 text-[#D4AF37] hover:underline break-all"
+                          >
+                            <Mail className="w-3.5 h-3.5 shrink-0" />
+                            {msg.email}
+                          </a>
+                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                            <Phone className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                            {msg.whatsapp}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                            {msg.city}, {msg.country}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0 self-end sm:self-start">
+                        <a
+                          href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: ${msg.subject}`)}`}
+                          className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" /> Reply
+                        </a>
+                        {confirmDeleteMessageId === msg.id ? (
+                          <>
+                            <button
+                              type="button"
+                              disabled={deletingId === msg.id}
+                              onClick={() => handleDeleteMessage(msg.id)}
+                              className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+                            >
+                              {deletingId === msg.id ? 'Removing...' : 'Confirm'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteMessageId(null)}
+                              className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteMessageId(msg.id)}
+                            className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="bg-[#121212] border border-white/10 rounded-xl p-4 text-sm text-zinc-200 leading-relaxed whitespace-pre-line break-words">
+                      {msg.message}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ENGAGEMENT REQUESTS */}
+        {activeTab === 'enquiries' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h2 className="font-serif text-xl font-bold text-white">
+                  Engagement Enquiries ({engagementRequests.length})
+                </h2>
+                <p className="text-xs text-zinc-400">
+                  Submissions from the Work With Peace engagement request form across all 9 pathways.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleRefreshEnquiries}
+                  disabled={engagementRequestsLoading}
+                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${engagementRequestsLoading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            {engagementRequestsLoading && engagementRequests.length === 0 ? (
+              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                <span>Loading engagement requests...</span>
+              </div>
+            ) : engagementRequests.length === 0 ? (
+              <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+                No engagement requests yet. Submissions from the Work With Peace form will appear here automatically.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {engagementRequests.map((req) => (
+                  <div
+                    key={req.id}
+                    className="bg-[#18181B] border border-white/10 rounded-2xl p-6 space-y-4 shadow-xl"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                      <div className="space-y-1.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
+                          <span className="bg-[#D4AF37] text-[#121212] font-bold px-2.5 py-0.5 rounded-md">
+                            {req.engagementType}
+                          </span>
+                          <span>•</span>
+                          <span>{formatCommentDate(req.createdAtMs)}</span>
+                          {req.organization && (
+                            <>
+                              <span>•</span>
+                              <span className="inline-flex items-center gap-1 text-zinc-200 font-medium">
+                                <Building2 className="w-3 h-3 text-[#D4AF37]" />
+                                {req.organization}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                        <h3 className="font-serif text-lg font-bold text-white">{req.fullName}</h3>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-300 pt-1">
+                          <a
+                            href={`mailto:${req.email}`}
+                            className="inline-flex items-center gap-1.5 text-[#D4AF37] hover:underline break-all"
+                          >
+                            <Mail className="w-3.5 h-3.5 shrink-0" />
+                            {req.email}
+                          </a>
+                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                            <Phone className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                            {req.whatsapp}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
+                            {req.city}, {req.country}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0 self-end sm:self-start">
+                        <a
+                          href={`mailto:${req.email}?subject=${encodeURIComponent(`Re: ${req.engagementType} Enquiry`)}`}
+                          className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" /> Reply
+                        </a>
+                        {confirmDeleteEnquiryId === req.id ? (
+                          <>
+                            <button
+                              type="button"
+                              disabled={deletingId === req.id}
+                              onClick={() => handleDeleteEnquiry(req.id)}
+                              className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+                            >
+                              {deletingId === req.id ? 'Removing...' : 'Confirm'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteEnquiryId(null)}
+                              className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteEnquiryId(req.id)}
+                            className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="bg-[#121212] border border-white/10 rounded-xl p-4 text-sm text-zinc-200 leading-relaxed whitespace-pre-line break-words">
+                      {req.details}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* UPCOMING PROGRAMMES POPUP MANAGER */}
+        {activeTab === 'programmes' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Add / Edit Upcoming Programme Form */}
+            <form
+              ref={programmeFormRef}
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSaveProgramme(true);
+              }}
+              className="lg:col-span-5 bg-[#18181B] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl scroll-mt-24"
+            >
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2">
+                  {editingProgrammeId ? (
+                    <Pencil className="w-5 h-5 text-[#D4AF37]" />
+                  ) : (
+                    <Megaphone className="w-5 h-5 text-[#D4AF37]" />
+                  )}
+                  <h2 className="font-serif text-xl font-bold text-white">
+                    {editingProgrammeId ? 'Edit Upcoming Programme' : 'New Programme Announcement'}
+                  </h2>
+                </div>
+                {editingProgrammeId && (
+                  <button
+                    type="button"
+                    onClick={resetProgrammeForm}
+                    className="text-xs text-zinc-400 hover:text-white inline-flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded-lg cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" /> Cancel
+                  </button>
+                )}
+              </div>
+
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Upload the event flier and enter the details below. When set to Live, this programme automatically pops up for visitors when they open the website, and they can close it anytime.
+              </p>
+
+              {/* Flier Upload */}
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-zinc-300 block">Programme Flier *</label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="bg-[#121212] hover:bg-[#27272A] border border-[#D4AF37]/40 text-[#D4AF37] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                    {progImageBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                    <span>{progImageBusy ? 'Processing Flier...' : 'Upload Flier Image'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleProgrammeFileChange}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                <input
+                  type="text"
+                  value={progFlyerImage}
+                  onChange={(e) => setProgFlyerImage(e.target.value)}
+                  placeholder="Or paste flier image URL (https://...)"
+                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]"
+                />
+                {progFlyerImage && (
+                  <div className="h-52 rounded-xl overflow-hidden border border-white/10 bg-[#121212] flex items-center justify-center p-2">
+                    <img
+                      src={progFlyerImage}
+                      alt="Programme flier preview"
+                      className="max-h-full w-auto object-contain rounded-lg"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-zinc-300 block">Programme Title *</label>
+                <input
+                  type="text"
+                  required
+                  maxLength={200}
+                  value={progTitle}
+                  onChange={(e) => setProgTitle(e.target.value)}
+                  placeholder="e.g., Find Purpose Before Love Finds You"
+                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-zinc-300 block">Subtitle / Tagline</label>
+                <input
+                  type="text"
+                  maxLength={250}
+                  value={progSubtitle}
+                  onChange={(e) => setProgSubtitle(e.target.value)}
+                  placeholder="e.g., A Three-Week Coaching Programme for Singles"
+                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-zinc-300 block">Date &amp; Time</label>
+                  <input
+                    type="text"
+                    maxLength={150}
+                    value={progSchedule}
+                    onChange={(e) => setProgSchedule(e.target.value)}
+                    placeholder="e.g., May 4 – May 25, 2026 · 7 PM WAT"
+                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-zinc-300 block">Venue / Mode</label>
+                  <input
+                    type="text"
+                    maxLength={150}
+                    value={progLocation}
+                    onChange={(e) => setProgLocation(e.target.value)}
+                    placeholder="e.g., Virtual (Zoom) or Lagos"
+                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-zinc-300 block">Programme Details *</label>
+                <textarea
+                  required
+                  rows={5}
+                  maxLength={8000}
+                  value={progDetails}
+                  onChange={(e) => setProgDetails(e.target.value)}
+                  placeholder="Describe what participants will learn, who it is for, and key highlights..."
+                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="sm:col-span-2 space-y-1.5">
+                  <label className="text-xs font-semibold text-zinc-300 block">Registration Link</label>
+                  <input
+                    type="text"
+                    maxLength={500}
+                    value={progRegUrl}
+                    onChange={(e) => setProgRegUrl(e.target.value)}
+                    placeholder="https://selar.com/... or /work-with-peace"
+                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-zinc-300 block">Button Label</label>
+                  <input
+                    type="text"
+                    maxLength={60}
+                    value={progRegLabel}
+                    onChange={(e) => setProgRegLabel(e.target.value)}
+                    placeholder="Register Now"
+                    className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-zinc-300 block">
+                  Additional Registration Info (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  maxLength={1000}
+                  value={progAdditionalInfo}
+                  onChange={(e) => setProgAdditionalInfo(e.target.value)}
+                  placeholder="Fee, payment instructions, WhatsApp contact, or early-bird notes..."
+                  className="w-full bg-[#121212] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={progSubmitting || progImageBusy}
+                  className="flex-1 min-w-[160px] bg-[#D4AF37] hover:bg-[#C5A059] disabled:opacity-60 text-[#121212] font-bold py-3.5 px-4 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                >
+                  {progSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" /> Saving...
+                    </>
+                  ) : (
+                    <>
+                      <Radio className="w-4 h-4" /> Go Live Now
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  disabled={progSubmitting || progImageBusy}
+                  onClick={() => handleSaveProgramme(false)}
+                  className="bg-white/10 hover:bg-white/20 disabled:opacity-60 text-white font-semibold px-4 py-3.5 rounded-xl text-sm transition-colors cursor-pointer"
+                >
+                  Save Draft
+                </button>
+              </div>
+            </form>
+
+            {/* Saved Programmes List */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <h2 className="font-serif text-xl font-bold text-white">Upcoming Programmes</h2>
+                  <p className="text-xs text-zinc-400">
+                    {adminProgrammes.some((p) => p.isLive)
+                      ? `${adminProgrammes.filter((p) => p.isLive).length} live announcement currently popping up for site visitors.`
+                      : 'No announcement is currently live. Click Go Live on any programme to show the site popup.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => fetchAdminProgrammes()}
+                  disabled={adminProgrammesLoading}
+                  className="bg-[#18181B] hover:bg-[#27272A] disabled:opacity-60 text-zinc-200 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${adminProgrammesLoading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </button>
+              </div>
+
+              {adminProgrammesLoading && adminProgrammes.length === 0 ? (
+                <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-300 text-sm">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                  <span>Loading programmes...</span>
+                </div>
+              ) : adminProgrammes.length === 0 ? (
+                <div className="bg-[#18181B] border border-white/10 rounded-3xl p-10 text-center text-zinc-400 text-sm">
+                  No programme announcements yet. Upload a flier and add details on the left, then click Go Live Now.
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {adminProgrammes.map((programme) => (
+                    <div
+                      key={programme.id}
+                      className={`bg-[#18181B] border rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl transition-colors ${
+                        programme.isLive
+                          ? 'border-emerald-500/40'
+                          : editingProgrammeId === programme.id
+                            ? 'border-[#D4AF37]'
+                            : 'border-white/10'
+                      }`}
+                    >
+                      <div className="flex flex-col sm:flex-row gap-4 items-start justify-between">
+                        <div className="flex items-start gap-4 min-w-0 flex-1">
+                          <img
+                            src={programme.flyerImage}
+                            alt={programme.title}
+                            referrerPolicy="no-referrer"
+                            className="w-20 h-28 rounded-xl object-contain shrink-0 border border-white/10 bg-[#121212] p-1"
+                          />
+                          <div className="space-y-1.5 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span
+                                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${
+                                  programme.isLive
+                                    ? 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40'
+                                    : 'bg-[#121212] text-zinc-400 border-white/15'
+                                }`}
+                              >
+                                {programme.isLive ? 'Live on Site' : 'Draft'}
+                              </span>
+                              {programme.schedule && (
+                                <span className="text-[11px] text-zinc-300 inline-flex items-center gap-1">
+                                  <Calendar className="w-3 h-3 text-[#D4AF37]" />
+                                  {programme.schedule}
+                                </span>
+                              )}
+                              {programme.location && (
+                                <span className="text-[11px] text-zinc-400 inline-flex items-center gap-1">
+                                  <MapPin className="w-3 h-3 text-[#D4AF37]" />
+                                  {programme.location}
+                                </span>
+                              )}
+                            </div>
+
+                            <h3 className="font-serif text-lg font-bold text-white">{programme.title}</h3>
+                            {programme.subtitle && (
+                              <p className="text-xs text-[#D4AF37] font-medium">{programme.subtitle}</p>
+                            )}
+                            <p className="text-xs text-zinc-400 line-clamp-2">{programme.details}</p>
+
+                            {programme.registrationUrl && (
+                              <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
+                                <span className="text-zinc-300 font-semibold">
+                                  {programme.registrationLabel || 'Register Now'}:
+                                </span>
+                                <span className="truncate max-w-xs text-[#D4AF37]">
+                                  {programme.registrationUrl}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-start">
+                          <button
+                            type="button"
+                            disabled={togglingLiveId === programme.id}
+                            onClick={() => handleToggleProgrammeLive(programme)}
+                            className={`text-xs font-bold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+                              programme.isLive
+                                ? 'bg-amber-950/60 hover:bg-amber-900/70 text-amber-200 border border-amber-500/40'
+                                : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md'
+                            }`}
+                          >
+                            {togglingLiveId === programme.id ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : programme.isLive ? (
+                              <EyeOff className="w-3.5 h-3.5" />
+                            ) : (
+                              <Radio className="w-3.5 h-3.5" />
+                            )}
+                            {programme.isLive ? 'Take Offline' : 'Go Live'}
+                          </button>
+
+                          {confirmDeleteProgrammeId === programme.id ? (
+                            <>
+                              <button
+                                type="button"
+                                disabled={deletingId === programme.id}
+                                onClick={() => handleDeleteProgramme(programme.id)}
+                                className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+                              >
+                                {deletingId === programme.id ? 'Deleting...' : 'Confirm'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteProgrammeId(null)}
+                                className="bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-semibold px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => startEditProgramme(programme)}
+                                className="bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <Pencil className="w-3.5 h-3.5" /> Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteProgrammeId(programme.id)}
+                                className="bg-red-950/50 hover:bg-red-900/70 text-red-300 border border-red-500/30 text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" /> Delete
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
       </div>
