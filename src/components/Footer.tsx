@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Linkedin, Instagram, Facebook, Mail, CheckCircle2, Loader2 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
@@ -9,6 +9,15 @@ export default function Footer() {
   const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const [subscribeError, setSubscribeError] = useState('');
+
+  useEffect(() => {
+    if (subscribed || subscribeError) {
+      const el = document.getElementById('newsletter-banner');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }, [subscribed, subscribeError]);
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +52,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Newsletter Banner */}
-        <div className="bg-[#234131] rounded-2xl p-8 mb-16 border border-[#B69A5A]/30 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+        <div id="newsletter-banner" className="bg-[#234131] rounded-2xl p-8 mb-16 border border-[#B69A5A]/30 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
           <div className="space-y-2 text-center lg:text-left">
             <span className="text-[#B69A5A] text-xs font-semibold uppercase tracking-widest block">
               Join 18,000+ Agricultural & Personal Growth Enthusiasts

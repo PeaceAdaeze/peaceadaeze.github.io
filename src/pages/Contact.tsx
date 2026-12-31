@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Mail, MapPin, Phone, CheckCircle2, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 
@@ -19,6 +19,15 @@ export default function Contact() {
   const [submittedName, setSubmittedName] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
+
+  useEffect(() => {
+    if (submitted || submitError) {
+      const el = document.getElementById('contact-notification');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }, [submitted, submitError]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,7 +126,7 @@ export default function Contact() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-white text-[#252A25] rounded-3xl p-8 sm:p-12 shadow-2xl border border-[#1B3527]/10">
+            <div id="contact-notification" className="bg-white text-[#252A25] rounded-3xl p-8 sm:p-12 shadow-2xl border border-[#1B3527]/10">
               {submitted ? (
                 <div className="bg-[#F8F7F0] text-[#252A25] p-8 rounded-2xl text-center space-y-4 border border-[#B69A5A]">
                   <CheckCircle2 className="w-12 h-12 text-[#7A5E25] mx-auto" />

@@ -106,6 +106,15 @@ export default function WorkWithPeace() {
   const isMediaCollab = formData.engagementType === 'Media & Brand Collaborations';
 
   useEffect(() => {
+    if (submitted || submitError) {
+      const formElement = document.getElementById('enquiry-form');
+      if (formElement) {
+        formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, [submitted, submitError]);
+
+  useEffect(() => {
     const updates: Partial<typeof formData> = {};
     if (requestedPathway && PATHWAYS.some((p) => p.title === requestedPathway)) {
       updates.engagementType = requestedPathway;
