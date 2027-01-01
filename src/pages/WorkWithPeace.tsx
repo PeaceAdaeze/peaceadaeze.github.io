@@ -305,7 +305,7 @@ export default function WorkWithPeace() {
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className={`font-serif text-lg font-bold ${isSelected ? 'text-[#F8F7F0]' : 'text-[#1B3527]'}`}>{path.title}</h3>
-                  <p className={`text-xs ${isSelected ? 'text-[#D6DDD6]' : 'text-zinc-600'}`}>{path.desc}</p>
+                  <p className={`text-xs text-justify ${isSelected ? 'text-[#D6DDD6]' : 'text-zinc-600'}`}>{path.desc}</p>
                 </div>
                 <div className="pt-4 flex items-center justify-between text-xs font-semibold">
                   <span className={isSelected ? 'text-[#B69A5A]' : 'text-zinc-600'}>

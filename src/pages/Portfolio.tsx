@@ -93,7 +93,7 @@ export default function Portfolio() {
                   <h3 className="font-serif text-2xl font-bold text-[#1B3527] group-hover:text-[#7A5E25] transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-[#4A554C] leading-relaxed whitespace-pre-line">{project.overview}</p>
+                  <p className="text-sm text-[#4A554C] leading-relaxed whitespace-pre-line text-justify">{project.overview}</p>
                 </div>
 
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
@@ -147,17 +147,17 @@ export default function Portfolio() {
               
               <div className="space-y-2">
                 <h4 className="font-serif font-bold text-lg text-[#7A5E25]">Project Overview</h4>
-                <p className="text-sm text-[#252A25] leading-relaxed whitespace-pre-line">{activeProject.overview}</p>
+                <p className="text-sm text-[#252A25] leading-relaxed whitespace-pre-line text-justify">{activeProject.overview}</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-[#EEF1E8]/60 p-5 rounded-2xl space-y-2 border border-[#1B3527]/10">
                   <h4 className="font-serif font-bold text-sm text-[#7A5E25] uppercase">The Challenge</h4>
-                  <p className="text-xs text-[#4A554C] leading-relaxed whitespace-pre-line">{activeProject.challenge}</p>
+                  <p className="text-xs text-[#4A554C] leading-relaxed whitespace-pre-line text-justify">{activeProject.challenge}</p>
                 </div>
                 <div className="bg-[#EEF1E8]/60 p-5 rounded-2xl space-y-2 border border-[#1B3527]/10">
                   <h4 className="font-serif font-bold text-sm text-[#7A5E25] uppercase">Technical Approach</h4>
-                  <p className="text-xs text-[#4A554C] leading-relaxed whitespace-pre-line">{activeProject.technicalApproach}</p>
+                  <p className="text-xs text-[#4A554C] leading-relaxed whitespace-pre-line text-justify">{activeProject.technicalApproach}</p>
                 </div>
               </div>
 

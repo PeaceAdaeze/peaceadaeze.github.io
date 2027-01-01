@@ -163,6 +163,15 @@ export interface EnquiryReplyItem {
   sentAtMs: number;
 }
 
+export interface VisitorLogItem {
+  id: string;
+  path: string;
+  device: 'desktop' | 'mobile' | 'tablet';
+  referrer: string;
+  sessionId: string;
+  createdAtMs: number;
+}
+
 export type NewEngagementRequestInput = {
   fullName: string;
   email: string;
@@ -216,6 +225,8 @@ interface ContentContextValue {
   engagementRequestsLoading: boolean;
   enquiryReplies: EnquiryReplyItem[];
   enquiryRepliesLoading: boolean;
+  visitorLogs: VisitorLogItem[];
+  visitorLogsLoading: boolean;
   liveProgrammes: UpcomingProgrammeItem[];
   liveProgrammesLoaded: boolean;
   adminProgrammes: UpcomingProgrammeItem[];
@@ -255,6 +266,7 @@ interface ContentContextValue {
     message: string;
   }) => Promise<string>;
   deleteEnquiryReply: (replyId: string) => Promise<void>;
+  fetchVisitorLogs: () => Promise<VisitorLogItem[]>;
   fetchAdminProgrammes: () => Promise<UpcomingProgrammeItem[]>;
   addUpcomingProgramme: (input: NewUpcomingProgrammeInput) => Promise<void>;
   updateUpcomingProgramme: (programmeId: string, input: NewUpcomingProgrammeInput) => Promise<void>;
@@ -356,6 +368,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [engagementRequestsLoading, setEngagementRequestsLoading] = useState(false);
   const [enquiryReplies, setEnquiryReplies] = useState<EnquiryReplyItem[]>([]);
   const [enquiryRepliesLoading, setEnquiryRepliesLoading] = useState(false);
+  const [visitorLogs, setVisitorLogs] = useState<VisitorLogItem[]>([]);
+  const [visitorLogsLoading, setVisitorLogsLoading] = useState(false);
   const [liveProgrammes, setLiveProgrammes] = useState<UpcomingProgrammeItem[]>([]);
   const [liveProgrammesLoaded, setLiveProgrammesLoaded] = useState(false);
   const [adminProgrammes, setAdminProgrammes] = useState<UpcomingProgrammeItem[]>([]);
@@ -381,6 +395,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
           setContactMessages([]);
           setEngagementRequests([]);
           setEnquiryReplies([]);
+          setVisitorLogs([]);
           setAdminProgrammes([]);
         }
       } else {
@@ -389,6 +404,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         setContactMessages([]);
         setEngagementRequests([]);
         setEnquiryReplies([]);
+        setVisitorLogs([]);
         setAdminProgrammes([]);
       }
       setAdminChecked(true);
@@ -1237,6 +1253,50 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const fetchVisitorLogs = useCallback(async (): Promise<VisitorLogItem[]> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser || !currentUser.emailVerified) {
+      setVisitorLogs([]);
+      return [];
+    }
+
+    setVisitorLogsLoading(true);
+    try {
+      const q = query(
+        collection(db, 'visitor_logs'),
+        orderBy('createdAt', 'desc'),
+        limit(500),
+      );
+      const snapshot = await getDocs(q);
+      const loaded: VisitorLogItem[] = snapshot.docs.map((docSnap) => {
+        const data = docSnap.data();
+        const createdAtRaw = data.createdAt as { toMillis?: () => number } | number | string | undefined;
+        let createdAtMs = Date.now();
+        if (createdAtRaw && typeof createdAtRaw === 'object' && typeof createdAtRaw.toMillis === 'function') {
+          createdAtMs = createdAtRaw.toMillis();
+        } else if (typeof createdAtRaw === 'number' && Number.isFinite(createdAtRaw)) {
+          createdAtMs = createdAtRaw;
+        } else if (typeof createdAtRaw === 'string' && !Number.isNaN(Date.parse(createdAtRaw))) {
+          createdAtMs = Date.parse(createdAtRaw);
+        }
+        return {
+          id: docSnap.id,
+          path: String(data.path || '/'),
+          device: (data.device === 'mobile' || data.device === 'tablet' ? data.device : 'desktop') as 'desktop' | 'mobile' | 'tablet',
+          referrer: String(data.referrer || 'Direct'),
+          sessionId: String(data.sessionId || ''),
+          createdAtMs,
+        };
+      });
+      setVisitorLogs(loaded);
+      return loaded;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'visitor_logs');
+    } finally {
+      setVisitorLogsLoading(false);
+    }
+  }, []);
+
   const normalizeRegistrationUrl = (rawUrl?: string): string => {
     const trimmed = clampString(rawUrl || '', 500);
     if (!trimmed) return '';
@@ -1436,6 +1496,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         engagementRequestsLoading,
         enquiryReplies,
         enquiryRepliesLoading,
+        visitorLogs,
+        visitorLogsLoading,
         liveProgrammes,
         liveProgrammesLoaded,
         adminProgrammes,
@@ -1469,6 +1531,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         fetchEnquiryReplies,
         saveEnquiryReply,
         deleteEnquiryReply,
+        fetchVisitorLogs,
         fetchAdminProgrammes,
         addUpcomingProgramme,
         updateUpcomingProgramme,

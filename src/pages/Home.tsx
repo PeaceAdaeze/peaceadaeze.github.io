@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Sprout, ArrowRight, TrendingUp, Award, Building2, Heart, 
-  Users, BookOpen, CheckCircle2, Star, ChevronRight, Play, ShieldCheck 
+  Users, BookOpen, CheckCircle2, Star, ChevronRight, ChevronDown, Play, ShieldCheck 
 } from 'lucide-react';
 import { STATS, PROJECTS } from '../data/content';
 import { useContent } from '../context/ContentContext';
@@ -30,7 +30,7 @@ export default function Home() {
         <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] p-0 sm:p-12 lg:p-16 xl:p-20 sm:min-h-[500px] lg:min-h-[560px] flex flex-col sm:flex-row sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
           
           {/* Responsive Media: Top Focal Portrait (<640px), Right-Aligned Portrait (640px-767px), Video (768px+) */}
-          <div className="relative w-full aspect-[10/11] max-h-[430px] sm:max-h-none sm:aspect-auto sm:absolute sm:inset-0 md:-translate-x-[10px] z-0 overflow-hidden pointer-events-none shrink-0">
+          <div className="relative w-full h-[42svh] min-h-[240px] max-h-[320px] sm:h-auto sm:min-h-0 sm:max-h-none sm:aspect-auto sm:absolute sm:inset-0 md:-translate-x-[10px] z-0 overflow-hidden pointer-events-none shrink-0">
             <div className="w-full h-full flex items-start justify-center sm:justify-end scale-100 origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
               {isDesktop ? (
                 <video 
@@ -54,7 +54,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 w-full -mt-7 px-6 pb-6 sm:mt-0 sm:px-0 sm:pb-0">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 w-full -mt-7 px-6 pb-4 sm:mt-0 sm:px-0 sm:pb-0">
             
             {/* Left Content (Text & Buttons) */}
             <div className="md:col-span-12 lg:col-span-9 space-y-[20px] sm:space-y-6 text-left">
@@ -84,6 +84,23 @@ export default function Home() {
                   EXPLORE MY EXPERTISE
                 </Link>
               </div>
+
+              {/* Mobile Scroll Cue */}
+              <div className="!mt-4 flex justify-center sm:hidden">
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('impact-stats')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                  aria-label="Scroll to explore more"
+                  className="inline-flex flex-col items-center gap-0.5 text-[10px] font-medium uppercase tracking-widest text-[#F8F7F0]/75 hover:text-[#D4B875] transition-colors cursor-pointer"
+                >
+                  <span>Scroll to explore</span>
+                  <ChevronDown className="w-4 h-4 text-[#B69A5A] animate-bounce" />
+                </button>
+              </div>
             </div>
 
           </div>
@@ -92,7 +109,7 @@ export default function Home() {
       </section>
 
       {/* 2. Impact Statistics Bar */}
-      <section className="!mt-6 sm:!mt-8 bg-[#EFECE1] text-[#1B3527] py-12 border-y border-[#1B3527]/10">
+      <section id="impact-stats" className="!mt-6 sm:!mt-8 bg-[#EFECE1] text-[#1B3527] py-12 border-y border-[#1B3527]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6 lg:gap-8 text-center">
             {STATS.slice(0, 5).map((stat, idx) => (
@@ -228,7 +245,7 @@ export default function Home() {
               </div>
               <div className="p-6 space-y-4">
                 <h3 className="font-serif text-xl font-bold text-[#1B3527]">Kaloné Food</h3>
-                <p className="text-xs text-[#4A554C]">
+                <p className="text-xs text-[#4A554C] text-justify">
                   Premium agricultural value addition and food processing brand delivering export-grade maize pap powder, organic vegetables, and wholesome agro-spices.
                 </p>
                 <Link to="/kalone-food" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3527] hover:text-[#7A5E25] transition-colors pt-2">
@@ -254,7 +271,7 @@ export default function Home() {
               </div>
               <div className="p-6 space-y-4">
                 <h3 className="font-serif text-xl font-bold text-[#1B3527]">Purpose & Self-Discovery</h3>
-                <p className="text-xs text-[#4A554C]">
+                <p className="text-xs text-[#4A554C] text-justify">
                   Guiding individuals to unlock their true potential, overcome self-doubt, and live intentional, high-impact lives through tailored mentorship and masterclasses.
                 </p>
                 <Link to="/purpose" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3527] hover:text-[#7A5E25] transition-colors pt-2">
@@ -280,7 +297,7 @@ export default function Home() {
               </div>
               <div className="p-6 space-y-4">
                 <h3 className="font-serif text-xl font-bold text-[#1B3527]">B.A.N.K. of A Woman</h3>
-                <p className="text-xs text-[#4A554C]">
+                <p className="text-xs text-[#4A554C] text-justify">
                   Raising purposeful, confident, and value-driven women and young people through leadership development, school outreaches, prayer communities, and purpose-focused conferences.
                 </p>
                 <Link to="/bank-of-a-woman" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3527] hover:text-[#7A5E25] transition-colors pt-2">
@@ -335,7 +352,7 @@ export default function Home() {
                     📍 {project.location}
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-[#1B3527]">{project.title}</h3>
-                  <p className="text-sm text-[#4A554C] leading-relaxed whitespace-pre-line">{project.overview}</p>
+                  <p className="text-sm text-[#4A554C] leading-relaxed whitespace-pre-line text-justify">{project.overview}</p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                   <span className="text-xs font-medium text-[#1B3527]">Verified Outcome Achieved</span>
@@ -389,7 +406,7 @@ export default function Home() {
                     <h3 className="font-serif text-lg font-bold text-white">{book.title}</h3>
                     <p className="text-xs text-[#B69A5A] font-medium">{book.subtitle}</p>
                   </div>
-                  <p className="text-xs text-[#D6DDD6] line-clamp-3">{book.description}</p>
+                  <p className="text-xs text-[#D6DDD6] line-clamp-3 text-justify">{book.description}</p>
                   <Link 
                     to={`/insights?book=${book.id}#books`} 
                     className="text-xs font-semibold text-[#B69A5A] hover:underline flex items-center gap-1 pt-2"
@@ -449,7 +466,7 @@ export default function Home() {
                   <h3 className="font-serif text-lg font-bold text-[#1B3527] group-hover:text-[#7A5E25] transition-colors">
                     {article.title}
                   </h3>
-                  <p className="text-xs text-[#4A554C] line-clamp-2">{article.excerpt}</p>
+                  <p className="text-xs text-[#4A554C] line-clamp-2 text-justify">{article.excerpt}</p>
                 </div>
                 <Link to={`/insights?article=${article.id}#articles`} className="text-xs font-semibold text-[#1B3527] hover:text-[#7A5E25] flex items-center gap-1 pt-2">
                   Read Full Article <ArrowRight className="w-3.5 h-3.5" />

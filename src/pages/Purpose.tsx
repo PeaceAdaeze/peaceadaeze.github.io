@@ -253,7 +253,7 @@ export default function Purpose() {
                         <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1B3527] leading-tight">
                           {programme.title}
                         </h3>
-                        <div className="space-y-3 text-sm sm:text-base text-[#252A25] leading-relaxed">
+                        <div className="space-y-3 text-sm sm:text-base text-[#252A25] leading-relaxed text-justify">
                           {programme.overviewParagraphs.map((paragraph, idx) => (
                             <p key={`${programme.id}-overview-${idx}`}>{paragraph}</p>
                           ))}
@@ -354,7 +354,7 @@ export default function Purpose() {
 
                       {/* Outcome & Core Message */}
                       <div className="space-y-3 bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-5">
-                        <p className="text-xs sm:text-sm text-[#252A25] leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#252A25] leading-relaxed text-justify">
                           {programme.closingNote}
                         </p>
                         <p className="text-xs sm:text-sm text-[#1B3527] leading-relaxed bg-white border border-[#B69A5A]/35 rounded-xl p-3.5">

@@ -106,7 +106,7 @@ export default function KaloneFood() {
                 <div className="p-8 space-y-4 flex-grow flex flex-col justify-between">
                   <div className="space-y-2">
                     <h3 className="font-serif text-xl font-bold text-[#1B3527]">{prod.name}</h3>
-                    <p className="text-xs text-zinc-600 leading-relaxed">{prod.description}</p>
+                    <p className="text-xs text-zinc-600 leading-relaxed text-justify">{prod.description}</p>
                   </div>
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#7A5E25]">Export & Retail Ready</span>

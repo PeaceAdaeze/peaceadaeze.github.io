@@ -206,6 +206,20 @@ service cloud.firestore {
         && data.sentAt is timestamp;
     }
 
+    function isValidVisitorLog(data) {
+      return data.keys().hasAll([
+          'path', 'device', 'referrer', 'sessionId', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'path', 'device', 'referrer', 'sessionId', 'createdAt'
+        ])
+        && data.path is string && data.path.size() >= 1 && data.path.size() <= 150
+        && data.device in ['desktop', 'mobile', 'tablet']
+        && data.referrer is string && data.referrer.size() <= 250
+        && data.sessionId is string && data.sessionId.size() >= 6 && data.sessionId.size() <= 64
+        && data.createdAt is timestamp;
+    }
+
     // Books Collection (Publicly readable portfolio catalog; Admin-only writes)
     match /books/{bookId} {
       allow get: if isValidId(bookId);
@@ -363,6 +377,22 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isVerifiedAuth()
         && isValidId(replyId)
+        && hasAdminAccess();
+    }
+
+    // Visitor Logs Collection (Anonymous traffic telemetry; publicly submittable with validation; Owner-only read/list/delete)
+    match /visitor_logs/{logId} {
+      allow get: if isVerifiedAuth()
+        && isValidId(logId)
+        && hasAdminAccess();
+      allow list: if isVerifiedAuth()
+        && hasAdminAccess();
+      allow create: if isValidId(logId)
+        && isValidVisitorLog(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedAuth()
+        && isValidId(logId)
         && hasAdminAccess();
     }
 

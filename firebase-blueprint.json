@@ -568,6 +568,42 @@
         }
       },
       "required": ["enquiryId", "recipientEmail", "recipientName", "subject", "message", "sentBy", "sentAt"]
+    },
+    "VisitorLog": {
+      "title": "VisitorLog",
+      "description": "An anonymous pageview record for tracking visitor traffic and page engagement. Strictly readable only by verified website owners.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "description": "Normalized URL pathname visited (e.g. /expertise, /kalone-food)."
+        },
+        "device": {
+          "type": "string",
+          "enum": ["desktop", "mobile", "tablet"],
+          "description": "Device category detected from browser client."
+        },
+        "referrer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250,
+          "description": "Traffic source or referring hostname/path."
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "description": "Anonymous session identifier for calculating unique visitors."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the visit was recorded."
+        }
+      },
+      "required": ["path", "device", "referrer", "sessionId", "createdAt"]
     }
   },
   "firestore": {
@@ -602,6 +638,10 @@
     "/enquiry_replies/{replyId}": {
       "schema": { "$ref": "#/entities/EnquiryReply" },
       "description": "Log of email replies sent to engagement enquiries; readable, creatable, and deletable only by verified owners."
+    },
+    "/visitor_logs/{logId}": {
+      "schema": { "$ref": "#/entities/VisitorLog" },
+      "description": "Anonymous visitor traffic log; publicly creatable with validation, readable and deletable only by verified owners."
     },
     "/site_meta/{metaId}": {
       "schema": { "$ref": "#/entities/CatalogMeta" },

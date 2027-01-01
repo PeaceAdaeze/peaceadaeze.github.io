@@ -225,31 +225,31 @@ export default function BankOfAWoman() {
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
                 <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Kalon Conference</h4>
-                <p className="text-sm text-zinc-700 leading-relaxed">
+                <p className="text-sm text-zinc-700 leading-relaxed text-justify">
                   A platform for learning, purpose fulfillment, personal development, greatness, empowerment and conversations that inspire women to grow into their potential.
                 </p>
               </li>
               <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
                 <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Congress of Elect Ladies</h4>
-                <p className="text-sm text-zinc-700 leading-relaxed">
+                <p className="text-sm text-zinc-700 leading-relaxed text-justify">
                   A gathering and development platform for women in leadership and politics, focused on leadership growth, influence, responsibility and impact.
                 </p>
               </li>
               <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
                 <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Female Secondary School Tour</h4>
-                <p className="text-sm text-zinc-700 leading-relaxed">
+                <p className="text-sm text-zinc-700 leading-relaxed text-justify">
                   An outreach initiative that takes empowerment, mentorship and inspiring conversations to girls in secondary schools, encouraging them to believe in themselves and become intentional about their future.
                 </p>
               </li>
               <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2">
                 <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Warrior Priestesses Network</h4>
-                <p className="text-sm text-zinc-700 leading-relaxed">
+                <p className="text-sm text-zinc-700 leading-relaxed text-justify">
                   A prayer-focused community where women come together to pray, grow spiritually and strengthen their relationship with God.
                 </p>
               </li>
               <li className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-2xl p-6 space-y-2 md:col-span-2">
                 <h4 className="font-serif text-lg font-bold text-[#7A5E25]">Saving Stars Summit</h4>
-                <p className="text-sm text-zinc-700 leading-relaxed">
+                <p className="text-sm text-zinc-700 leading-relaxed text-justify">
                   A platform created for students who struggle academically, particularly those who often find themselves at the bottom of their class. It encourages them to see beyond their current academic performance, recognise their abilities, rebuild their confidence and discover that their present position does not determine their future.
                 </p>
               </li>
@@ -345,7 +345,7 @@ export default function BankOfAWoman() {
                         {conf.summary.map((paragraph, index) => (
                           <p
                             key={`${conf.id}-summary-${index}`}
-                            className="text-sm sm:text-base text-[#252A25] leading-relaxed"
+                            className="text-sm sm:text-base text-[#252A25] leading-relaxed text-justify"
                           >
                             {paragraph}
                           </p>

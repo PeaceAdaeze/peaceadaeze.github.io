@@ -162,7 +162,7 @@ export default function Insights() {
                     <h3 className="font-serif text-xl font-bold text-[#1B3527] group-hover:text-[#7A5E25] transition-colors">
                       {article.title}
                     </h3>
-                    <p className="text-xs text-[#4A554C] line-clamp-2">{article.excerpt}</p>
+                    <p className="text-xs text-[#4A554C] line-clamp-2 text-justify">{article.excerpt}</p>
                   </div>
 
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
@@ -213,7 +213,7 @@ export default function Insights() {
                     </h3>
                     <p className="text-xs text-[#7A5E25] font-semibold">{book.subtitle}</p>
                   </div>
-                  <p className="text-xs text-[#4A554C] leading-relaxed">{book.description}</p>
+                  <p className="text-xs text-[#4A554C] leading-relaxed text-justify">{book.description}</p>
                   <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                     {book.orderUrl ? (
                       <a 
@@ -304,7 +304,7 @@ export default function Insights() {
             </div>
 
             <div className="p-8 space-y-6">
-              <div className="prose max-w-none text-sm text-[#252A25] leading-relaxed whitespace-pre-line">
+              <div className="prose max-w-none text-sm text-[#252A25] leading-relaxed whitespace-pre-line text-justify">
                 {activeArticle.content}
               </div>
 
@@ -396,7 +396,7 @@ export default function Insights() {
                 <p className="text-xs sm:text-sm text-[#7A5E25] font-semibold">{activeBook.subtitle}</p>
               </div>
 
-              <div className="text-xs sm:text-sm text-[#252A25] leading-relaxed whitespace-pre-line">
+              <div className="text-xs sm:text-sm text-[#252A25] leading-relaxed whitespace-pre-line text-justify">
                 {activeBook.fullCopy || activeBook.description}
               </div>
 

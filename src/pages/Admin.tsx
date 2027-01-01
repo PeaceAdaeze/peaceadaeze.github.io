@@ -33,6 +33,13 @@ import {
   Send,
   CornerDownRight,
   History,
+  BarChart3,
+  Users,
+  Globe,
+  Monitor,
+  Smartphone,
+  Tablet,
+  Clock,
 } from 'lucide-react';
 import {
   useContent,
@@ -91,6 +98,8 @@ export default function Admin() {
     engagementRequestsLoading,
     enquiryReplies,
     enquiryRepliesLoading,
+    visitorLogs,
+    visitorLogsLoading,
     adminProgrammes,
     adminProgrammesLoading,
     loading,
@@ -116,6 +125,7 @@ export default function Admin() {
     fetchEnquiryReplies,
     saveEnquiryReply,
     deleteEnquiryReply,
+    fetchVisitorLogs,
     fetchAdminProgrammes,
     addUpcomingProgramme,
     updateUpcomingProgramme,
@@ -129,7 +139,7 @@ export default function Admin() {
   const programmeFormRef = useRef<HTMLFormElement | null>(null);
 
   const [activeTab, setActiveTab] = useState<
-    'books' | 'articles' | 'programmes' | 'comments' | 'subscribers' | 'messages' | 'enquiries'
+    'books' | 'articles' | 'programmes' | 'comments' | 'subscribers' | 'messages' | 'enquiries' | 'visitors'
   >('books');
   const [authError, setAuthError] = useState('');
   const [signingIn, setSigningIn] = useState(false);
@@ -407,6 +417,9 @@ export default function Admin() {
     fetchAdminProgrammes().catch((err) => {
       console.warn('Unable to load upcoming programmes:', err);
     });
+    fetchVisitorLogs().catch((err) => {
+      console.warn('Unable to load visitor logs:', err);
+    });
   }, [
     authReady,
     isAdmin,
@@ -416,6 +429,7 @@ export default function Admin() {
     fetchEngagementRequests,
     fetchEnquiryReplies,
     fetchAdminProgrammes,
+    fetchVisitorLogs,
   ]);
 
   const handleSignIn = async () => {
@@ -733,6 +747,62 @@ export default function Admin() {
         text: err instanceof Error ? err.message : 'Unable to refresh engagement requests.',
       });
     }
+  };
+
+  const handleRefreshVisitors = async () => {
+    setStatusMessage(null);
+    try {
+      await fetchVisitorLogs();
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to refresh visitor analytics.',
+      });
+    }
+  };
+
+  // Compute visitor analytics summary from loaded logs
+  const uniqueVisitorSessions = new Set(visitorLogs.map((v) => v.sessionId).filter(Boolean)).size;
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  const viewsTodayCount = visitorLogs.filter((v) => v.createdAtMs >= startOfToday.getTime()).length;
+
+  const pageCountsMap = new Map<string, number>();
+  const deviceCountsMap: Record<'desktop' | 'mobile' | 'tablet', number> = {
+    desktop: 0,
+    mobile: 0,
+    tablet: 0,
+  };
+  const referrerCountsMap = new Map<string, number>();
+
+  for (const log of visitorLogs) {
+    const cleanPath = log.path || '/';
+    pageCountsMap.set(cleanPath, (pageCountsMap.get(cleanPath) || 0) + 1);
+    deviceCountsMap[log.device] = (deviceCountsMap[log.device] || 0) + 1;
+    const cleanRef = log.referrer || 'Direct';
+    referrerCountsMap.set(cleanRef, (referrerCountsMap.get(cleanRef) || 0) + 1);
+  }
+
+  const topPages = Array.from(pageCountsMap.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8);
+  const topReferrers = Array.from(referrerCountsMap.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+
+  const formatVisitorPageLabel = (path: string): string => {
+    if (path === '/') return 'Homepage';
+    if (path === '/about') return 'About Peace';
+    if (path === '/expertise') return 'Expertise & Divisions';
+    if (path.startsWith('/expertise/')) return `Expertise · ${path.split('/')[2]}`;
+    if (path === '/portfolio') return 'Project Gallery';
+    if (path === '/kalone-food') return 'Kaloné Food';
+    if (path === '/purpose') return 'Purpose & Self-Discovery';
+    if (path === '/bank-of-a-woman') return 'B.A.N.K. of A Woman';
+    if (path === '/insights') return 'Insights & Books';
+    if (path === '/work-with-peace') return 'Work With Peace';
+    if (path === '/contact') return 'Contact';
+    return path;
   };
 
   const handleDeleteEnquiry = async (requestId: string) => {
@@ -1173,6 +1243,21 @@ export default function Admin() {
           >
             <Briefcase className="w-4 h-4" />
             Enquiries ({engagementRequests.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('visitors');
+              setStatusMessage(null);
+            }}
+            className={`px-5 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'visitors'
+                ? 'bg-[#1B3527] text-[#F8F7F0] shadow-lg'
+                : 'bg-white text-[#252A25] hover:bg-[#EEF1E8] border border-[#1B3527]/10'
+            }`}
+          >
+            <BarChart3 className="w-4 h-4" />
+            Visitors ({visitorLogs.length})
           </button>
         </div>
 
@@ -2234,6 +2319,200 @@ export default function Admin() {
                   );
                 })}
               </div>
+            )}
+          </div>
+        )}
+
+        {/* VISITORS & TRAFFIC ANALYTICS */}
+        {activeTab === 'visitors' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h2 className="font-serif text-xl font-bold text-[#1B3527]">
+                  Site Visitors & Traffic Analytics
+                </h2>
+                <p className="text-xs text-zinc-600">
+                  Anonymous pageviews from the latest {visitorLogs.length} visits (capped at 500 records). Owner browsing and admin routes are automatically excluded.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleRefreshVisitors}
+                disabled={visitorLogsLoading}
+                className="bg-white hover:bg-[#F8F7F0] disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${visitorLogsLoading ? 'animate-spin' : ''}`} />
+                Refresh
+              </button>
+            </div>
+
+            {/* Summary KPI Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="bg-white border border-[#1B3527]/10 rounded-2xl p-5 shadow-lg space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                  <span>Page Views</span>
+                  <BarChart3 className="w-4 h-4 text-[#7A5E25]" />
+                </div>
+                <div className="font-serif text-3xl font-bold text-[#1B3527]">{visitorLogs.length}</div>
+                <p className="text-[11px] text-zinc-500">Recent tracked page hits</p>
+              </div>
+
+              <div className="bg-white border border-[#1B3527]/10 rounded-2xl p-5 shadow-lg space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                  <span>Unique Sessions</span>
+                  <Users className="w-4 h-4 text-[#7A5E25]" />
+                </div>
+                <div className="font-serif text-3xl font-bold text-[#1B3527]">{uniqueVisitorSessions}</div>
+                <p className="text-[11px] text-zinc-500">Distinct anonymous visitors</p>
+              </div>
+
+              <div className="bg-white border border-[#1B3527]/10 rounded-2xl p-5 shadow-lg space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                  <span>Views Today</span>
+                  <Clock className="w-4 h-4 text-[#7A5E25]" />
+                </div>
+                <div className="font-serif text-3xl font-bold text-[#1B3527]">{viewsTodayCount}</div>
+                <p className="text-[11px] text-zinc-500">Since midnight local time</p>
+              </div>
+
+              <div className="bg-white border border-[#1B3527]/10 rounded-2xl p-5 shadow-lg space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                  <span>Top Page</span>
+                  <Globe className="w-4 h-4 text-[#7A5E25]" />
+                </div>
+                <div className="font-serif text-xl font-bold text-[#1B3527] truncate" title={topPages[0]?.[0] || ''}>
+                  {topPages[0] ? formatVisitorPageLabel(topPages[0][0]) : '—'}
+                </div>
+                <p className="text-[11px] text-zinc-500">
+                  {topPages[0] ? `${topPages[0][1]} ${topPages[0][1] === 1 ? 'view' : 'views'}` : 'No data yet'}
+                </p>
+              </div>
+            </div>
+
+            {visitorLogsLoading && visitorLogs.length === 0 ? (
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 flex items-center justify-center gap-2.5 text-zinc-600 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin text-[#7A5E25]" />
+                <span>Loading visitor analytics...</span>
+              </div>
+            ) : visitorLogs.length === 0 ? (
+              <div className="bg-white border border-[#1B3527]/10 rounded-3xl p-10 text-center text-zinc-600 text-sm">
+                No visitor traffic recorded yet. Public visits to your site will appear here automatically.
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* Top Pages */}
+                  <div className="lg:col-span-6 bg-white border border-[#1B3527]/10 rounded-2xl p-6 shadow-xl space-y-4">
+                    <h3 className="font-serif text-lg font-bold text-[#1B3527]">Most Visited Pages</h3>
+                    <div className="space-y-3">
+                      {topPages.map(([path, count]) => {
+                        const pct = Math.max(4, Math.round((count / visitorLogs.length) * 100));
+                        return (
+                          <div key={path} className="space-y-1">
+                            <div className="flex items-center justify-between text-xs gap-2">
+                              <span className="font-semibold text-[#1B3527] truncate">
+                                {formatVisitorPageLabel(path)}{' '}
+                                <span className="font-normal text-zinc-400">({path})</span>
+                              </span>
+                              <span className="font-bold text-[#7A5E25] shrink-0">
+                                {count} ({Math.round((count / visitorLogs.length) * 100)}%)
+                              </span>
+                            </div>
+                            <div className="h-2 bg-[#EEF1E8] rounded-full overflow-hidden">
+                              <div
+                                className="h-full bg-[#1B3527] rounded-full transition-all"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Devices & Traffic Sources */}
+                  <div className="lg:col-span-6 space-y-6">
+                    <div className="bg-white border border-[#1B3527]/10 rounded-2xl p-6 shadow-xl space-y-4">
+                      <h3 className="font-serif text-lg font-bold text-[#1B3527]">Device Breakdown</h3>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-xl p-4 text-center space-y-1">
+                          <Smartphone className="w-5 h-5 text-[#7A5E25] mx-auto" />
+                          <div className="font-serif text-xl font-bold text-[#1B3527]">{deviceCountsMap.mobile}</div>
+                          <div className="text-[11px] text-zinc-600">
+                            Mobile ({Math.round((deviceCountsMap.mobile / visitorLogs.length) * 100)}%)
+                          </div>
+                        </div>
+                        <div className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-xl p-4 text-center space-y-1">
+                          <Monitor className="w-5 h-5 text-[#7A5E25] mx-auto" />
+                          <div className="font-serif text-xl font-bold text-[#1B3527]">{deviceCountsMap.desktop}</div>
+                          <div className="text-[11px] text-zinc-600">
+                            Desktop ({Math.round((deviceCountsMap.desktop / visitorLogs.length) * 100)}%)
+                          </div>
+                        </div>
+                        <div className="bg-[#F8F7F0] border border-[#1B3527]/10 rounded-xl p-4 text-center space-y-1">
+                          <Tablet className="w-5 h-5 text-[#7A5E25] mx-auto" />
+                          <div className="font-serif text-xl font-bold text-[#1B3527]">{deviceCountsMap.tablet}</div>
+                          <div className="text-[11px] text-zinc-600">
+                            Tablet ({Math.round((deviceCountsMap.tablet / visitorLogs.length) * 100)}%)
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white border border-[#1B3527]/10 rounded-2xl p-6 shadow-xl space-y-3">
+                      <h3 className="font-serif text-lg font-bold text-[#1B3527]">Top Traffic Sources</h3>
+                      <div className="space-y-2">
+                        {topReferrers.map(([ref, count]) => (
+                          <div
+                            key={ref}
+                            className="flex items-center justify-between text-xs py-2 px-3 rounded-xl bg-[#F8F7F0] border border-[#1B3527]/10"
+                          >
+                            <span className="font-medium text-[#1B3527] truncate">{ref}</span>
+                            <span className="font-bold text-[#7A5E25] shrink-0">
+                              {count} {count === 1 ? 'visit' : 'visits'}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recent Visits Log */}
+                <div className="bg-white border border-[#1B3527]/10 rounded-2xl p-6 shadow-xl space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-serif text-lg font-bold text-[#1B3527]">Recent Visits</h3>
+                    <span className="text-[11px] text-zinc-500">Showing latest 50 of {visitorLogs.length}</span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[#1B3527]/10 text-zinc-500 uppercase tracking-wider text-[11px]">
+                          <th className="py-2.5 pr-4 font-semibold">Date & Time</th>
+                          <th className="py-2.5 pr-4 font-semibold">Page</th>
+                          <th className="py-2.5 pr-4 font-semibold">Device</th>
+                          <th className="py-2.5 font-semibold">Source</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#1B3527]/10">
+                        {visitorLogs.slice(0, 50).map((log) => (
+                          <tr key={log.id} className="hover:bg-[#F8F7F0]/70 transition-colors">
+                            <td className="py-3 pr-4 text-zinc-600 whitespace-nowrap">
+                              {formatCommentDate(log.createdAtMs)}
+                            </td>
+                            <td className="py-3 pr-4 font-medium text-[#1B3527]">
+                              {formatVisitorPageLabel(log.path)}{' '}
+                              <span className="text-zinc-400 font-normal">{log.path}</span>
+                            </td>
+                            <td className="py-3 pr-4 capitalize text-zinc-700">{log.device}</td>
+                            <td className="py-3 text-zinc-600 truncate max-w-[200px]">{log.referrer || 'Direct'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </>
             )}
           </div>
         )}
