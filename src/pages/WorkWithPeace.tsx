@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { 
-  Sprout, TrendingUp, Award, BookOpen, Users, Building2, 
-  Heart, Sparkles, Mail, CheckCircle2, ArrowRight, Loader2, AlertCircle
+  Leaf, TrendingUp, Award, BookOpen, Users, Building2, 
+  Heart, Compass, Mail, CheckCircle2, ArrowRight, Loader2, AlertCircle
 } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 
 const PATHWAYS = [
-  { title: 'Agronomic Consulting', icon: Sprout, desc: 'Practical guidance on greenhouse setup, hydroponics, crop nutrition, fertigation, and yield optimization.' },
+  { title: 'Agronomic Consulting', icon: Leaf, desc: 'Practical guidance on greenhouse setup, hydroponics, crop nutrition, fertigation, and yield optimization.' },
   { title: 'Agribusiness Consulting', icon: TrendingUp, desc: 'Strategic support for farm profitability, unit economics, value addition, and market access.' },
   { title: 'Speaking Engagements', icon: Award, desc: 'Keynotes, panels, and sessions for conferences, summits, campuses, and leadership gatherings.' },
   { title: 'Training & Masterclasses', icon: BookOpen, desc: 'Structured cohorts, workshops, and masterclasses across agriculture, agribusiness, and purpose discovery.' },
-  { title: 'Mentorship', icon: Sparkles, desc: '1-on-1 coaching and guidance on purpose clarity, career direction, personal growth, and agronomy.' },
+  { title: 'Mentorship', icon: Compass, desc: '1-on-1 coaching and guidance on purpose clarity, career direction, personal growth, and agronomy.' },
   { title: 'Kaloné Food Partnerships', icon: Building2, desc: 'Retail stocking, wholesale distribution, bulk supply, and food value-addition collaborations.' },
   { title: 'B.A.N.K. of A Woman Partnerships', icon: Users, desc: 'Sponsorships and collaborations for conferences, school outreaches, leadership, and youth & women empowerment.' },
   { title: 'Media & Brand Collaborations', icon: Heart, desc: 'Interviews, podcasts, press features, campaigns, and mission-aligned brand partnerships.' },

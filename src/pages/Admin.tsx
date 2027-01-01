@@ -51,6 +51,7 @@ import {
 import { Article, Book } from '../data/content';
 import { OWNER_EMAILS } from '../lib/firebase';
 import { compressImageToDataUrl } from '../utils/imageCompression';
+import { isOwnerDevice } from '../utils/visitorTracker';
 
 const DEFAULT_ARTICLE_IMAGE =
   'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&q=80&w=1000';
@@ -126,6 +127,7 @@ export default function Admin() {
     saveEnquiryReply,
     deleteEnquiryReply,
     fetchVisitorLogs,
+    clearAllVisitorLogs,
     fetchAdminProgrammes,
     addUpcomingProgramme,
     updateUpcomingProgramme,
@@ -263,6 +265,8 @@ export default function Admin() {
   };
 
   const [confirmDeleteReplyId, setConfirmDeleteReplyId] = useState<string | null>(null);
+  const [confirmClearVisitors, setConfirmClearVisitors] = useState(false);
+  const [clearingVisitors, setClearingVisitors] = useState(false);
 
   const handleDeleteReply = async (replyId: string) => {
     setDeletingId(replyId);
@@ -758,6 +762,29 @@ export default function Admin() {
         type: 'error',
         text: err instanceof Error ? err.message : 'Unable to refresh visitor analytics.',
       });
+    }
+  };
+
+  const handleClearVisitors = async () => {
+    setClearingVisitors(true);
+    setStatusMessage(null);
+    try {
+      const deletedCount = await clearAllVisitorLogs();
+      setConfirmClearVisitors(false);
+      setStatusMessage({
+        type: 'success',
+        text:
+          deletedCount > 0
+            ? `Visitor statistics cleaned (${deletedCount} ${deletedCount === 1 ? 'record' : 'records'} removed).`
+            : 'Visitor statistics are already empty.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to clean visitor statistics.',
+      });
+    } finally {
+      setClearingVisitors(false);
     }
   };
 
@@ -2332,19 +2359,66 @@ export default function Admin() {
                   Site Visitors & Traffic Analytics
                 </h2>
                 <p className="text-xs text-zinc-600">
-                  Anonymous pageviews from the latest {visitorLogs.length} visits (capped at 500 records). Owner browsing and admin routes are automatically excluded.
+                  Anonymous pageviews from the latest {visitorLogs.length} visits (capped at 500 records). Site owner visits (while signed in or anytime later on this browser) and admin routes are automatically excluded.
                 </p>
+                {isOwnerDevice() && (
+                  <p className="text-[11px] text-[#7A5E25] font-medium flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    This browser is marked as an owner device and will not be counted in visitor statistics.
+                  </p>
+                )}
               </div>
-              <button
-                type="button"
-                onClick={handleRefreshVisitors}
-                disabled={visitorLogsLoading}
-                className="bg-white hover:bg-[#F8F7F0] disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${visitorLogsLoading ? 'animate-spin' : ''}`} />
-                Refresh
-              </button>
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onClick={handleRefreshVisitors}
+                  disabled={visitorLogsLoading || clearingVisitors}
+                  className="bg-white hover:bg-[#F8F7F0] disabled:opacity-60 text-[#1B3527] border border-[#1B3527]/15 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${visitorLogsLoading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClearVisitors(true)}
+                  disabled={visitorLogsLoading || clearingVisitors || visitorLogs.length === 0}
+                  className="bg-white hover:bg-red-50 disabled:opacity-50 text-red-700 border border-red-200 px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Clean Statistics
+                </button>
+              </div>
             </div>
+
+            {confirmClearVisitors && (
+              <div className="bg-red-50 border border-red-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5 text-xs text-red-900">
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span>
+                    This will permanently delete all recorded visitor statistics ({visitorLogs.length} {visitorLogs.length === 1 ? 'record' : 'records'}) and reset all counts to zero.
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleClearVisitors}
+                    disabled={clearingVisitors}
+                    className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    {clearingVisitors && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                    Yes, Clear All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClearVisitors(false)}
+                    disabled={clearingVisitors}
+                    className="bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Summary KPI Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

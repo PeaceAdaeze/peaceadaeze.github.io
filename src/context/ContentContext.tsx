@@ -36,6 +36,7 @@ import {
   handleFirestoreError,
   runPublicQuery,
 } from '../lib/firebase';
+import { markOwnerDevice } from '../utils/visitorTracker';
 import monetizationBlueprintVerticalImg from '../assets/images/monetization_blueprint_vertical_1797021793034.jpg';
 import wealthPathwaysVerticalImg from '../assets/images/wealth_pathways_vertical_1797021794929.jpg';
 import atmModelVerticalImg from '../assets/images/atm_model_vertical_1797023957914.jpg';
@@ -267,6 +268,7 @@ interface ContentContextValue {
   }) => Promise<string>;
   deleteEnquiryReply: (replyId: string) => Promise<void>;
   fetchVisitorLogs: () => Promise<VisitorLogItem[]>;
+  clearAllVisitorLogs: () => Promise<number>;
   fetchAdminProgrammes: () => Promise<UpcomingProgrammeItem[]>;
   addUpcomingProgramme: (input: NewUpcomingProgrammeInput) => Promise<void>;
   updateUpcomingProgramme: (programmeId: string, input: NewUpcomingProgrammeInput) => Promise<void>;
@@ -390,7 +392,9 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       if (nextUser) {
         const adminStatus = await checkIsAdminUser(nextUser);
         setIsAdmin(adminStatus);
-        if (!adminStatus) {
+        if (adminStatus) {
+          markOwnerDevice();
+        } else {
           setSubscribers([]);
           setContactMessages([]);
           setEngagementRequests([]);
@@ -569,6 +573,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       await signOut(auth);
       throw new Error('Access denied. Only authorized website owners can sign in.');
     }
+    markOwnerDevice();
   }, []);
 
   const signOutOwner = useCallback(async () => {
@@ -1297,6 +1302,35 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const clearAllVisitorLogs = useCallback(async (): Promise<number> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser || !currentUser.emailVerified) {
+      throw new Error('You must be signed in as an authorized owner to clean visitor statistics.');
+    }
+
+    setVisitorLogsLoading(true);
+    let totalDeleted = 0;
+    try {
+      while (true) {
+        const snap = await getDocs(query(collection(db, 'visitor_logs'), limit(400)));
+        if (snap.empty) break;
+        const batch = writeBatch(db);
+        snap.docs.forEach((docSnap) => {
+          batch.delete(docSnap.ref);
+        });
+        await batch.commit();
+        totalDeleted += snap.size;
+        if (snap.size < 400) break;
+      }
+      setVisitorLogs([]);
+      return totalDeleted;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, 'visitor_logs');
+    } finally {
+      setVisitorLogsLoading(false);
+    }
+  }, []);
+
   const normalizeRegistrationUrl = (rawUrl?: string): string => {
     const trimmed = clampString(rawUrl || '', 500);
     if (!trimmed) return '';
@@ -1532,6 +1566,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         saveEnquiryReply,
         deleteEnquiryReply,
         fetchVisitorLogs,
+        clearAllVisitorLogs,
         fetchAdminProgrammes,
         addUpcomingProgramme,
         updateUpcomingProgramme,

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Sprout, ArrowRight, TrendingUp, Award, Building2, Heart, 
+  Leaf, ArrowRight, TrendingUp, Award, Building2, Heart, 
   Users, BookOpen, CheckCircle2, Star, ChevronRight, ChevronDown, Play, ShieldCheck 
 } from 'lucide-react';
 import { STATS, PROJECTS } from '../data/content';
@@ -23,10 +23,10 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="space-y-24 pb-20 overflow-hidden bg-[#F8F7F0] text-[#252A25]">
+    <div className="pb-20 overflow-hidden bg-[#F8F7F0] text-[#252A25]">
       
       {/* 1. HERO SECTION - MUTED GOLD THEME */}
-      <section className="relative pt-0 pb-0 px-[20px]">
+      <section className="relative pt-0 pb-0 px-[20px] mb-5 sm:mb-6">
         <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] p-0 sm:p-12 lg:p-16 xl:p-20 sm:min-h-[500px] lg:min-h-[560px] flex flex-col sm:flex-row sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
           
           {/* Responsive Media: Top Focal Portrait (<640px), Right-Aligned Portrait (640px-767px), Video (768px+) */}
@@ -109,7 +109,7 @@ export default function Home() {
       </section>
 
       {/* 2. Impact Statistics Bar */}
-      <section id="impact-stats" className="!mt-6 sm:!mt-8 bg-[#EFECE1] text-[#1B3527] py-12 border-y border-[#1B3527]/10">
+      <section id="impact-stats" className="mb-10 sm:mb-12 bg-[#EFECE1] text-[#1B3527] py-8 sm:py-10 border-y border-[#1B3527]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6 lg:gap-8 text-center">
             {STATS.slice(0, 5).map((stat, idx) => (
@@ -128,7 +128,7 @@ export default function Home() {
       </section>
 
       {/* 3. Explore My Expertise Preview */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
           <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Professional Divisions</span>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1B3527]">
@@ -145,7 +145,7 @@ export default function Home() {
           <div className="bg-white rounded-2xl p-8 shadow-xl border border-[#1B3527]/10 hover:shadow-2xl transition-all group flex flex-col justify-between">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-xl bg-[#EEF1E8] flex items-center justify-center text-[#7A5E25] group-hover:bg-[#1B3527] group-hover:text-[#B69A5A] transition-colors">
-                <Sprout className="w-6 h-6" />
+                <Leaf className="w-6 h-6" />
               </div>
               <h3 className="font-serif text-xl font-bold text-[#1B3527]">Agronomy & Consulting</h3>
               <p className="text-xs sm:text-sm text-[#4A554C] leading-relaxed text-justify">
@@ -214,7 +214,7 @@ export default function Home() {
       </section>
 
       {/* 4. Explore My Businesses & Initiatives */}
-      <section className="bg-[#EEF1E8] py-20 border-y border-[#1B3527]/10">
+      <section className="bg-[#EEF1E8] py-20 border-y border-[#1B3527]/10 mb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
             <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Commercial & Social Impact</span>
@@ -311,7 +311,7 @@ export default function Home() {
       </section>
 
       {/* 5. Featured Agricultural Projects */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="space-y-3">
             <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Proven Track Record</span>
@@ -367,7 +367,7 @@ export default function Home() {
       </section>
 
       {/* 6. Published Books Section */}
-      <section className="bg-[#1B3527] text-[#F8F7F0] py-20 border-y border-[#B69A5A]/30">
+      <section className="bg-[#1B3527] text-[#F8F7F0] py-20 border-y border-[#B69A5A]/30 mb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div className="space-y-3">
@@ -421,7 +421,7 @@ export default function Home() {
       </section>
 
       {/* 7. Latest Insights & Articles */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="space-y-3">
             <span className="text-[#7A5E25] text-xs font-semibold uppercase tracking-widest block">Knowledge Hub</span>

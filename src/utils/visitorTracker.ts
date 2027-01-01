@@ -1,8 +1,32 @@
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore/lite';
-import { db } from '../lib/firebase';
+import { auth, db, OWNER_EMAILS } from '../lib/firebase';
 
 const SESSION_KEY = 'pa_anonymous_sid';
 const LAST_TRACK_KEY = 'pa_last_tracked';
+const OWNER_DEVICE_KEY = 'pa_is_owner_device';
+
+export function isOwnerDevice(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(OWNER_DEVICE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function markOwnerDevice(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(OWNER_DEVICE_KEY, '1');
+  } catch {
+    // Ignore storage failures in restricted browsing contexts
+  }
+}
+
+function isSignedInOwner(): boolean {
+  const email = auth.currentUser?.email?.toLowerCase();
+  return Boolean(email && OWNER_EMAILS.includes(email));
+}
 
 function getSessionId(): string {
   if (typeof window === 'undefined') return 'server_session';
@@ -48,8 +72,8 @@ export async function trackPageView(rawPath: string, isAdminUser = false): Promi
   if (typeof window === 'undefined') return;
   const path = (rawPath.split('?')[0].split('#')[0] || '/').slice(0, 150);
 
-  // Skip tracking administrative or internal owner dashboard routes
-  if (path.startsWith('/admin') || isAdminUser) {
+  // Skip tracking admin routes, signed-in owners, and browsers marked as owner devices
+  if (path.startsWith('/admin') || isAdminUser || isSignedInOwner() || isOwnerDevice()) {
     return;
   }
 
